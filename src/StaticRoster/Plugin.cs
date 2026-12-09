@@ -21,7 +21,6 @@ public sealed class Plugin : IDalamudPlugin
     [PluginService] private static IPluginLog Log { get; set; } = null!;
     [PluginService] private static IContextMenu ContextMenu { get; set; } = null!;
     [PluginService] private static IChatGui Chat { get; set; } = null!;
-    [PluginService] private static ITextureProvider Textures { get; set; } = null!;
 
     private readonly WindowSystem windows = new(nameof(StaticRoster));
     private readonly RosterWindow roster;
@@ -32,7 +31,7 @@ public sealed class Plugin : IDalamudPlugin
         var config = Interface.GetPluginConfig() as RosterConfig ?? new RosterConfig();
         game = new GameRoster(ClientState, Player, Party, Objects, Log);
         var equipment = new GearPlans(Interface.AssemblyLocation.DirectoryName!, Data, Log);
-        roster = new RosterWindow(config, game, equipment, Textures, () => Interface.SavePluginConfig(config));
+        roster = new RosterWindow(config, game, equipment, () => Interface.SavePluginConfig(config));
         windows.AddWindow(roster);
         Commands.AddHandler("/static", new CommandInfo((_, _) => roster.Toggle()) { HelpMessage = "打开固定队面板" });
         Interface.UiBuilder.Draw += windows.Draw;

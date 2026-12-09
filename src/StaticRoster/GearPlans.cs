@@ -4,7 +4,7 @@ using Lumina.Excel.Sheets;
 
 namespace StaticRoster;
 
-internal readonly record struct MateriaDisplay(string Name, uint Icon, string Attribute);
+internal readonly record struct MateriaDisplay(string Name, string Attribute);
 
 internal sealed class GearPlans
 {
@@ -40,13 +40,13 @@ internal sealed class GearPlans
     public MateriaDisplay DescribeMateria(Meld meld)
     {
         if (data.GetExcelSheet<Materia>().GetRowOrDefault(meld.Type) is not { } row || meld.Grade >= row.Item.Count)
-            return new($"魔晶石 {meld.Type} / 等级 {meld.Grade + 1}", 0, "");
+            return new($"魔晶石 {meld.Type} / 等级 {meld.Grade + 1}", "");
 
         var item = data.GetExcelSheet<Item>().GetRowOrDefault(row.Item[meld.Grade].RowId);
         var attribute = meld.Grade < row.Value.Count && row.BaseParam.RowId != 0
             ? $"{row.BaseParam.Value.Name} +{row.Value[meld.Grade]}"
             : "";
-        return new(item?.Name.ToString() ?? $"魔晶石 {meld.Type}", item?.Icon ?? 0, attribute);
+        return new(item?.Name.ToString() ?? $"魔晶石 {meld.Type}", attribute);
     }
 
     public int AverageItemLevel(GearSnapshot snapshot)
