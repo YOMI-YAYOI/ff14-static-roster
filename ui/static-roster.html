@@ -1,0 +1,370 @@
+<div id="static-roster" class="viz-dotted-background">
+  <div class="game-window" aria-label="固定队">
+    <header class="window-bar">
+      <div class="crest" aria-hidden="true"><i data-lucide="shield" ></i></div>
+      <div class="window-name"><h1>固定队</h1><span>/static</span></div>
+      <button class="add-member" type="button" id="static-add"><i data-lucide="plus" aria-hidden="true"></i> 添加队员</button>
+    </header>
+    <p class="source-warning" id="static-warning" hidden></p>
+    <div class="window-body">
+      <section class="roster" aria-label="成员名单">
+        <header class="section-header"><h2>成员名单</h2><span id="static-online"></span><button type="button" id="static-refresh">刷新全部在线状态</button></header>
+        <p class="status-update" id="static-status-update" role="status">全员状态上次更新于 20:31</p>
+        <div class="roster-labels" aria-hidden="true"><span>队员</span><span>状态</span><span>装等 / 毕业</span><span>组队</span></div>
+        <div id="static-rows"></div>
+      </section>
+      <section class="inspection" id="static-inspection" aria-label="装备详情" aria-live="polite"></section>
+    </div>
+    <footer class="window-footer"><span>在线状态取自游戏社交列表</span><span>演示数据</span></footer>
+    <div class="overlay" id="static-picker" hidden>
+      <section class="picker" role="dialog" aria-modal="true" aria-labelledby="static-picker-title">
+        <header class="section-header"><h2 id="static-picker-title">添加队员</h2><button type="button" id="static-close">关闭</button></header>
+        <div class="fields">
+          <label>来源<select id="static-source"><option>好友</option><option>普通通讯贝</option><option>跨服通讯贝</option></select></label>
+          <label>角色名<input id="static-search" type="search" placeholder="搜索角色"></label>
+        </div>
+        <div id="static-results" aria-live="polite"></div>
+      </section>
+    </div>
+  </div>
+</div>
+<style>
+  #static-roster {
+    color-scheme: dark;
+    --shell:#151a21; --panel:#1b222b; --lift:#252e38; --line:#343d47;
+    --ink:#f2eee6; --muted:#a5afbd; --gold:#e7c890; --selected:#322d26;
+    --green:#99d6ae; --blue:#a7cdf5; --quiet:#aebac8;
+    padding:clamp(8px, 2.4vw, 24px); color:var(--ink);
+    font:14px/1.45 "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  }
+  #static-roster * { box-sizing:border-box }
+  #static-roster [hidden] { display:none!important }
+  #static-roster h1, #static-roster h2, #static-roster p { margin:0 }
+  #static-roster h1 { font-size:22px; font-weight:650; letter-spacing:.12em }
+  #static-roster h2 { font-size:14px; font-weight:650 }
+  #static-roster small { font-size:12px }
+  #static-roster button, #static-roster select, #static-roster input {
+    font:inherit; color:var(--ink); background:var(--lift); border:1px solid var(--line);
+    border-radius:5px; padding:5px 9px; min-width:0;
+  }
+  #static-roster button:not(:disabled) { cursor:inherit }
+  #static-roster button:not(:disabled):hover { border-color:var(--gold) }
+  #static-roster :focus-visible { outline:2px solid var(--gold); outline-offset:2px }
+  #static-roster button:disabled { color:var(--muted); background:transparent; border-color:transparent }
+  #static-roster .game-window {
+    position:relative; overflow:hidden; background:var(--shell); border:1px solid #626167;
+    border-radius:9px; box-shadow:0 12px 28px #0005; max-width:940px; margin:auto;
+  }
+  #static-roster .window-bar {
+    display:flex; align-items:center; gap:12px; padding:15px 18px;
+    background:linear-gradient(102deg,#2e2923 0%,#21252b 55%,#25262a 100%);
+    border-bottom:1px solid #68604e;
+  }
+  #static-roster .crest {
+    display:grid; place-items:center; width:34px; height:34px; flex:none;
+    color:var(--gold); border:1px solid #6e5b40; background:#302820; border-radius:6px;
+  }
+  #static-roster .window-name { display:flex; align-items:baseline; gap:10px; flex:1; flex-wrap:wrap }
+  #static-roster .window-name span, #static-roster small, #static-roster .window-footer { color:var(--muted) }
+  #static-roster .window-name span { font:12px ui-monospace,monospace }
+  #static-roster .add-member { display:flex; align-items:center; gap:5px; color:var(--gold); border-color:#6e5b40 }
+  #static-roster .window-body { display:grid; grid-template-columns:1fr 1.09fr }
+  #static-roster .roster, #static-roster .inspection { min-width:0; padding:14px }
+  #static-roster .inspection { background:var(--panel); border-left:1px solid var(--line) }
+  #static-roster .section-header { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:11px; flex-wrap:wrap }
+  #static-roster .section-header > span { color:var(--muted); font-size:12px }
+  #static-roster #static-refresh { font-size:12px }
+  #static-roster .status-update { color:var(--muted); font-size:12px; margin-bottom:7px }
+  #static-roster .roster-labels, #static-roster .member {
+    display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,.65fr) auto;
+    align-items:center; gap:7px; padding-inline:8px;
+  }
+  #static-roster .roster-labels { color:var(--muted); font-size:12px; padding-block:5px; border-bottom:1px solid var(--line) }
+  #static-roster .roster-labels > :last-child { min-width:48px; text-align:center }
+  #static-roster .member { min-height:53px; border-bottom:1px solid var(--line) }
+  #static-roster .compact .member { min-height:44px }
+  #static-roster .member:has([aria-pressed="true"]) { background:var(--selected); box-shadow:inset 2px 0 var(--gold) }
+  #static-roster .member .name-select { padding:3px 0; border:0; background:transparent; text-align:left; display:grid }
+  #static-roster .name-select[aria-pressed="true"] > strong { color:var(--gold) }
+  #static-roster .member .invite { width:48px; padding-inline:2px; font-size:12px }
+  #static-roster .summary { display:grid; font-variant-numeric:tabular-nums }
+  #static-roster .presence { font-size:12px; display:flex; align-items:center; gap:5px; color:var(--quiet) }
+  #static-roster .presence::before { content:""; width:6px; height:6px; border-radius:50%; border:1px solid currentColor; flex:none }
+  #static-roster .presence.online, #static-roster .done { color:var(--green) }
+  #static-roster .presence.party { color:var(--blue) }
+  #static-roster .presence.online::before, #static-roster .presence.party::before { background:currentColor }
+  #static-roster .presence.unknown::before { border-radius:0; transform:rotate(45deg) }
+  #static-roster .detail-title { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:5px; flex-wrap:wrap }
+  #static-roster .detail-title h2 { color:var(--gold); font-size:16px }
+  #static-roster .snapshot { color:var(--muted); font-size:12px }
+  #static-roster .plan-select { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:8px }
+  #static-roster .plan-select select { max-width:100% }
+  #static-roster .meter-line { display:flex; align-items:center; gap:9px; margin:10px 0; font-variant-numeric:tabular-nums; flex-wrap:wrap }
+  #static-roster .meter-line strong { color:var(--gold) }
+  #static-roster .meter { flex:1; min-width:42px; height:5px; background:#353d47; border-radius:4px; overflow:hidden }
+  #static-roster .meter span { display:block; height:100%; background:var(--gold) }
+  #static-roster .gear { width:100%; border-collapse:collapse; text-align:left; font-size:12px }
+  #static-roster .gear th, #static-roster .gear td { padding:4px 4px; border-bottom:1px solid var(--line); vertical-align:top }
+  #static-roster .gear th { color:var(--muted); font-weight:500 }
+  #static-roster .gear td:first-child, #static-roster .gear td:last-child { white-space:nowrap }
+  #static-roster .gear .pending { color:var(--gold) }
+  #static-roster .gear .target { color:var(--muted) }
+  #static-roster .detail-note { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px }
+  #static-roster .window-footer { display:flex; justify-content:space-between; gap:6px; border-top:1px solid var(--line); padding:8px 14px; font-size:12px }
+  #static-roster .source-warning { padding:8px 14px; color:var(--gold); border-bottom:1px solid var(--line) }
+  #static-roster .overlay { position:absolute; inset:0; background:#090d14aa; display:grid; place-items:start center; padding:55px 10px 10px; z-index:2 }
+  #static-roster .picker { width:min(100%,440px); background:var(--panel); border:1px solid #626167; border-radius:7px; padding:14px; box-shadow:0 12px 30px #0008 }
+  #static-roster .fields { display:grid; grid-template-columns:1fr 1.4fr; gap:8px; margin-bottom:10px }
+  #static-roster .fields label { display:grid; gap:4px; min-width:0; color:var(--muted) }
+  #static-roster .candidate { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid var(--line) }
+  #static-roster .candidate small { display:block }
+  @media (max-width:700px) {
+    #static-roster .window-body { grid-template-columns:minmax(0,1fr) }
+    #static-roster .inspection { border-left:0; border-top:1px solid var(--line) }
+  }
+  @media (max-width:390px) {
+    #static-roster .roster, #static-roster .inspection { padding-inline:8px }
+    #static-roster .roster-labels, #static-roster .member { padding-inline:4px; gap:4px }
+    #static-roster .window-bar { padding-inline:9px; gap:7px }
+  }
+  @media (pointer:coarse) {
+    #static-roster button, #static-roster select, #static-roster input { min-height:44px }
+  }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('static-roster');
+  const find = id => root.querySelector('#static-' + id);
+  const roster = [
+    {id:1,name:'秋山望',world:'神意之地',job:'武士',role:'近战',state:'online',level:780,missing:[1,4,10]},
+    {id:2,name:'白榆',world:'幻影群岛',job:'学者',role:'治疗',state:'party',level:782,missing:[5,10]},
+    {id:3,name:'长夜归人',world:'萌芽池',job:'绝枪战士',role:'坦克',state:'online',level:778,missing:[0,2,3,6,9]},
+    {id:4,name:'远潮',world:'神意之地',job:'占星术士',role:'治疗',state:'party',level:784,missing:[]},
+    {id:5,name:'夏雾',world:'红玉海',job:'舞者',role:'远程',state:'online'},
+    {id:6,name:'弦月眠',world:'神意之地',job:'黑魔法师',role:'法系',state:'offline',level:775,missing:[0,1,3,5,7,10],snapshot:'昨天 22:14 · 上次记录'},
+    {id:7,name:'石间风',world:'幻影群岛',job:'骑士',role:'坦克',state:'unknown'}
+  ];
+  const pool = [
+    {id:8,name:'寻梅',world:'神意之地',job:'白魔法师',role:'治疗',state:'online',source:'好友'},
+    {id:9,name:'谷雨',world:'神意之地',job:'忍者',role:'近战',state:'offline',source:'普通通讯贝'},
+    {id:10,name:'青岚',world:'红玉海',job:'龙骑士',role:'近战',state:'unknown',source:'跨服通讯贝'},
+    ...roster.map(member => ({...member,source:member.state === 'unknown' ? '跨服通讯贝' : '好友'}))
+  ];
+  const pieces = [
+    ['武器','零式武器'],['头部','强化神典石头冠'],['身体','零式上衣'],
+    ['手部','强化神典石手套'],['腿部','零式长裤'],['脚部','强化神典石长靴'],
+    ['耳饰','零式耳坠'],['项链','强化神典石项链'],['手镯','零式手镯'],
+    ['戒指一','零式戒指'],['戒指二','强化神典石戒指']
+  ];
+  const defaultTargets = pieces.map(([,name]) => name);
+  const alternateTargets = defaultTargets.map((name,index) => index === 1 ? '零式头冠' : name);
+  const defaultPlan = {name:'标准方案',targets:defaultTargets};
+  const plansByJob = new Map([
+    ['武士',[defaultPlan,{name:'备选方案',targets:alternateTargets}]],
+    ...['学者','绝枪战士','占星术士','黑魔法师'].map(job => [job,[defaultPlan]])
+  ]);
+  const planChoices = new Map();
+  const statuses = {online:'在线',party:'已入队',offline:'离线',unknown:'状态未知'};
+  const demoPresence = new Map([[5,'offline'],[6,'online'],[7,'online'],[10,'offline']]);
+  const invites = new Set();
+  const options = {compact:false};
+  let active = 1;
+  let comparedMateria = false;
+  let onlyMissing = false;
+
+  function getPlan(member) {
+    return plansByJob.get(member.job)?.[planChoices.get(member.job) ?? 0];
+  }
+
+  function currentItem(member,index) {
+    const item = defaultTargets[index];
+    if (!member.missing.includes(index)) return item;
+    if (index === 1) return '零式头冠';
+    return item.startsWith('零式') ? '神典石装备' : '未强化神典石装备';
+  }
+
+  function graduatedCount(member,plan) {
+    return plan.targets.filter((target,index) => target === currentItem(member,index)).length;
+  }
+
+  function renderRoster(){
+    find('online').textContent = roster.filter(member => ['online','party'].includes(member.state)).length + ' 人在线 / ' + roster.length + ' 名成员';
+    find('rows').innerHTML = roster.map(member => {
+      const invited = invites.has(member.id);
+      const canInvite = member.state === 'online' && !invited;
+      const plan = getPlan(member);
+      const progress = plan && member.level ? `毕业 ${graduatedCount(member,plan)}/${pieces.length}` : '未配置方案';
+      return `<div class="member">
+        <button type="button" class="name-select" data-member="${member.id}" aria-pressed="${member.id === active}"><strong>${member.name}</strong><small>${member.world}</small></button>
+        <span class="presence ${member.state}">${statuses[member.state]}</span>
+        <span class="summary">${member.level ? `<strong>${member.level}</strong><small>${progress}</small>` : '<small>未检查</small>'}</span>
+        <button type="button" class="invite" data-invite="${member.id}" ${canInvite ? '' : 'disabled'} aria-label="${canInvite ? '邀请' + member.name : (invited ? '邀请待回应' : statuses[member.state])}">${invited ? '待回应' : canInvite ? '邀请' : '—'}</button>
+      </div>`;
+    }).join('');
+  }
+
+  function renderGear(){
+    const member = roster.find(entry => entry.id === active);
+    const panel = find('inspection');
+    if (!member) {
+      panel.innerHTML = '<h2>装备详情</h2><p class="snapshot">添加队员后选择角色。</p>';
+      return;
+    }
+    const timestamp = member.snapshot || '今天 20:31 · 装备快照';
+    const canInspect = ['online','party'].includes(member.state);
+    const heading = `<div class="detail-title"><h2>${member.name} · 装备详情</h2><span class="snapshot">${member.level ? timestamp : '未检查'}</span></div>`;
+    const inspectLabel = member.state === 'offline' ? '离线，无法检查' : '暂时无法检查';
+    const inspect = `<button type="button" id="static-examine" ${canInspect ? '' : 'disabled'}>${canInspect ? '查看装备' : inspectLabel}</button>`;
+    const remove = '<button type="button" id="static-remove">移出名单</button>';
+    const plans = plansByJob.get(member.job) || [];
+    const selectedPlan = planChoices.get(member.job) ?? 0;
+    const plan = getPlan(member);
+    const planSelector = plans.length > 1
+      ? `<label class="plan-select snapshot">毕业方案<select id="static-plan">${plans.map((entry,index) => `<option value="${index}" ${index === selectedPlan ? 'selected' : ''}>${entry.name} · 当前版本（演示）</option>`).join('')}</select></label>`
+      : `<p class="plan-select snapshot">${plan ? '毕业方案 · 标准方案 · 当前版本（演示）' : '当前版本尚未配置该职业的毕业方案'}</p>`;
+    if (!member.level) {
+      panel.innerHTML = heading + planSelector + `<p class="snapshot">${canInspect ? '查看装备后可记录当前职业的配装。' : '当前没有可用的装备快照。'}</p><div class="detail-note">${remove}${inspect}</div>`;
+      return;
+    }
+    const graduated = plan ? graduatedCount(member,plan) : 0;
+    const tableRows = pieces.map(([slot],index) => {
+      const current = currentItem(member,index);
+      const target = plan?.targets[index];
+      const pending = target && target !== current;
+      if (plan && onlyMissing && !pending) return '';
+      return `<tr><td>${slot}</td><td>${current}</td><td class="target">${target ? (pending ? target : '同当前装备') : '—'}</td><td class="${pending ? 'pending' : 'done'}">${target ? (pending ? '待换' : '✓ 毕业') : '—'}</td></tr>`;
+    }).join('');
+    panel.innerHTML = heading + planSelector + `<div class="meter-line"><span>${member.job} · 装等 <strong>${member.level}</strong></span>${plan ? `<div class="meter" aria-hidden="true"><span style="width:${graduated / pieces.length * 100}%"></span></div><strong>毕业 ${graduated}/${pieces.length}</strong>` : ''}</div>
+      ${plan ? `<label class="snapshot"><input type="checkbox" id="static-missing" ${onlyMissing ? 'checked' : ''}> 只看待换部位</label>` : ''}
+      <table class="gear"><thead><tr><th>部位</th><th>当前装备</th><th>目标毕业装</th><th>状态</th></tr></thead><tbody>${tableRows || '<tr><td colspan="4">全部部位已毕业</td></tr>'}</tbody></table>
+      <div class="detail-note"><button type="button" id="static-materia" aria-expanded="${comparedMateria}">魔晶石${comparedMateria ? ' ▴' : ' ▾'}</button>${remove}${inspect}</div>
+      ${comparedMateria ? '<p class="snapshot">武器魔晶石已达标。其他部位的镶嵌数据待检查。</p>' : ''}`;
+  }
+
+  function renderCandidates(){
+    const source = find('source').value;
+    const query = find('search').value.trim().toLowerCase();
+    find('results').innerHTML = pool.filter(member => member.source === source && member.name.toLowerCase().includes(query)).map(member => {
+      const exists = roster.some(entry => entry.id === member.id);
+      return `<div class="candidate"><span>${member.name}<small>${member.world}</small></span><button type="button" data-add="${member.id}" ${exists ? 'disabled' : ''}>${exists ? '已添加' : '添加'}</button></div>`;
+    }).join('') || '<p>没有匹配角色</p>';
+  }
+
+  function closePicker(){
+    find('picker').hidden = true;
+    find('add').focus();
+  }
+
+  root.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.dataset.member) {
+      active = Number(button.dataset.member);
+      comparedMateria = false;
+      renderRoster();
+      renderGear();
+      find('rows').querySelector(`[data-member="${active}"]`).focus();
+    }
+    if (button.dataset.invite) {
+      invites.add(Number(button.dataset.invite));
+      button.disabled = true;
+      button.textContent = '待回应';
+      const warning = find('warning');
+      warning.hidden = false;
+      warning.setAttribute('role','status');
+      warning.textContent = '演示：已发出邀请，等待成员回应。';
+    }
+    if (button.id === 'static-refresh') {
+      roster.forEach(member => {
+        member.state = demoPresence.get(member.id) ?? member.state;
+      });
+      renderRoster();
+      renderGear();
+      find('status-update').textContent = `刚刚刷新 · 已检查全部 ${roster.length} 名队员`;
+    }
+    if (button.id === 'static-add') {
+      renderCandidates();
+      find('picker').hidden = false;
+      find('search').focus();
+    }
+    if (button.id === 'static-close') closePicker();
+    if (button.dataset.add) {
+      const member = pool.find(entry => entry.id === Number(button.dataset.add));
+      if (!roster.some(entry => entry.id === member.id)) roster.push(member);
+      if (active === null) {
+        active = member.id;
+        renderGear();
+      }
+      renderCandidates();
+      renderRoster();
+      find('search').focus();
+    }
+    if (button.id === 'static-materia') {
+      comparedMateria = !comparedMateria;
+      renderGear();
+      find('materia').focus();
+    }
+    if (button.id === 'static-examine') {
+      const member = roster.find(entry => entry.id === active);
+      if (!member.level) {
+        member.level = 777;
+        member.missing = [0,2,4,6,10];
+        renderRoster();
+      }
+      member.snapshot = '刚刚记录';
+      renderGear();
+      find('examine').focus();
+    }
+    if (button.id === 'static-remove') {
+      const index = roster.findIndex(member => member.id === active);
+      roster.splice(index,1);
+      active = roster[Math.min(index,roster.length - 1)]?.id ?? null;
+      comparedMateria = false;
+      renderRoster();
+      renderGear();
+      (find('rows').querySelector('[aria-pressed="true"]') || find('add')).focus();
+    }
+  });
+  root.addEventListener('change', event => {
+    if (event.target.id === 'static-source') renderCandidates();
+    if (event.target.id === 'static-plan') {
+      const member = roster.find(entry => entry.id === active);
+      planChoices.set(member.job,Number(event.target.value));
+      renderRoster();
+      renderGear();
+      find('plan').focus();
+    }
+    if (event.target.id === 'static-missing') {
+      onlyMissing = event.target.checked;
+      renderGear();
+      find('missing').focus();
+    }
+  });
+  find('search').addEventListener('input',renderCandidates);
+  root.addEventListener('keydown',event => {
+    const picker = find('picker');
+    if (picker.hidden) return;
+    if (event.key === 'Escape') closePicker();
+    if (event.key === 'Tab') {
+      const controls = [...picker.querySelectorAll('button:not(:disabled), select, input')];
+      const first = controls[0];
+      const last = controls.at(-1);
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  renderRoster();
+  renderGear();
+  if (globalThis.Tweak) {
+    const window = root.querySelector('.game-window');
+    const tweak = new Tweak({container:window,onChange:() => window.classList.toggle('compact',options.compact)});
+    tweak.addToggle(options,'compact',{label:'紧凑名单'});
+  }
+})();
+</script>

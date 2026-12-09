@@ -1,0 +1,9 @@
+.vs/
+bin/
+obj/
+.build-cache/
+.dotnet-home/
+.nuget-packages/
+local-nuget/
+*.user
+*.suo
