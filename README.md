@@ -1,10 +1,22 @@
 # FF14 国服卫月固定队
 
-通过 `/static` 打开固定队面板，在同一处看队员在线状态、发送游戏内邀请和检查装备进度。当前版本包含设计方案及交互原型，使用演示数据。
+通过 `/static` 打开固定队面板，在同一处看队员在线状态、发送游戏内邀请和检查装备进度。
 
-## 界面
+## 工程结构
 
-打开 `ui/static-roster.html` 查看原型。左侧是固定队名单和邀请操作，右侧是选中队员的装备详情。选中「秋山望」可以切换两套武士毕业方案。
+- `StaticRoster.slnx` 是 VS Code 和 .NET 使用的解决方案。
+- `src/StaticRoster/RosterWindow.cs` 绘制双栏面板。左侧是固定队名单和邀请操作，右侧是装备详情。
+- `src/StaticRoster/GameRoster.cs` 读取游戏社交名单、请求刷新及发送游戏原生邀请，并从检查窗口采集装备。
+- `src/StaticRoster/Data/gear-plans.json` 保存随插件发布的毕业方案。文件初始为空，导入实测的国服配装后会按职业显示进度。
+- `ui/static-roster.html` 是可独立查看的界面原型，使用演示数据。
+
+## 构建与加载
+
+在仓库根目录运行 `dotnet build StaticRoster.slnx -c Release`。SDK 需要指向 API 15 的 Dalamud 安装目录。如果国服安装位置未被识别，将环境变量 `DALAMUD_HOME` 设置为包含 `Dalamud.dll` 的目录。
+
+在游戏里打开 `/xldev`，将 `src/StaticRoster/bin/Release/StaticRoster.dll` 添加为开发插件位置。加载后使用 `/static` 打开面板。
+
+毕业方案使用一个 JSON 数组。每套包含 `Id`、`Patch`、`JobId`、`Name` 和 `Items`，其中 `JobId` 是国服客户端职业行 ID，`Items` 的键是 `GearPlans.cs` 中的部位编号，值是对应的国服物品行 ID。
 
 ## 首版范围
 
@@ -16,4 +28,4 @@
 
 ## 国服验证
 
-目标环境为 XIVLauncherCN 6.8.1、Dalamud 15.0.4.2（API 15）、.NET 10。DSH 已验证官方 SamplePlugin 可编译。正式实现前先在游戏内验证三类来源能否后台刷新，并分别验证同服、跨服好友、跨服通讯贝邀请及装备检查接口。
+已使用 Dalamud 15.0.4.2（API 15）和 .NET 10 编译首个开发版。尚需在国服游戏内验证三类来源能否后台刷新，以及同服、跨服好友、跨服通讯贝邀请和装备检查。当前实现读取客户端已提供的通讯贝成员快照。收到刷新请求后，只有观测到名单变化才更新记录时间。

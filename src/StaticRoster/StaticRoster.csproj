@@ -1,0 +1,17 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.1.0.0</Version>
+    <LangVersion>13</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Author>YOMI-YAYOI</Author>
+    <Name>固定队</Name>
+    <Punchline>查看固定队成员状态、邀请入队和核对装备。</Punchline>
+    <Description>使用 /static 打开固定队面板。</Description>
+    <RepoUrl>https://github.com/YOMI-YAYOI/ff14-static-roster</RepoUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="Data/gear-plans.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

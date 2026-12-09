@@ -1,0 +1,316 @@
+using System.Collections.Concurrent;
+using Dalamud.Game.ClientState.Objects.SubKinds;
+using Dalamud.Plugin.Services;
+using FFXIVClientStructs.FFXIV.Client.Game;
+using FFXIVClientStructs.FFXIV.Client.UI.Agent;
+using FFXIVClientStructs.FFXIV.Client.UI.Info;
+using OnlineStatus = FFXIVClientStructs.FFXIV.Client.UI.Info.InfoProxyCommonList.CharacterData.OnlineStatus;
+
+namespace StaticRoster;
+
+internal enum SocialSource { Friends, Linkshell, CrossWorldLinkshell }
+internal enum Presence { Unknown, Offline, Online, InParty }
+
+internal sealed record Contact(RosterMember Member, Presence Presence, ushort CurrentWorld);
+internal sealed record SocialList(Contact[] Contacts, DateTimeOffset? ChangedAt, string RefreshStatus);
+internal sealed record GameView(ulong Owner, SocialList[] SocialLists, HashSet<ulong> Party, string? InviteBlock, string Message);
+
+internal sealed unsafe class GameRoster(
+    IClientState client, IPlayerState player, IPartyList party, IObjectTable objects, IPluginLog log)
+{
+    internal static readonly string[] SourceNames = ["好友", "普通通讯贝", "跨服通讯贝"];
+    private static readonly SocialList EmptyList = new([], null, "尚未读取到名单");
+    private static readonly GameView Empty = new(0, [EmptyList, EmptyList, EmptyList], [], "请先登录游戏", "");
+    private readonly ConcurrentQueue<Action> actions = new();
+    private readonly DateTimeOffset?[] refreshDeadline = new DateTimeOffset?[SourceNames.Length];
+    private DateTimeOffset nextRead;
+    private DateTimeOffset nextRefresh;
+    private GameView view = Empty;
+    private (ulong Owner, ulong Member, uint EntityId, uint JobId, DateTimeOffset Deadline, bool SeenCleared)? pendingInspect;
+    internal readonly ConcurrentQueue<(ulong Owner, ulong Member, GearSnapshot Snapshot)> GearResults = new();
+    internal readonly ConcurrentQueue<(ulong Owner, ulong Member, bool Sent)> InviteResults = new();
+    public GameView View => Volatile.Read(ref view);
+
+    public void RequestRefresh(ulong owner) => actions.Enqueue(() =>
+    {
+        var now = DateTimeOffset.UtcNow;
+        if (owner == 0 || View.Owner != owner || now < nextRefresh)
+            return;
+
+        nextRefresh = now.AddSeconds(5);
+        var lists = View.SocialLists.ToArray();
+        for (var i = 0; i < lists.Length; i++)
+        {
+            var proxy = GetProxy(i);
+            var requested = proxy != null && TryRequest(proxy);
+            refreshDeadline[i] = requested ? now.AddSeconds(4) : null;
+            lists[i] = lists[i] with { RefreshStatus = requested ? "等待响应" : "未更新" };
+        }
+        view = View with { SocialLists = lists, Message = "已在面板内检查三个名单来源。" };
+    });
+
+    public void Invite(ulong owner, RosterMember member) => actions.Enqueue(() =>
+    {
+        if (View.Owner != owner || owner == 0)
+            return;
+        var (currentParty, block) = ReadParty();
+        var (presence, contact) = Lookup(View with { Party = currentParty }, member.ContentId);
+        if (block is not null || presence != Presence.Online || contact is null)
+        {
+            FinishInvite(owner, member.ContentId, false, block ?? "该成员当前无法邀请。");
+            return;
+        }
+
+        try
+        {
+            var proxy = InfoProxyPartyInvite.Instance();
+            var world = contact.CurrentWorld != 0 ? contact.CurrentWorld : member.HomeWorld;
+            var sent = proxy != null && proxy->InviteToParty(member.ContentId, contact.Member.Name, world);
+            FinishInvite(owner, member.ContentId, sent,
+                sent ? $"已请求邀请 {member.Name}，等待对方回应。" : $"游戏未接受对 {member.Name} 的邀请请求。");
+        }
+        catch (InvalidOperationException ex)
+        {
+            log.Warning(ex, "Native party invite unavailable");
+            FinishInvite(owner, member.ContentId, false, "当前客户端的邀请入口不可用。");
+        }
+    });
+
+    public void Examine(ulong owner, RosterMember member) => actions.Enqueue(() =>
+    {
+        if (owner == 0 || View.Owner != owner)
+            return;
+        if (pendingInspect is not null)
+        {
+            SetMessage("正在等待上一次装备检查。");
+            return;
+        }
+
+        var identity = Lookup(View, member.ContentId).Contact?.Member ?? member;
+        var target = objects.OfType<IPlayerCharacter>().FirstOrDefault(character =>
+            character.HomeWorld.RowId == identity.HomeWorld &&
+            string.Equals(character.Name.TextValue, identity.Name, StringComparison.Ordinal));
+        var agent = AgentInspect.Instance();
+        if (target is null || agent == null)
+        {
+            SetMessage("当前游戏场景无法检查该角色的装备。");
+            return;
+        }
+
+        try
+        {
+            var wasReady = agent->FetchCharacterDataStatus == 2 && agent->CurrentEntityId == target.EntityId;
+            agent->ExamineCharacter(target.EntityId);
+            var seenCleared = !wasReady || agent->FetchCharacterDataStatus != 2;
+            pendingInspect = (owner, member.ContentId, target.EntityId, target.ClassJob.RowId, DateTimeOffset.UtcNow.AddSeconds(8), seenCleared);
+            SetMessage($"正在检查 {member.Name} 的装备。");
+        }
+        catch (InvalidOperationException ex)
+        {
+            log.Warning(ex, "Native examine unavailable");
+            SetMessage("当前客户端的装备检查入口不可用。");
+        }
+    });
+
+    public void Update(bool visible)
+    {
+        var owner = client.IsLoggedIn ? player.ContentId : 0;
+        if (owner != View.Owner)
+        {
+            view = Empty with { Owner = owner };
+            pendingInspect = null;
+            nextRead = nextRefresh = default;
+            Array.Clear(refreshDeadline);
+            while (actions.TryDequeue(out _)) { }
+        }
+        if (owner == 0)
+            return;
+
+        while (actions.TryDequeue(out var action))
+            action();
+        ReadEquipment();
+        var now = DateTimeOffset.UtcNow;
+        if (!visible || now < nextRead)
+            return;
+
+        nextRead = now.AddSeconds(1);
+        var lists = View.SocialLists.Select((previous, index) => ReadList(previous, index, now)).ToArray();
+        var (members, inviteBlock) = ReadParty();
+        view = View with
+        {
+            SocialLists = lists,
+            Party = members,
+            InviteBlock = inviteBlock
+        };
+    }
+
+    public static (Presence Presence, Contact? Contact) Lookup(GameView state, ulong id)
+    {
+        var contacts = state.SocialLists.SelectMany(list => list.Contacts).Where(contact => contact.Member.ContentId == id).ToArray();
+        var best = contacts.FirstOrDefault(contact => contact.Presence == Presence.Online)
+            ?? contacts.FirstOrDefault(contact => contact.Presence == Presence.Offline)
+            ?? contacts.FirstOrDefault();
+        return state.Party.Contains(id) ? (Presence.InParty, best) : (best?.Presence ?? Presence.Unknown, best);
+    }
+
+    private static InfoProxyCommonList* GetProxy(int index) => index switch
+    {
+        0 => (InfoProxyCommonList*)InfoProxyFriendList.Instance(),
+        1 => (InfoProxyCommonList*)InfoProxyLinkshellMember.Instance(),
+        2 => (InfoProxyCommonList*)InfoProxyCrossWorldLinkshellMember.Instance(),
+        _ => null
+    };
+
+    private bool TryRequest(InfoProxyCommonList* proxy)
+    {
+        try { return proxy->RequestData(); }
+        catch (InvalidOperationException ex)
+        {
+            log.Debug(ex, "Native social list refresh unavailable");
+            return false;
+        }
+    }
+
+    private SocialList ReadList(SocialList previous, int index, DateTimeOffset now)
+    {
+        var values = ReadContacts(GetProxy(index));
+        if (!values.SequenceEqual(previous.Contacts))
+        {
+            refreshDeadline[index] = null;
+            return new(values, now, values.Length == 0 ? "尚未读取到名单" : "客户端名单有更新");
+        }
+        if (refreshDeadline[index] is { } deadline && now >= deadline)
+        {
+            refreshDeadline[index] = null;
+            return previous with { RefreshStatus = "未确认更新" };
+        }
+        return previous;
+    }
+
+    private Contact[] ReadContacts(InfoProxyCommonList* proxy)
+    {
+        if (proxy == null)
+            return [];
+        var contacts = new List<Contact>();
+        try
+        {
+            var count = Math.Min(proxy->GetEntryCount(), 1024u);
+            for (uint index = 0; index < count; index++)
+            {
+                var entry = proxy->GetEntry(index);
+                if (entry == null || entry->ContentId == 0 || entry->ContentId == View.Owner || entry->HomeWorld == 0)
+                    continue;
+                var name = entry->NameString;
+                if (string.IsNullOrWhiteSpace(name))
+                    continue;
+                var flags = entry->State;
+                var presence = (flags & (OnlineStatus.NotFound | OnlineStatus.WaitingForFriendListApproval | OnlineStatus.WaitingForLinkshellApproval)) != 0
+                    ? Presence.Unknown
+                    : flags == 0 || (flags & (OnlineStatus.OfflineExd | OnlineStatus.Disconnected)) != 0
+                        ? Presence.Offline
+                        : Presence.Online;
+                contacts.Add(new(new(entry->ContentId, name, entry->HomeWorld), presence, entry->CurrentWorld));
+            }
+        }
+        catch (InvalidOperationException ex) { log.Debug(ex, "Native social list unavailable"); }
+        return contacts.OrderBy(contact => contact.Member.ContentId).ToArray();
+    }
+
+    private (HashSet<ulong> Members, string? InviteBlock) ReadParty()
+    {
+        var members = party.Select(item => (ulong)item.ContentId).Where(id => id != 0).ToHashSet();
+        var crossRealm = InfoProxyCrossRealm.Instance();
+        if (crossRealm != null && crossRealm->IsInCrossRealmParty)
+        {
+            var groups = crossRealm->CrossRealmGroups;
+            var index = crossRealm->LocalPlayerGroupIndex;
+            if (index >= crossRealm->GroupCount || index >= groups.Length)
+                return (members, "等待跨服队伍状态");
+            ref var group = ref groups[index];
+            var groupMembers = group.GroupMembers;
+            for (var slot = 0; slot < Math.Min(group.GroupMemberCount, groupMembers.Length); slot++)
+            {
+                if (groupMembers[slot].ContentId != 0)
+                    members.Add(groupMembers[slot].ContentId);
+            }
+            if (crossRealm->IsInAllianceRaid || group.GroupMemberCount >= 8)
+                return (members, "队伍已满或处于团队中");
+            return (members, crossRealm->IsPartyLeader ? null : "只有队长可以邀请");
+        }
+        if (party.IsAlliance || party.Length >= 8)
+            return (members, "队伍已满或处于团队中");
+        if (party.Length > 1 && (ulong)(party[(int)party.PartyLeaderIndex]?.ContentId ?? 0) != View.Owner)
+            return (members, "只有队长可以邀请");
+        return (members, null);
+    }
+
+    private void ReadEquipment()
+    {
+        if (pendingInspect is not { } request)
+            return;
+        var agent = AgentInspect.Instance();
+        var ready = agent != null && agent->FetchCharacterDataStatus == 2 && agent->CurrentEntityId == request.EntityId;
+        if (!ready && !request.SeenCleared)
+        {
+            request.SeenCleared = true;
+            pendingInspect = request;
+        }
+        if (ready && request.SeenCleared)
+        {
+            var items = new Dictionary<int, uint>();
+            foreach (var (slot, _) in GearPlans.Slots)
+            {
+                var id = agent->Items[slot].ItemId;
+                if (id is >= 1000000 and < 2000000)
+                    id -= 1000000;
+                if (id != 0)
+                    items[slot] = id;
+            }
+            if (items.Count > 0)
+            {
+                var materia = ReadMateria(items);
+                GearResults.Enqueue((request.Owner, request.Member, new(request.JobId, DateTimeOffset.UtcNow, items, materia)));
+                pendingInspect = null;
+                SetMessage("装备记录已更新。");
+                return;
+            }
+        }
+        if (DateTimeOffset.UtcNow >= request.Deadline)
+        {
+            pendingInspect = null;
+            SetMessage("未收到装备数据，保留上一次记录。");
+        }
+    }
+
+    private static Dictionary<int, Meld[]> ReadMateria(Dictionary<int, uint> items)
+    {
+        var result = new Dictionary<int, Meld[]>();
+        var inventory = InventoryManager.Instance();
+        var container = inventory == null ? null : inventory->GetInventoryContainer(InventoryType.Examine);
+        if (container == null || !container->IsLoaded)
+            return result;
+        foreach (var (slot, id) in items)
+        {
+            var item = container->GetInventorySlot(slot);
+            if (item == null || item->GetItemId() != id)
+                continue;
+            var melds = new List<Meld>();
+            for (byte index = 0; index < 5; index++)
+            {
+                var type = item->GetMateriaId(index);
+                if (type != 0)
+                    melds.Add(new(type, item->GetMateriaGrade(index)));
+            }
+            result.Add(slot, melds.ToArray());
+        }
+        return result;
+    }
+
+    private void SetMessage(string message) => view = View with { Message = message };
+
+    private void FinishInvite(ulong owner, ulong member, bool sent, string message)
+    {
+        InviteResults.Enqueue((owner, member, sent));
+        SetMessage(message);
+    }
+}
