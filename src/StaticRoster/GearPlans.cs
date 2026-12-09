@@ -36,6 +36,7 @@ internal sealed class GearPlans
     public string WorldName(ushort id) => data.GetExcelSheet<World>().GetRowOrDefault(id)?.Name.ToString() ?? id.ToString();
     public string JobName(uint id) => data.GetExcelSheet<ClassJob>().GetRowOrDefault(id)?.Name.ToString() ?? id.ToString();
     public string ItemName(uint id) => id == 0 ? "—" : data.GetExcelSheet<Item>().GetRowOrDefault(id)?.Name.ToString() ?? id.ToString();
+    public int? MateriaSlotCount(uint id) => data.GetExcelSheet<Item>().GetRowOrDefault(id)?.MateriaSlotCount;
 
     public MateriaDisplay DescribeMateria(Meld meld)
     {

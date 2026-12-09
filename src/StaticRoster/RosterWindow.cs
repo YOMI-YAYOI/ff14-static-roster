@@ -452,7 +452,7 @@ internal sealed class RosterWindow : Window
             ImGui.TextWrapped(gear.ItemName(item));
             ImGui.TableSetColumnIndex(2);
             if (snapshot.Materia?.GetValueOrDefault(slot) is { Length: > 0 } melds)
-                DrawMateriaDots(melds, dotStep, lineHeight);
+                DrawMateriaDots(melds, gear.MateriaSlotCount(item), dotStep, lineHeight);
             if (comparing)
             {
                 ImGui.TableSetColumnIndex(3);
@@ -464,7 +464,7 @@ internal sealed class RosterWindow : Window
         ImGui.EndTable();
     }
 
-    private void DrawMateriaDots(Meld[] melds, float step, float height)
+    private void DrawMateriaDots(Meld[] melds, int? regularSlots, float step, float height)
     {
         var drawList = ImGui.GetWindowDrawList();
         for (var index = 0; index < melds.Length; index++)
@@ -473,9 +473,15 @@ internal sealed class RosterWindow : Window
                 ImGui.SameLine(0, 0);
             ImGui.Dummy(new Vector2(step, height));
             var center = ImGui.GetItemRectMin() + new Vector2(step / 2, height / 2);
-            drawList.AddCircleFilled(center, step * 0.44f, ImGui.GetColorU32(new Vector4(0.20f, 0.69f, 0.98f, 0.22f)));
-            drawList.AddCircleFilled(center, step * 0.33f, ImGui.GetColorU32(new Vector4(0.23f, 0.76f, 0.94f, 0.84f)));
-            drawList.AddCircleFilled(center, step * 0.18f, ImGui.GetColorU32(new Vector4(0.80f, 0.97f, 1f, 1f)));
+            var overmeld = regularSlots is { } slots && index >= slots;
+            // Meld.Grade is zero-based. The larger mark denotes an even-numbered grade.
+            var radius = step * ((melds[index].Grade & 1) == 1 ? 0.43f : 0.32f);
+            var glow = overmeld ? new Vector4(0.98f, 0.37f, 0.29f, 0.24f) : new Vector4(0.20f, 0.69f, 0.98f, 0.22f);
+            var ring = overmeld ? new Vector4(0.96f, 0.40f, 0.32f, 0.90f) : new Vector4(0.23f, 0.76f, 0.94f, 0.84f);
+            var core = overmeld ? new Vector4(1f, 0.84f, 0.76f, 1f) : new Vector4(0.80f, 0.97f, 1f, 1f);
+            drawList.AddCircleFilled(center, radius, ImGui.GetColorU32(glow));
+            drawList.AddCircleFilled(center, radius * 0.76f, ImGui.GetColorU32(ring));
+            drawList.AddCircleFilled(center, radius * 0.42f, ImGui.GetColorU32(core));
             if (ImGui.IsItemHovered())
                 DrawMateriaTooltip(gear.DescribeMateria(melds[index]));
         }
