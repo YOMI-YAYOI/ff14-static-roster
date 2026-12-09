@@ -44,9 +44,9 @@ internal sealed unsafe class GameRoster(
             var proxy = GetProxy(i);
             var requested = proxy != null && TryRequest(proxy);
             refreshDeadline[i] = requested ? now.AddSeconds(4) : null;
-            lists[i] = lists[i] with { RefreshStatus = requested ? "等待响应" : "未更新" };
+            lists[i] = lists[i] with { RefreshStatus = requested ? "等待更新" : "请求未受理" };
         }
-        view = View with { SocialLists = lists, Message = "已在面板内检查三个名单来源。" };
+        view = View with { SocialLists = lists, Message = "" };
     });
 
     public void Invite(ulong owner, RosterMember member) => actions.Enqueue(() =>
@@ -153,6 +153,22 @@ internal sealed unsafe class GameRoster(
         return state.Party.Contains(id) ? (Presence.InParty, best) : (best?.Presence ?? Presence.Unknown, best);
     }
 
+    public RosterMember? ResolveSocialMember(int index, ulong contentId, string name, uint world)
+    {
+        if (contentId != 0 && world is > 0 and <= ushort.MaxValue && !string.IsNullOrWhiteSpace(name))
+            return new(contentId, name, (ushort)world);
+
+        var candidates = ReadContacts(GetProxy(index))
+            .Select(contact => contact.Member)
+            .Where(member => contentId != 0 ? member.ContentId == contentId :
+                !string.IsNullOrWhiteSpace(name) && string.Equals(member.Name, name, StringComparison.Ordinal) &&
+                (world == 0 || member.HomeWorld == world))
+            .DistinctBy(member => member.ContentId)
+            .Take(2)
+            .ToArray();
+        return candidates.Length == 1 ? candidates[0] : null;
+    }
+
     private static InfoProxyCommonList* GetProxy(int index) => index switch
     {
         0 => (InfoProxyCommonList*)InfoProxyFriendList.Instance(),
@@ -177,12 +193,12 @@ internal sealed unsafe class GameRoster(
         if (!values.SequenceEqual(previous.Contacts))
         {
             refreshDeadline[index] = null;
-            return new(values, now, values.Length == 0 ? "尚未读取到名单" : "客户端名单有更新");
+            return new(values, values.Length == 0 ? null : now, values.Length == 0 ? "暂无名单" : "已有记录");
         }
         if (refreshDeadline[index] is { } deadline && now >= deadline)
         {
             refreshDeadline[index] = null;
-            return previous with { RefreshStatus = "未确认更新" };
+            return previous with { RefreshStatus = "未见变化" };
         }
         return previous;
     }

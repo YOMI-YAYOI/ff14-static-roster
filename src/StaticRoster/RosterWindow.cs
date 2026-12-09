@@ -76,6 +76,25 @@ internal sealed class RosterWindow : Window
         ImGui.PopStyleColor(Colors.Length);
     }
 
+    public bool Contains(ulong character, ulong member) =>
+        config.Rosters.GetValueOrDefault(character)?.Any(entry => entry.ContentId == member) == true;
+
+    public bool TryAddMember(ulong character, RosterMember member)
+    {
+        if (member.ContentId == character || Contains(character, member.ContentId))
+            return false;
+        if (!config.Rosters.TryGetValue(character, out var members))
+            config.Rosters[character] = members = [];
+        members.Add(member);
+        if (owner == character)
+        {
+            selected = member.ContentId;
+            selectedJob = 0;
+        }
+        save();
+        return true;
+    }
+
     public override void Draw()
     {
         var view = game.View;
@@ -131,15 +150,27 @@ internal sealed class RosterWindow : Window
 
     private static void DrawSources(GameView view)
     {
-        var labels = view.SocialLists.Select((list, index) =>
+        for (var index = 0; index < view.SocialLists.Length; index++)
         {
-            var timestamp = list.ChangedAt?.ToLocalTime().ToString("HH:mm");
-            var time = timestamp is null ? "" : $"（记录 {timestamp}）";
-            return $"{GameRoster.SourceNames[index]} · {list.RefreshStatus}{time}";
-        });
-        ImGui.PushStyleColor(ImGuiCol.Text, ImGui.GetStyle().Colors[(int)ImGuiCol.TextDisabled]);
-        ImGui.TextWrapped(string.Join("  /  ", labels));
-        ImGui.PopStyleColor();
+            if (index != 0 && ImGui.GetContentRegionAvail().X >= ImGui.GetFontSize() * 31)
+                ImGui.SameLine();
+            var list = view.SocialLists[index];
+            var status = list.RefreshStatus == "尚未读取到名单" ? "暂无名单" : list.RefreshStatus;
+            ImGui.TextDisabled($"{GameRoster.SourceNames[index]} · {status}");
+            if (!ImGui.IsItemHovered())
+                continue;
+            var detail = status switch
+            {
+                "请求未受理" => "客户端未接受这次刷新请求。",
+                "未见变化" => "未看到名单变化，暂时无法确认有无收到新数据。",
+                "等待更新" => "已发出请求，正在观察客户端名单。",
+                "已有记录" => "正在显示客户端最近提供的名单。",
+                _ => "客户端目前没有提供可用的名单。"
+            };
+            if (list.ChangedAt is { } timestamp)
+                detail += $" 最近记录 {timestamp.ToLocalTime():HH:mm}。";
+            ImGui.SetTooltip(detail);
+        }
     }
 
     private void DrawAdd(GameView view, List<RosterMember> members)
@@ -197,11 +228,8 @@ internal sealed class RosterWindow : Window
                 ImGui.BeginDisabled(entry.Added);
                 if (ImGui.Selectable($"+  {entry.Member.Name}  ·  {entry.World}"))
                 {
-                    members.Add(entry.Member);
-                    selected = entry.Member.ContentId;
-                    selectedJob = 0;
-                    save();
-                    ImGui.CloseCurrentPopup();
+                    if (TryAddMember(view.Owner, entry.Member))
+                        ImGui.CloseCurrentPopup();
                 }
                 ImGui.EndDisabled();
                 ImGui.Indent();
