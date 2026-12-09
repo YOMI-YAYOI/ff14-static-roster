@@ -17,7 +17,33 @@ internal sealed class RosterWindow : Window
     private int source;
     private string search = "";
     private bool onlyMissing;
-    private bool adding;
+    private bool focusSearch;
+    private bool openAddRequested;
+    private const string AddPopup = "添加队员###StaticRosterAdd";
+    private static readonly Vector4 Gold = new(0.91f, 0.78f, 0.56f, 1);
+    private static readonly Vector4 Panel = new(0.105f, 0.13f, 0.17f, 1);
+    private static readonly (ImGuiCol Slot, Vector4 Color)[] Colors =
+    [
+        (ImGuiCol.Text, new(0.95f, 0.93f, 0.89f, 1)),
+        (ImGuiCol.TextDisabled, new(0.65f, 0.69f, 0.75f, 1)),
+        (ImGuiCol.WindowBg, new(0.077f, 0.095f, 0.12f, 1)),
+        (ImGuiCol.ChildBg, Panel),
+        (ImGuiCol.PopupBg, Panel),
+        (ImGuiCol.Border, new(0.26f, 0.29f, 0.34f, 1)),
+        (ImGuiCol.TitleBg, new(0.16f, 0.14f, 0.12f, 1)),
+        (ImGuiCol.TitleBgActive, new(0.23f, 0.19f, 0.14f, 1)),
+        (ImGuiCol.TitleBgCollapsed, new(0.16f, 0.14f, 0.12f, 1)),
+        (ImGuiCol.Button, new(0.20f, 0.24f, 0.29f, 1)),
+        (ImGuiCol.ButtonHovered, new(0.31f, 0.27f, 0.20f, 1)),
+        (ImGuiCol.ButtonActive, new(0.38f, 0.31f, 0.23f, 1)),
+        (ImGuiCol.FrameBg, new(0.15f, 0.18f, 0.23f, 1)),
+        (ImGuiCol.Header, new(0.29f, 0.23f, 0.16f, 1)),
+        (ImGuiCol.HeaderHovered, new(0.34f, 0.28f, 0.20f, 1)),
+        (ImGuiCol.HeaderActive, new(0.38f, 0.31f, 0.23f, 1)),
+        (ImGuiCol.TableHeaderBg, new(0.15f, 0.18f, 0.22f, 1)),
+        (ImGuiCol.TableRowBgAlt, new(0.12f, 0.15f, 0.19f, 1)),
+        (ImGuiCol.TableBorderLight, new(0.21f, 0.24f, 0.28f, 1))
+    ];
 
     public RosterWindow(RosterConfig config, GameRoster game, GearPlans gear, Action save)
         : base("固定队###StaticRoster")
@@ -29,6 +55,25 @@ internal sealed class RosterWindow : Window
         Size = new Vector2(950, 590);
         SizeCondition = ImGuiCond.FirstUseEver;
         SizeConstraints = new() { MinimumSize = new Vector2(540, 340), MaximumSize = new Vector2(2000, 1200) };
+    }
+
+    public override void PreDraw()
+    {
+        foreach (var (slot, color) in Colors)
+            ImGui.PushStyleColor(slot, color);
+        ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(16, 14));
+        ImGui.PushStyleVar(ImGuiStyleVar.FramePadding, new Vector2(9, 5));
+        ImGui.PushStyleVar(ImGuiStyleVar.ItemSpacing, new Vector2(9, 8));
+        ImGui.PushStyleVar(ImGuiStyleVar.CellPadding, new Vector2(8, 5));
+        ImGui.PushStyleVar(ImGuiStyleVar.WindowRounding, 7);
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 4);
+        ImGui.PushStyleVar(ImGuiStyleVar.PopupRounding, 7);
+    }
+
+    public override void PostDraw()
+    {
+        ImGui.PopStyleVar(7);
+        ImGui.PopStyleColor(Colors.Length);
     }
 
     public override void Draw()
@@ -45,7 +90,6 @@ internal sealed class RosterWindow : Window
             owner = view.Owner;
             selected = selectedJob = 0;
             inviteCooldowns.Clear();
-            adding = false;
         }
         while (game.InviteResults.TryDequeue(out var invite))
         {
@@ -54,19 +98,8 @@ internal sealed class RosterWindow : Window
         }
         if (!config.Rosters.TryGetValue(owner, out var members))
             config.Rosters[owner] = members = [];
-        if (ImGui.Button("刷新全部在线状态"))
-            game.RequestRefresh(owner);
-        ImGui.SameLine();
-        if (ImGui.Button(adding ? "关闭添加" : "添加队员"))
-            adding = !adding;
-        if (view.Message.Length > 0)
-            ImGui.TextWrapped(view.Message);
-        DrawSources(view);
-        ImGui.Separator();
-        if (adding)
-            DrawAdd(view, members);
-
-        if (ImGui.GetContentRegionAvail().X < 700)
+        var stacked = ImGui.GetContentRegionAvail().X < ImGui.GetFontSize() * 52;
+        if (stacked)
         {
             DrawMembers(view, members);
             ImGui.Separator();
@@ -79,9 +112,21 @@ internal sealed class RosterWindow : Window
             ImGui.TableNextColumn();
             DrawMembers(view, members);
             ImGui.TableNextColumn();
-            DrawEquipment(view, members);
+            ImGui.PushStyleColor(ImGuiCol.ChildBg, Panel);
+            ImGui.PushStyleVar(ImGuiStyleVar.ChildRounding, 5);
+            if (ImGui.BeginChild("EquipmentPane", Vector2.Zero, false, ImGuiWindowFlags.AlwaysUseWindowPadding))
+                DrawEquipment(view, members);
+            ImGui.EndChild();
+            ImGui.PopStyleVar();
+            ImGui.PopStyleColor();
             ImGui.EndTable();
         }
+        if (openAddRequested)
+        {
+            openAddRequested = false;
+            ImGui.OpenPopup(AddPopup);
+        }
+        DrawAdd(view, members);
     }
 
     private static void DrawSources(GameView view)
@@ -92,54 +137,105 @@ internal sealed class RosterWindow : Window
             var time = timestamp is null ? "" : $"（记录 {timestamp}）";
             return $"{GameRoster.SourceNames[index]} · {list.RefreshStatus}{time}";
         });
+        ImGui.PushStyleColor(ImGuiCol.Text, ImGui.GetStyle().Colors[(int)ImGuiCol.TextDisabled]);
         ImGui.TextWrapped(string.Join("  /  ", labels));
+        ImGui.PopStyleColor();
     }
 
     private void DrawAdd(GameView view, List<RosterMember> members)
     {
-        if (ImGui.BeginCombo("来源", GameRoster.SourceNames[source]))
-        {
-            for (var index = 0; index < GameRoster.SourceNames.Length; index++)
-            {
-                if (ImGui.Selectable(GameRoster.SourceNames[index], index == source))
-                    source = index;
-            }
-            ImGui.EndCombo();
-        }
-        ImGui.InputTextWithHint("##FindMember", "搜索角色名", ref search, 72);
-        if (ImGui.BeginChild("Contacts", new Vector2(0, 125)))
-        {
-            var contacts = view.SocialLists[source].Contacts;
-            if (contacts.Length == 0)
-                ImGui.TextUnformatted("客户端尚未提供该名单。");
+        ImGui.SetNextWindowSize(new Vector2(590, 425), ImGuiCond.Appearing);
+        var opened = true;
+        if (!ImGui.BeginPopupModal(AddPopup, ref opened))
+            return;
 
-            foreach (var contact in contacts.Where(entry => entry.Member.Name.Contains(search.Trim(), StringComparison.OrdinalIgnoreCase)))
+        ImGui.SetNextItemWidth(-1);
+        if (focusSearch)
+        {
+            ImGui.SetKeyboardFocusHere();
+            focusSearch = false;
+        }
+        ImGui.InputTextWithHint("##FindMember", "搜索角色名或服务器", ref search, 128);
+        string[] sources = ["全部", .. GameRoster.SourceNames];
+        for (var index = 0; index < sources.Length; index++)
+        {
+            if (index != 0)
+                ImGui.SameLine();
+            if (source == index)
+                ImGui.PushStyleColor(ImGuiCol.Button, new Vector4(0.32f, 0.26f, 0.18f, 1));
+            var selectedSource = source == index;
+            if (ImGui.Button(sources[index]))
+                source = index;
+            if (selectedSource)
+                ImGui.PopStyleColor();
+        }
+
+        var query = search.Trim();
+        var entries = view.SocialLists.SelectMany((list, index) => list.Contacts.Select(contact => (contact, index)))
+            .Where(entry => source == 0 || entry.index == source - 1)
+            .GroupBy(entry => entry.contact.Member.ContentId)
+            .Select(group =>
             {
-                var member = contact.Member;
-                ImGui.PushID(member.ContentId.ToString());
-                var exists = members.Any(entry => entry.ContentId == member.ContentId);
-                ImGui.BeginDisabled(exists);
-                if (ImGui.SmallButton(exists ? "已添加" : "添加"))
+                var member = group.First().contact.Member;
+                var world = gear.WorldName(member.HomeWorld);
+                var origins = string.Join("、", group.Select(entry => GameRoster.SourceNames[entry.index]).Distinct());
+                return (Member: member, World: world, Origins: origins, Added: members.Any(item => item.ContentId == member.ContentId));
+            })
+            .Where(entry => entry.Member.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                entry.World.Contains(query, StringComparison.OrdinalIgnoreCase))
+            .OrderBy(entry => entry.Added)
+            .ThenBy(entry => entry.Member.Name, StringComparer.CurrentCultureIgnoreCase)
+            .ToArray();
+        if (entries.Length == 0)
+            ImGui.TextDisabled(query.Length == 0 ? "客户端尚未提供这个来源的名单。" : "没有找到匹配的角色或服务器。");
+
+        if (ImGui.BeginChild("Contacts", new Vector2(0, -ImGui.GetFrameHeightWithSpacing())))
+        {
+            foreach (var entry in entries)
+            {
+                ImGui.PushID(entry.Member.ContentId.ToString());
+                ImGui.BeginDisabled(entry.Added);
+                if (ImGui.Selectable($"+  {entry.Member.Name}  ·  {entry.World}"))
                 {
-                    members.Add(member);
-                    selected = member.ContentId;
+                    members.Add(entry.Member);
+                    selected = entry.Member.ContentId;
                     selectedJob = 0;
                     save();
+                    ImGui.CloseCurrentPopup();
                 }
                 ImGui.EndDisabled();
-                ImGui.SameLine();
-                ImGui.TextUnformatted($"{member.Name} · {gear.WorldName(member.HomeWorld)}");
+                ImGui.Indent();
+                ImGui.TextDisabled(entry.Added ? $"{entry.Origins} · 已在固定队" : entry.Origins);
+                ImGui.Unindent();
                 ImGui.PopID();
             }
         }
         ImGui.EndChild();
-        ImGui.Separator();
+        if (ImGui.Button("关闭"))
+            ImGui.CloseCurrentPopup();
+        ImGui.EndPopup();
     }
 
     private void DrawMembers(GameView view, List<RosterMember> members)
     {
         var online = members.Count(member => GameRoster.Lookup(view, member.ContentId).Presence is Presence.Online or Presence.InParty);
-        ImGui.TextUnformatted($"成员名单 · {online} 人在线 / {members.Count} 名队员");
+        ImGui.TextColored(Gold, "成员名单");
+        ImGui.SameLine();
+        ImGui.TextDisabled($"{online} 人在线 / {members.Count} 名队员");
+        if (ImGui.Button("刷新全部在线状态"))
+            game.RequestRefresh(owner);
+        ImGui.SameLine();
+        if (ImGui.Button("+ 添加队员"))
+        {
+            source = 0;
+            search = "";
+            focusSearch = true;
+            openAddRequested = true;
+        }
+        if (view.Message.Length > 0)
+            ImGui.TextWrapped(view.Message);
+        DrawSources(view);
+        ImGui.Separator();
         if (members.Count == 0)
         {
             ImGui.TextUnformatted("点击「添加队员」选择固定队成员。");
@@ -217,7 +313,7 @@ internal sealed class RosterWindow : Window
             ImGui.TextUnformatted("选择队员查看装备");
             return;
         }
-        ImGui.TextUnformatted($"{member.Name} · 装备详情");
+        ImGui.TextColored(Gold, $"{member.Name} · 装备详情");
         var presence = GameRoster.Lookup(view, member.ContentId).Presence;
         ImGui.BeginDisabled(presence == Presence.Offline);
         if (ImGui.Button("查看装备"))
