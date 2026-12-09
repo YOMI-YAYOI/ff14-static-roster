@@ -1,6 +1,8 @@
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
+using Dalamud.Interface.Textures;
 using Dalamud.Interface.Windowing;
+using Dalamud.Plugin.Services;
 
 namespace StaticRoster;
 
@@ -9,6 +11,7 @@ internal sealed class RosterWindow : Window
     private readonly RosterConfig config;
     private readonly GameRoster game;
     private readonly GearPlans gear;
+    private readonly ITextureProvider textures;
     private readonly Action save;
     private readonly Dictionary<ulong, DateTimeOffset> inviteCooldowns = [];
     private ulong owner;
@@ -45,12 +48,13 @@ internal sealed class RosterWindow : Window
         (ImGuiCol.TableBorderLight, new(0.21f, 0.24f, 0.28f, 1))
     ];
 
-    public RosterWindow(RosterConfig config, GameRoster game, GearPlans gear, Action save)
+    public RosterWindow(RosterConfig config, GameRoster game, GearPlans gear, ITextureProvider textures, Action save)
         : base("固定队###StaticRoster")
     {
         this.config = config;
         this.game = game;
         this.gear = gear;
+        this.textures = textures;
         this.save = save;
         Size = new Vector2(950, 590);
         SizeCondition = ImGuiCond.FirstUseEver;
@@ -393,23 +397,6 @@ internal sealed class RosterWindow : Window
             ImGui.Checkbox("只看待换部位", ref onlyMissing);
         }
         DrawGearTable(snapshot, targets);
-        if (ImGui.CollapsingHeader("魔晶石"))
-        {
-            if (snapshot.Materia is not { Count: > 0 } materia)
-                ImGui.TextDisabled("这份装备记录没有可用的镶嵌数据。");
-            else
-            {
-                foreach (var (slot, name) in GearPlans.Slots)
-                {
-                    if (!snapshot.Items.ContainsKey(slot))
-                        continue;
-                    var text = !materia.TryGetValue(slot, out var melds)
-                        ? "无法读取"
-                        : melds.Length == 0 ? "未镶嵌" : string.Join("、", melds.Select(gear.MateriaName));
-                    ImGui.TextWrapped($"{name} · {text}");
-                }
-            }
-        }
     }
 
     private GearPlan? DrawPlans(uint jobId)
@@ -443,8 +430,8 @@ internal sealed class RosterWindow : Window
         if (!ImGui.BeginTable("Gear", 4, ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInnerH))
             return;
         ImGui.TableSetupColumn("部位", ImGuiTableColumnFlags.WidthFixed);
-        ImGui.TableSetupColumn("当前装备");
-        ImGui.TableSetupColumn("目标装备");
+        ImGui.TableSetupColumn("当前装备", ImGuiTableColumnFlags.WidthStretch, targets.Count == 0 ? 4f : 1.65f);
+        ImGui.TableSetupColumn("目标装备", ImGuiTableColumnFlags.WidthStretch, 1f);
         ImGui.TableSetupColumn("状态", ImGuiTableColumnFlags.WidthFixed);
         ImGui.TableHeadersRow();
         foreach (var (slot, name) in GearPlans.Slots)
@@ -457,7 +444,7 @@ internal sealed class RosterWindow : Window
             ImGui.TableNextColumn();
             ImGui.TextUnformatted(name);
             ImGui.TableNextColumn();
-            ImGui.TextWrapped(gear.ItemName(item));
+            DrawEquippedItem(item, snapshot.Materia?.GetValueOrDefault(slot));
             ImGui.TableNextColumn();
             ImGui.TextWrapped(gear.ItemName(target));
             ImGui.TableNextColumn();
@@ -466,6 +453,65 @@ internal sealed class RosterWindow : Window
         ImGui.EndTable();
     }
 
+    private void DrawEquippedItem(uint itemId, Meld[]? melds)
+    {
+        var name = gear.ItemName(itemId);
+        if (itemId == 0 || melds is not { Length: > 0 })
+        {
+            ImGui.TextWrapped(name);
+            return;
+        }
+
+        var size = ImGui.GetTextLineHeight();
+        const float gap = 3;
+        var available = ImGui.GetContentRegionAvail().X;
+        var iconStrip = melds.Length * (size + gap);
+        var nameWidth = Math.Max(size, available - iconStrip - gap);
+        var entries = melds.Select(gear.DescribeMateria).ToArray();
+        ImGui.BeginGroup();
+        ImGui.PushTextWrapPos(ImGui.GetCursorPosX() + nameWidth);
+        ImGui.TextUnformatted(name);
+        ImGui.PopTextWrapPos();
+        ImGui.EndGroup();
+        foreach (var entry in entries)
+        {
+            ImGui.SameLine(0, gap);
+            DrawMateriaIcon(entry, size);
+            if (ImGui.IsItemHovered())
+                DrawMateriaTooltip(entry);
+        }
+    }
+
+    private void DrawMateriaIcon(MateriaDisplay entry, float size)
+    {
+        if (entry.Icon != 0 && textures.TryGetFromGameIcon(new GameIconLookup(entry.Icon), out var texture) &&
+            texture.TryGetWrap(out var wrap, out _))
+        {
+            ImGui.Image(wrap.Handle, new Vector2(size));
+            return;
+        }
+        ImGui.Dummy(new Vector2(size));
+        var center = ImGui.GetItemRectMin() + new Vector2(size / 2);
+        var drawList = ImGui.GetWindowDrawList();
+        drawList.AddCircleFilled(center, size * 0.42f, ImGui.GetColorU32(new Vector4(0.22f, 0.55f, 0.65f, 1)));
+        drawList.AddCircleFilled(center, size * 0.20f, ImGui.GetColorU32(new Vector4(0.63f, 0.89f, 0.92f, 1)));
+    }
+
+    private void DrawMateriaTooltip(MateriaDisplay entry)
+    {
+        ImGui.BeginTooltip();
+        ImGui.TextColored(Gold, "魔晶石工艺");
+        ImGui.Separator();
+        DrawMateriaIcon(entry, ImGui.GetTextLineHeight());
+        ImGui.SameLine();
+        ImGui.TextUnformatted(entry.Name);
+        if (entry.Attribute.Length > 0)
+        {
+            ImGui.SameLine(0, ImGui.GetTextLineHeight());
+            ImGui.TextDisabled(entry.Attribute);
+        }
+        ImGui.EndTooltip();
+    }
     private void SaveEquipment()
     {
         var changed = false;

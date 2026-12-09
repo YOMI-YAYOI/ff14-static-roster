@@ -4,6 +4,8 @@ using Lumina.Excel.Sheets;
 
 namespace StaticRoster;
 
+internal readonly record struct MateriaDisplay(string Name, uint Icon, string Attribute);
+
 internal sealed class GearPlans
 {
     internal static readonly (int Id, string Name)[] Slots =
@@ -35,13 +37,16 @@ internal sealed class GearPlans
     public string JobName(uint id) => data.GetExcelSheet<ClassJob>().GetRowOrDefault(id)?.Name.ToString() ?? id.ToString();
     public string ItemName(uint id) => id == 0 ? "—" : data.GetExcelSheet<Item>().GetRowOrDefault(id)?.Name.ToString() ?? id.ToString();
 
-    public string MateriaName(Meld meld)
+    public MateriaDisplay DescribeMateria(Meld meld)
     {
-        var row = data.GetExcelSheet<Materia>().GetRowOrDefault(meld.Type);
-        var items = row?.Item;
-        if (items is not { } grades || meld.Grade >= grades.Count)
-            return $"魔晶石 {meld.Type} / 等级 {meld.Grade + 1}";
-        return ItemName(grades[meld.Grade].RowId);
+        if (data.GetExcelSheet<Materia>().GetRowOrDefault(meld.Type) is not { } row || meld.Grade >= row.Item.Count)
+            return new($"魔晶石 {meld.Type} / 等级 {meld.Grade + 1}", 0, "");
+
+        var item = data.GetExcelSheet<Item>().GetRowOrDefault(row.Item[meld.Grade].RowId);
+        var attribute = meld.Grade < row.Value.Count && row.BaseParam.RowId != 0
+            ? $"{row.BaseParam.Value.Name} +{row.Value[meld.Grade]}"
+            : "";
+        return new(item?.Name.ToString() ?? $"魔晶石 {meld.Type}", item?.Icon ?? 0, attribute);
     }
 
     public int AverageItemLevel(GearSnapshot snapshot)
