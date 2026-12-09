@@ -10,6 +10,7 @@
     <Punchline>查看固定队成员状态、邀请入队和核对装备。</Punchline>
     <Description>使用 /static 打开固定队面板。</Description>
     <RepoUrl>https://github.com/YOMI-YAYOI/ff14-static-roster</RepoUrl>
+    <Tags>固定队;组队;装备;party;gear</Tags>
   </PropertyGroup>
   <ItemGroup>
     <Content Include="Data/gear-plans.json" CopyToOutputDirectory="PreserveNewest" />
