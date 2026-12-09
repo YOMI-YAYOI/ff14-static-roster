@@ -421,7 +421,7 @@ internal sealed class RosterWindow : Window
         return current;
     }
 
-    private void DrawGearTable(GearSnapshot snapshot, Dictionary<int, uint> targets)
+    private void DrawGearTable(GearSnapshot snapshot, Dictionary<int, GearTarget> targets)
     {
         var comparing = targets.Count > 0;
         var lineHeight = ImGui.GetTextLineHeight();
@@ -442,8 +442,8 @@ internal sealed class RosterWindow : Window
         {
             var item = snapshot.Items.GetValueOrDefault(slot);
             var target = targets.GetValueOrDefault(slot);
-            if ((slot == 1 && item == 0 && target == 0) ||
-                (comparing && onlyMissing && (target == 0 || target == item)))
+            if ((slot == 1 && item == 0 && target.ItemId == 0) ||
+                (comparing && onlyMissing && (target.ItemId == 0 || target.ItemId == item)))
                 continue;
             ImGui.TableNextRow();
             ImGui.TableSetColumnIndex(0);
@@ -456,9 +456,16 @@ internal sealed class RosterWindow : Window
             if (comparing)
             {
                 ImGui.TableSetColumnIndex(3);
-                ImGui.TextWrapped(gear.ItemName(target));
+                ImGui.TextWrapped(gear.ItemName(target.ItemId));
+                if (target.Materia is { Length: > 0 } targetMelds && ImGui.IsItemHovered())
+                {
+                    ImGui.BeginTooltip();
+                    foreach (var meld in targetMelds)
+                        DrawMateriaDetails(gear.DescribeMateria(meld));
+                    ImGui.EndTooltip();
+                }
                 ImGui.TableSetColumnIndex(4);
-                ImGui.TextUnformatted(target == 0 ? "—" : target == item ? "毕业" : "待换");
+                ImGui.TextUnformatted(target.ItemId == 0 ? "—" : target.ItemId == item ? "毕业" : "待换");
             }
         }
         ImGui.EndTable();
@@ -490,13 +497,18 @@ internal sealed class RosterWindow : Window
     private void DrawMateriaTooltip(MateriaDisplay entry)
     {
         ImGui.BeginTooltip();
+        DrawMateriaDetails(entry);
+        ImGui.EndTooltip();
+    }
+
+    private static void DrawMateriaDetails(MateriaDisplay entry)
+    {
         ImGui.TextUnformatted(entry.Name);
         if (entry.Attribute.Length > 0)
         {
             ImGui.SameLine(0, ImGui.GetTextLineHeight());
             ImGui.TextDisabled(entry.Attribute);
         }
-        ImGui.EndTooltip();
     }
 
     private void SaveEquipment()
@@ -525,8 +537,8 @@ internal sealed class RosterWindow : Window
         return plans.FirstOrDefault(plan => plan.Id == preferred) ?? plans.FirstOrDefault();
     }
 
-    private static int CountMatches(GearSnapshot snapshot, Dictionary<int, uint> targets) =>
-        targets.Count(pair => pair.Value != 0 && snapshot.Items.GetValueOrDefault(pair.Key) == pair.Value);
+    private static int CountMatches(GearSnapshot snapshot, Dictionary<int, GearTarget> targets) =>
+        targets.Count(pair => pair.Value.ItemId != 0 && snapshot.Items.GetValueOrDefault(pair.Key) == pair.Value.ItemId);
 
     private static void DrawPresence(Presence presence)
     {

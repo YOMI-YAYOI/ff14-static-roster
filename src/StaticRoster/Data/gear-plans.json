@@ -1,1 +1,663 @@
-[]
+[
+  {
+    "Id": "cn-7.55-pld-l8",
+    "Patch": "7.55",
+    "JobId": 19,
+    "Name": "2.50 GCD · 非坚韧",
+    "Source": "https://ffxivgearing.neko7ina.com/?DfhlfXlyYJh4Jl6hfGL4FyjxQX0gmu55rB7OqVytGySz8I6ier",
+    "Items": {"0": 52299, "1": 51021, "2": 49680, "3": 49604, "4": 49682, "6": 49683, "7": 49607, "8": 49715, "9": 49643, "10": 49648, "11": 49730, "12": 49653},
+    "Materia": {
+      "0": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "2": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "3": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "4": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "7": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "8": [{"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "9": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "11": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-pld-l6",
+    "Patch": "7.55",
+    "JobId": 19,
+    "Name": "2.50 GCD · 通用坚韧",
+    "Source": "https://ffxivgearing.neko7ina.com/?1LbHItOHgCnGRMEwAJFwFDz9tmDlzWAPsiCH1196J2rSEAY",
+    "Items": {"0": 51000, "1": 51021, "2": 49680, "3": 49681, "4": 49682, "6": 49606, "7": 49607, "8": 49638, "9": 49643, "10": 49648, "11": 49730, "12": 49653},
+    "Materia": {
+      "2": [{"Type": 17, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "3": [{"Type": 17, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "4": [{"Type": 17, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "6": [{"Type": 17, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "7": [{"Type": 17, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "8": [{"Type": 16, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "9": [{"Type": 15, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "10": [{"Type": 15, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "11": [{"Type": 15, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "12": [{"Type": 16, "Grade": 11}, {"Type": 17, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-war-l7",
+    "Patch": "7.55",
+    "JobId": 21,
+    "Name": "2.50 GCD · 非坚韧",
+    "Source": "https://ffxivgearing.neko7ina.com/?23YufjvG5vlJKmex3j9K6lieI5ieTnFFlp5hkR2LNMi2w",
+    "Items": {"0": 51002, "2": 49680, "3": 49604, "4": 49682, "6": 49683, "7": 49607, "8": 49715, "9": 49643, "10": 49648, "11": 49730, "12": 49653},
+    "Materia": {
+      "2": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "3": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "4": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "7": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "8": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "9": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "11": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-war-l6",
+    "Patch": "7.55",
+    "JobId": 21,
+    "Name": "2.50 GCD · 通用坚韧",
+    "Source": "https://ffxivgearing.neko7ina.com/?1LbHItOHgCnGRMEwAJFwFDz9tmDlzWAPsiCH1196J2rSEAY",
+    "Items": {"0": 51002, "2": 49680, "3": 49681, "4": 49682, "6": 49606, "7": 49607, "8": 49638, "9": 49643, "10": 49648, "11": 49730, "12": 49653},
+    "Materia": {
+      "2": [{"Type": 17, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "3": [{"Type": 17, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "4": [{"Type": 17, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "6": [{"Type": 17, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "7": [{"Type": 17, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "8": [{"Type": 16, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "9": [{"Type": 15, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "10": [{"Type": 15, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "11": [{"Type": 15, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "12": [{"Type": 16, "Grade": 11}, {"Type": 17, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-drk-l7",
+    "Patch": "7.55",
+    "JobId": 32,
+    "Name": "2.50 GCD · 非坚韧",
+    "Source": "https://ffxivgearing.neko7ina.com/?23YufjvG5vlJKmex3j9K6lieI5ieTnFFlp5hkR2LNMi2w",
+    "Items": {"0": 51010, "2": 49680, "3": 49604, "4": 49682, "6": 49683, "7": 49607, "8": 49715, "9": 49643, "10": 49648, "11": 49730, "12": 49653},
+    "Materia": {
+      "2": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "3": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "4": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "7": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "8": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "9": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "11": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-drk-l6",
+    "Patch": "7.55",
+    "JobId": 32,
+    "Name": "2.50 GCD · 通用坚韧",
+    "Source": "https://ffxivgearing.neko7ina.com/?1LbHItOHgCnGRMEwAJFwFDz9tmDlzWAPsiCH1196J2rSEAY",
+    "Items": {"0": 51010, "2": 49680, "3": 49681, "4": 49682, "6": 49606, "7": 49607, "8": 49638, "9": 49643, "10": 49648, "11": 49730, "12": 49653},
+    "Materia": {
+      "2": [{"Type": 17, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "3": [{"Type": 17, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "4": [{"Type": 17, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "6": [{"Type": 17, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "7": [{"Type": 17, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "8": [{"Type": 16, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "9": [{"Type": 15, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "10": [{"Type": 15, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "11": [{"Type": 15, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "12": [{"Type": 16, "Grade": 11}, {"Type": 17, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-gnb-l7",
+    "Patch": "7.55",
+    "JobId": 37,
+    "Name": "2.50 GCD · 非坚韧",
+    "Source": "https://ffxivgearing.neko7ina.com/?23YufjvG5vlJKmex3j9K6lieI5ieTnFFlp5hkR2LNMi2w",
+    "Items": {"0": 51015, "2": 49680, "3": 49604, "4": 49682, "6": 49683, "7": 49607, "8": 49715, "9": 49643, "10": 49648, "11": 49730, "12": 49653},
+    "Materia": {
+      "2": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "3": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "4": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "7": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "8": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "9": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "11": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-gnb-l6",
+    "Patch": "7.55",
+    "JobId": 37,
+    "Name": "2.50 GCD · 通用坚韧",
+    "Source": "https://ffxivgearing.neko7ina.com/?1LbHItOHgCnGRMEwAJFwFDz9tmDlzWAPsiCH1196J2rSEAY",
+    "Items": {"0": 51015, "2": 49680, "3": 49681, "4": 49682, "6": 49606, "7": 49607, "8": 49638, "9": 49643, "10": 49648, "11": 49730, "12": 49653},
+    "Materia": {
+      "2": [{"Type": 17, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "3": [{"Type": 17, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "4": [{"Type": 17, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "6": [{"Type": 17, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "7": [{"Type": 17, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "8": [{"Type": 16, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "9": [{"Type": 15, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "10": [{"Type": 15, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "11": [{"Type": 15, "Grade": 11}, {"Type": 17, "Grade": 11}],
+      "12": [{"Type": 16, "Grade": 11}, {"Type": 17, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-whm-l5",
+    "Patch": "7.55",
+    "JobId": 24,
+    "Name": "2.42 GCD · 白贤方案一",
+    "Source": "https://ffxivgearing.neko7ina.com/?14uZYCBhxIfZfnjheV5R9xyigV5vq8sscl0l1EoZoNzn5",
+    "Items": {"0": 51005, "2": 49705, "3": 49629, "4": 49707, "6": 49708, "7": 49709, "8": 49641, "9": 49723, "10": 49651, "11": 51185, "12": 49656},
+    "Materia": {
+      "2": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}],
+      "3": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "4": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "7": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "8": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "9": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}],
+      "11": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-whm-l6",
+    "Patch": "7.55",
+    "JobId": 24,
+    "Name": "2.42 GCD · 白贤方案二",
+    "Source": "https://ffxivgearing.neko7ina.com/?VylJryiSp1l5vnZno4iwVN870gdpgrJ2cM5QSJl8JqDvUD",
+    "Items": {"0": 51005, "2": 49705, "3": 49629, "4": 49630, "6": 49708, "7": 49709, "8": 49641, "9": 49723, "10": 49651, "11": 51185, "12": 49656},
+    "Materia": {
+      "2": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}],
+      "3": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "4": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "7": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "8": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "9": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}],
+      "11": [{"Type": 15, "Grade": 11}, {"Type": 25, "Grade": 11}],
+      "12": [{"Type": 15, "Grade": 11}, {"Type": 25, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-sge-l5",
+    "Patch": "7.55",
+    "JobId": 40,
+    "Name": "2.42 GCD · 白贤方案一",
+    "Source": "https://ffxivgearing.neko7ina.com/?14uZYCBhxIfZfnjheV5R9xyigV5vq8sscl0l1EoZoNzn5",
+    "Items": {"0": 51018, "2": 49705, "3": 49629, "4": 49707, "6": 49708, "7": 49709, "8": 49641, "9": 49723, "10": 49651, "11": 51185, "12": 49656},
+    "Materia": {
+      "2": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}],
+      "3": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "4": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "7": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "8": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "9": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}],
+      "11": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-sge-l6",
+    "Patch": "7.55",
+    "JobId": 40,
+    "Name": "2.42 GCD · 白贤方案二",
+    "Source": "https://ffxivgearing.neko7ina.com/?VylJryiSp1l5vnZno4iwVN870gdpgrJ2cM5QSJl8JqDvUD",
+    "Items": {"0": 51018, "2": 49705, "3": 49629, "4": 49630, "6": 49708, "7": 49709, "8": 49641, "9": 49723, "10": 49651, "11": 51185, "12": 49656},
+    "Materia": {
+      "2": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}],
+      "3": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "4": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "7": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "8": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "9": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}],
+      "11": [{"Type": 15, "Grade": 11}, {"Type": 25, "Grade": 11}],
+      "12": [{"Type": 15, "Grade": 11}, {"Type": 25, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-sch-l7",
+    "Patch": "7.55",
+    "JobId": 28,
+    "Name": "2.40 GCD · 四疗通用",
+    "Source": "https://ffxivgearing.neko7ina.com/?VW5gYNeVdKwH6fBnDRCem325pYsO7L8TBbNadfzAX71LmM",
+    "Items": {"0": 51008, "2": 49705, "3": 49629, "4": 49707, "6": 49708, "7": 49709, "8": 49641, "9": 49723, "10": 49651, "11": 51185, "12": 49656},
+    "Materia": {
+      "2": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}],
+      "3": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "4": [{"Type": 14, "Grade": 11}, {"Type": 25, "Grade": 11}],
+      "6": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "7": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "8": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "9": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}],
+      "11": [{"Type": 15, "Grade": 11}, {"Type": 25, "Grade": 11}],
+      "12": [{"Type": 15, "Grade": 11}, {"Type": 25, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-ast-l7",
+    "Patch": "7.55",
+    "JobId": 33,
+    "Name": "2.40 GCD · 四疗通用",
+    "Source": "https://ffxivgearing.neko7ina.com/?VW5gYNeVdKwH6fBnDRCem325pYsO7L8TBbNadfzAX71LmM",
+    "Items": {"0": 51012, "2": 49705, "3": 49629, "4": 49707, "6": 49708, "7": 49709, "8": 49641, "9": 49723, "10": 49651, "11": 51185, "12": 49656},
+    "Materia": {
+      "2": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}],
+      "3": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "4": [{"Type": 14, "Grade": 11}, {"Type": 25, "Grade": 11}],
+      "6": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "7": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "8": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "9": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}],
+      "11": [{"Type": 15, "Grade": 11}, {"Type": 25, "Grade": 11}],
+      "12": [{"Type": 15, "Grade": 11}, {"Type": 25, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-mnk-l5",
+    "Patch": "7.55",
+    "JobId": 20,
+    "Name": "1.94 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?hDoQGhNNHw8NjOC0xbhBh8QBrEAFqI3tnceBXjNqy1uRB5",
+    "Items": {"0": 51001, "2": 49690, "3": 49614, "4": 49692, "6": 49693, "7": 49694, "8": 49639, "9": 49644, "10": 49726, "11": 49654, "12": 49731},
+    "Materia": {
+      "2": [{"Type": 14, "Grade": 11}, {"Type": 24, "Grade": 11}],
+      "3": [{"Type": 14, "Grade": 11}, {"Type": 24, "Grade": 11}],
+      "4": [{"Type": 15, "Grade": 11}, {"Type": 24, "Grade": 11}],
+      "6": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "7": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "8": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "9": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "11": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-mnk-l7",
+    "Patch": "7.55",
+    "JobId": 20,
+    "Name": "1.93 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?hGjBEbsYEncdEumme8BsjqjN9iPZuWyySjXaqmIcyQUtB5",
+    "Items": {"0": 51001, "2": 49690, "3": 49614, "4": 49692, "6": 49693, "7": 49694, "8": 49639, "9": 49721, "10": 49726, "11": 49654, "12": 49731},
+    "Materia": {
+      "2": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "3": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "4": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "7": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "8": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "9": [{"Type": 14, "Grade": 11}, {"Type": 24, "Grade": 11}],
+      "10": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "11": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-drg-l5",
+    "Patch": "7.55",
+    "JobId": 22,
+    "Name": "2.50 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?3sTBlsV59BhAZrKfPgOqXSs2X2rBgY2T6kTZaThTW4DoM",
+    "Items": {"0": 51003, "2": 49608, "3": 49686, "4": 49610, "6": 49611, "7": 49689, "8": 49639, "9": 49644, "10": 49726, "11": 49654, "12": 49731},
+    "Materia": {
+      "2": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "3": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "4": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "6": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "7": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "8": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "9": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "11": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-nin-l5",
+    "Patch": "7.55",
+    "JobId": 30,
+    "Name": "2.12 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?3LcLt3IJqTtxmHIjqGGJrfWOHOm7jhBPnICNnwZf4ckbf",
+    "Items": {"0": 51009, "2": 49700, "3": 49624, "4": 49625, "6": 49703, "7": 49627, "8": 49717, "9": 49722, "10": 49650, "11": 49655, "12": 49732},
+    "Materia": {
+      "2": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "3": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "4": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "7": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "8": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "9": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "11": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-sam-l5",
+    "Patch": "7.55",
+    "JobId": 34,
+    "Name": "2.14 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?3OdoryNvVH51qQA8RdEaw4MWFe1aUqBGsdZKg2YeZuO6W",
+    "Items": {"0": 51013, "2": 49690, "3": 49614, "4": 49692, "6": 49693, "7": 49694, "8": 49639, "9": 49644, "10": 49726, "11": 49654, "12": 49731},
+    "Materia": {
+      "2": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "3": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "4": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "7": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "8": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "9": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "11": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-sam-l6",
+    "Patch": "7.55",
+    "JobId": 34,
+    "Name": "2.17 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?3OdaOw1KSV0GQUffSWJ4FHsKkIpPpSF8UokfelrnRxAGO",
+    "Items": {"0": 51013, "2": 49690, "3": 49614, "4": 49692, "6": 49693, "7": 49617, "8": 49639, "9": 49644, "10": 49726, "11": 49654, "12": 49731},
+    "Materia": {
+      "2": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "3": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "4": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "7": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "8": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "9": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "11": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-rpr-l5",
+    "Patch": "7.55",
+    "JobId": 39,
+    "Name": "2.50 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?3RNEcit1PKnZV6fCABVCN1RRLc0QaIi7ZR98Zmy4bDukr",
+    "Items": {"0": 51017, "2": 49608, "3": 49686, "4": 49610, "6": 49611, "7": 49689, "8": 49639, "9": 49644, "10": 49726, "11": 49654, "12": 49731},
+    "Materia": {
+      "2": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "3": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "4": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "6": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "7": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "8": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "9": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "11": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-vpr-l5",
+    "Patch": "7.55",
+    "JobId": 41,
+    "Name": "2.12 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?449ROkJpoodyr2LImFvq4FK0NAtn8bZS1CyfB73PkKeOI",
+    "Items": {"0": 51019, "2": 49700, "3": 49624, "4": 49625, "6": 49703, "7": 49627, "8": 49717, "9": 49722, "10": 49650, "11": 49655, "12": 49732},
+    "Materia": {
+      "2": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "3": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "4": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "7": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "8": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "9": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "11": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-vpr-l6",
+    "Patch": "7.55",
+    "JobId": 41,
+    "Name": "2.08 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?kGv6knL4ezhhoStuUsvJ3pcElRc3VABA5bFahqKvEjB4dO",
+    "Items": {"0": 51019, "2": 49700, "3": 49624, "4": 49625, "6": 49703, "7": 49627, "8": 49717, "9": 49722, "10": 49650, "11": 49655, "12": 49732},
+    "Materia": {
+      "2": [{"Type": 24, "Grade": 11}, {"Type": 24, "Grade": 11}],
+      "3": [{"Type": 24, "Grade": 11}, {"Type": 24, "Grade": 11}],
+      "4": [{"Type": 15, "Grade": 11}, {"Type": 24, "Grade": 11}],
+      "6": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "7": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "8": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "9": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "11": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-brd-l6",
+    "Patch": "7.55",
+    "JobId": 23,
+    "Name": "2.50 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?3yIWRVZlMMtOWWW4PBAAbwko4QV0GBg7SNmpJpqdAQFZj",
+    "Items": {"0": 51004, "2": 49618, "3": 49696, "4": 49697, "6": 49621, "7": 49622, "8": 49717, "9": 49722, "10": 49650, "11": 49655, "12": 49732},
+    "Materia": {
+      "2": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "3": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}],
+      "4": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "7": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "8": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "9": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "11": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-mch-l6",
+    "Patch": "7.55",
+    "JobId": 31,
+    "Name": "2.50 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?3Lcl7DOcdETQuel3tEZQSo7u1YgbLjOcUX2YItM0Xdb7A",
+    "Items": {"0": 51011, "2": 49618, "3": 49696, "4": 49697, "6": 49621, "7": 49622, "8": 49717, "9": 49722, "10": 49650, "11": 49655, "12": 49732},
+    "Materia": {
+      "2": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "3": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}],
+      "4": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "7": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "8": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "9": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "11": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-dnc-l6",
+    "Patch": "7.55",
+    "JobId": 38,
+    "Name": "2.50 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?3UuCK6494Upaw2THZkv2UieyahXD8L0JlWpEaBYU10uRV",
+    "Items": {"0": 51016, "2": 49618, "3": 49696, "4": 49697, "6": 49621, "7": 49622, "8": 49717, "9": 49722, "10": 49650, "11": 49655, "12": 49732},
+    "Materia": {
+      "2": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "3": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}],
+      "4": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "7": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "8": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "9": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "11": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-blm-l5",
+    "Patch": "7.55",
+    "JobId": 25,
+    "Name": "2.50 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?3JdqPZYEtVhphCHR0ljgoKbgEFWXDesRDdDJoTDpx7ctS",
+    "Items": {"0": 51006, "2": 49710, "3": 49711, "4": 49712, "6": 49636, "7": 49637, "8": 49719, "9": 49647, "10": 49652, "11": 49657, "12": 49734},
+    "Materia": {
+      "2": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "3": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "4": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}],
+      "7": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "8": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "9": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "11": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-blm-l7",
+    "Patch": "7.55",
+    "JobId": 25,
+    "Name": "2.14 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?3FIMlpr2z8UnNlZsyUP2NxRcQ9xnXGsJcCIpTXRhKv7Io",
+    "Items": {"0": 51006, "2": 49633, "3": 49634, "4": 49635, "6": 49713, "7": 49714, "8": 49642, "9": 49724, "10": 49729, "11": 49657, "12": 49734},
+    "Materia": {
+      "2": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "3": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "4": [{"Type": 25, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 11}],
+      "7": [{"Type": 25, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "8": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "9": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 16, "Grade": 11}, {"Type": 25, "Grade": 11}],
+      "11": [{"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 11}],
+      "12": [{"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-smn-l5",
+    "Patch": "7.55",
+    "JobId": 27,
+    "Name": "2.48 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?3L2J2xOlxIwdg5KQNyBWELVFItbi7q0SF9MyrtSPxia9X",
+    "Items": {"0": 51007, "2": 49710, "3": 49711, "4": 49712, "6": 49636, "7": 49637, "8": 49719, "9": 49647, "10": 49652, "11": 49657, "12": 49734},
+    "Materia": {
+      "2": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "3": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "4": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}],
+      "7": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "8": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "9": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "11": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-rdm-l5",
+    "Patch": "7.55",
+    "JobId": 35,
+    "Name": "2.50 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?3YcCQeogG5Ow0FDVu01XV9xPYe6GwogvtlIIszHHKr44e",
+    "Items": {"0": 51014, "2": 49710, "3": 49711, "4": 49712, "6": 49636, "7": 49637, "8": 49719, "9": 49647, "10": 49652, "11": 49657, "12": 49734},
+    "Materia": {
+      "2": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "3": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "4": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}],
+      "7": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "8": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "9": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "11": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-rdm-l6",
+    "Patch": "7.55",
+    "JobId": 35,
+    "Name": "2.48 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?3YcCQeogG5Ow0FDVu01XV9xPYe6Gwogvtnpobb9zLjvMG",
+    "Items": {"0": 51014, "2": 49710, "3": 49711, "4": 49712, "6": 49636, "7": 49637, "8": 49719, "9": 49647, "10": 49652, "11": 49657, "12": 49734},
+    "Materia": {
+      "2": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "3": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "4": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}],
+      "7": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "8": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "9": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "11": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-pct-l5",
+    "Patch": "7.55",
+    "JobId": 42,
+    "Name": "2.50 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?4a0JKqBILVANZiVBGFgAwPidIUtgcDzdOeMPX9AU0YAJR",
+    "Items": {"0": 51020, "2": 49710, "3": 49711, "4": 49712, "6": 49636, "7": 49637, "8": 49719, "9": 49647, "10": 49652, "11": 49657, "12": 49734},
+    "Materia": {
+      "2": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "3": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "4": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}],
+      "7": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "8": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "9": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "11": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}]
+    }
+  },
+  {
+    "Id": "cn-7.55-pct-l6",
+    "Patch": "7.55",
+    "JobId": 42,
+    "Name": "2.48 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?4a0JKqBILVANZiT2BA4gfFTidkdsSz0XzFm8uLushf9kT",
+    "Items": {"0": 51020, "2": 49710, "3": 49711, "4": 49712, "6": 49636, "7": 49637, "8": 49719, "9": 49647, "10": 49652, "11": 49657, "12": 49734},
+    "Materia": {
+      "2": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "3": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "4": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}],
+      "7": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "8": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}],
+      "9": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "10": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "11": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}],
+      "12": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}]
+    }
+  }
+]

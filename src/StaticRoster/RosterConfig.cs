@@ -21,4 +21,8 @@ public sealed record GearSnapshot(
 
 public sealed record Meld(ushort Type, byte Grade);
 
-internal sealed record GearPlan(string Id, string Patch, uint JobId, string Name, Dictionary<int, uint> Items);
+internal sealed record GearPlan(
+    string Id, string Patch, uint JobId, string Name, Dictionary<int, uint> Items,
+    Dictionary<int, Meld[]>? Materia = null);
+
+internal readonly record struct GearTarget(uint ItemId, Meld[]? Materia);

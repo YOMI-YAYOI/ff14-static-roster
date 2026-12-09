@@ -63,15 +63,17 @@ internal sealed class GearPlans
         return total / 12;
     }
 
-    public static Dictionary<int, uint> MatchTargets(GearSnapshot snapshot, GearPlan plan)
+    public static Dictionary<int, GearTarget> MatchTargets(GearSnapshot snapshot, GearPlan plan)
     {
-        var targets = new Dictionary<int, uint>(plan.Items);
+        var targets = plan.Items.ToDictionary(
+            entry => entry.Key,
+            entry => new GearTarget(entry.Value, plan.Materia?.GetValueOrDefault(entry.Key)));
         if (targets.TryGetValue(11, out var first) && targets.TryGetValue(12, out var second))
         {
             var left = snapshot.Items.GetValueOrDefault(11);
             var right = snapshot.Items.GetValueOrDefault(12);
-            var direct = (left == first ? 1 : 0) + (right == second ? 1 : 0);
-            var swapped = (left == second ? 1 : 0) + (right == first ? 1 : 0);
+            var direct = (left == first.ItemId ? 1 : 0) + (right == second.ItemId ? 1 : 0);
+            var swapped = (left == second.ItemId ? 1 : 0) + (right == first.ItemId ? 1 : 0);
             if (swapped > direct)
             {
                 targets[11] = second;

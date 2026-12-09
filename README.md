@@ -7,7 +7,7 @@
 - `StaticRoster.slnx` 是 VS Code 和 .NET 使用的解决方案。
 - `src/StaticRoster/RosterWindow.cs` 绘制双栏面板。左侧是固定队名单和邀请操作，右侧是装备详情。
 - `src/StaticRoster/GameRoster.cs` 读取游戏社交名单、请求刷新及发送游戏原生邀请，并从检查窗口采集装备。
-- `src/StaticRoster/Data/gear-plans.json` 保存随插件发布的毕业方案。文件初始为空，导入实测的国服配装后会按职业显示进度。
+- `src/StaticRoster/Data/gear-plans.json` 包含 21 个常规战斗职业的 33 套国服 7.55 毕业方案。
 - `ui/static-roster.html` 是可独立查看的界面原型，使用演示数据。
 
 ## 构建与加载
@@ -16,7 +16,9 @@
 
 在游戏里打开 `/xldev`，将 `src/StaticRoster/bin/Release/StaticRoster.dll` 添加为开发插件位置。加载后使用 `/static` 打开面板。
 
-毕业方案使用一个 JSON 数组。每套包含 `Id`、`Patch`、`JobId`、`Name` 和 `Items`，其中 `JobId` 是国服客户端职业行 ID，`Items` 的键是 `GearPlans.cs` 中的部位编号，值是对应的国服物品行 ID。
+毕业方案使用一个 JSON 数组。每套的 `JobId` 是国服客户端职业行 ID，`Items` 的键是 `GearPlans.cs` 中的部位编号，值是国服物品行 ID。`Materia` 按部位保存魔晶石类型和从零起算的等级。`Source` 保存配装器方案链接，方便维护时追溯。
+
+配装取自喵叔孤风行编写、羽卡排版的全战职配装表中标为 7.55 的毕业区。对表内注明通用的方案，共用防具和首饰，并按对应职业使用已核实的同系列武器。装备进度按物品计算，目标镶嵌可悬停查看。食物、武器自定义副属性和绝本同步配装不参与计算。[配装表](https://www.kdocs.cn/l/ceEcTzlFQBUy)
 
 ## 首版范围
 
