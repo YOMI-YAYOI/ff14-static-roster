@@ -13,18 +13,19 @@ internal enum Presence { Unknown, Offline, Online, InParty }
 
 internal sealed record Contact(RosterMember Member, Presence Presence, ushort CurrentWorld);
 internal sealed record SocialList(Contact[] Contacts, DateTimeOffset? ChangedAt, string RefreshStatus);
-internal sealed record GameView(ulong Owner, SocialList[] SocialLists, HashSet<ulong> Party, string? InviteBlock, string Message);
+internal sealed record GameView(ulong Owner, RosterMember? Self, SocialList[] SocialLists, HashSet<ulong> Party, string? InviteBlock, string Message);
 
 internal sealed unsafe class GameRoster(
     IClientState client, IPlayerState player, IPartyList party, IObjectTable objects, IPluginLog log)
 {
     internal static readonly string[] SourceNames = ["好友", "普通通讯贝", "跨服通讯贝"];
     private static readonly SocialList EmptyList = new([], null, "尚未读取到名单");
-    private static readonly GameView Empty = new(0, [EmptyList, EmptyList, EmptyList], [], "请先登录游戏", "");
+    private static readonly GameView Empty = new(0, null, [EmptyList, EmptyList, EmptyList], [], "请先登录游戏", "");
     private readonly ConcurrentQueue<Action> actions = new();
     private readonly DateTimeOffset?[] refreshDeadline = new DateTimeOffset?[SourceNames.Length];
     private DateTimeOffset nextRead;
     private DateTimeOffset nextRefresh;
+    private DateTimeOffset? hideCrossWorldAfter;
     private GameView view = Empty;
     private (ulong Owner, ulong Member, uint EntityId, uint JobId, DateTimeOffset Deadline, bool SeenCleared)? pendingInspect;
     internal readonly ConcurrentQueue<(ulong Owner, ulong Member, GearSnapshot Snapshot)> GearResults = new();
@@ -43,6 +44,8 @@ internal sealed unsafe class GameRoster(
         {
             var proxy = GetProxy(i);
             var requested = proxy != null && TryRequest(proxy);
+            if (i == (int)SocialSource.CrossWorldLinkshell && !requested)
+                requested = TryLoadCrossWorldViaAgent(now);
             refreshDeadline[i] = requested ? now.AddSeconds(4) : null;
             lists[i] = lists[i] with { RefreshStatus = requested ? "等待更新" : "请求未受理" };
         }
@@ -80,6 +83,11 @@ internal sealed unsafe class GameRoster(
     {
         if (owner == 0 || View.Owner != owner)
             return;
+        if (member.ContentId == owner)
+        {
+            ReadOwnEquipment(owner);
+            return;
+        }
         if (pendingInspect is not null)
         {
             SetMessage("正在等待上一次装备检查。");
@@ -119,6 +127,7 @@ internal sealed unsafe class GameRoster(
         {
             view = Empty with { Owner = owner };
             pendingInspect = null;
+            hideCrossWorldAfter = null;
             nextRead = nextRefresh = default;
             Array.Clear(refreshDeadline);
             while (actions.TryDequeue(out _)) { }
@@ -130,6 +139,7 @@ internal sealed unsafe class GameRoster(
             action();
         ReadEquipment();
         var now = DateTimeOffset.UtcNow;
+        HideCrossWorldWindow(now);
         if (!visible || now < nextRead)
             return;
 
@@ -138,6 +148,9 @@ internal sealed unsafe class GameRoster(
         var (members, inviteBlock) = ReadParty();
         view = View with
         {
+            Self = objects.LocalPlayer is { } self
+                ? new(owner, self.Name.TextValue, (ushort)self.HomeWorld.RowId)
+                : View.Self,
             SocialLists = lists,
             Party = members,
             InviteBlock = inviteBlock
@@ -146,6 +159,8 @@ internal sealed unsafe class GameRoster(
 
     public static (Presence Presence, Contact? Contact) Lookup(GameView state, ulong id)
     {
+        if (id == state.Owner)
+            return (Presence.Online, null);
         var contacts = state.SocialLists.SelectMany(list => list.Contacts).Where(contact => contact.Member.ContentId == id).ToArray();
         var best = contacts.FirstOrDefault(contact => contact.Presence == Presence.Online)
             ?? contacts.FirstOrDefault(contact => contact.Presence == Presence.Offline)
@@ -184,6 +199,55 @@ internal sealed unsafe class GameRoster(
         {
             log.Debug(ex, "Native social list refresh unavailable");
             return false;
+        }
+    }
+
+    private bool TryLoadCrossWorldViaAgent(DateTimeOffset now)
+    {
+        var agent = AgentCrossWorldLinkshell.Instance();
+        if (agent == null || hideCrossWorldAfter is not null)
+            return false;
+        try
+        {
+            if (agent->IsAddonShown() || agent->IsAgentActive() || !agent->IsActivatable())
+                return false;
+            agent->Show();
+            hideCrossWorldAfter = now.AddSeconds(2);
+            return true;
+        }
+        catch (InvalidOperationException ex)
+        {
+            log.Debug(ex, "Native cross-world linkshell window unavailable");
+            return false;
+        }
+    }
+
+    private void HideCrossWorldWindow(DateTimeOffset now)
+    {
+        if (hideCrossWorldAfter is not { } deadline)
+            return;
+        var agent = AgentCrossWorldLinkshell.Instance();
+        if (agent == null)
+        {
+            hideCrossWorldAfter = null;
+            return;
+        }
+        try
+        {
+            if (agent->IsAddonReady() && agent->IsAddonShown())
+            {
+                agent->HideAddon();
+                hideCrossWorldAfter = null;
+            }
+            else if (now >= deadline)
+            {
+                hideCrossWorldAfter = null;
+            }
+        }
+        catch (InvalidOperationException ex)
+        {
+            hideCrossWorldAfter = null;
+            log.Debug(ex, "Could not close the temporary cross-world linkshell window");
         }
     }
 
@@ -284,7 +348,7 @@ internal sealed unsafe class GameRoster(
             }
             if (items.Count > 0)
             {
-                var materia = ReadMateria(items);
+                var materia = ReadMateria(InventoryType.Examine, items);
                 GearResults.Enqueue((request.Owner, request.Member, new(request.JobId, DateTimeOffset.UtcNow, items, materia)));
                 pendingInspect = null;
                 SetMessage("装备记录已更新。");
@@ -298,11 +362,39 @@ internal sealed unsafe class GameRoster(
         }
     }
 
-    private static Dictionary<int, Meld[]> ReadMateria(Dictionary<int, uint> items)
+    private void ReadOwnEquipment(ulong owner)
+    {
+        var local = objects.LocalPlayer;
+        var inventory = InventoryManager.Instance();
+        var container = inventory == null ? null : inventory->GetInventoryContainer(InventoryType.EquippedItems);
+        if (local is null || container == null || !container->IsLoaded)
+        {
+            SetMessage("当前无法读取自身装备。");
+            return;
+        }
+        var items = new Dictionary<int, uint>();
+        foreach (var (slot, _) in GearPlans.Slots)
+        {
+            var item = container->GetInventorySlot(slot);
+            if (item != null && item->GetItemId() is > 0 and var id)
+                items[slot] = id;
+        }
+        if (items.Count == 0)
+        {
+            SetMessage("装备栏尚未提供数据。");
+            return;
+        }
+        var snapshot = new GearSnapshot(local.ClassJob.RowId, DateTimeOffset.UtcNow, items,
+            ReadMateria(InventoryType.EquippedItems, items));
+        GearResults.Enqueue((owner, owner, snapshot));
+        SetMessage("已记录当前角色的装备。");
+    }
+
+    private static Dictionary<int, Meld[]> ReadMateria(InventoryType inventoryType, Dictionary<int, uint> items)
     {
         var result = new Dictionary<int, Meld[]>();
         var inventory = InventoryManager.Instance();
-        var container = inventory == null ? null : inventory->GetInventoryContainer(InventoryType.Examine);
+        var container = inventory == null ? null : inventory->GetInventoryContainer(inventoryType);
         if (container == null || !container->IsLoaded)
             return result;
         foreach (var (slot, id) in items)

@@ -107,7 +107,8 @@ internal sealed class RosterWindow : Window
         if (owner != view.Owner)
         {
             owner = view.Owner;
-            selected = selectedJob = 0;
+            selected = owner;
+            selectedJob = 0;
             inviteCooldowns.Clear();
         }
         while (game.InviteResults.TryDequeue(out var invite))
@@ -117,24 +118,25 @@ internal sealed class RosterWindow : Window
         }
         if (!config.Rosters.TryGetValue(owner, out var members))
             config.Rosters[owner] = members = [];
+        IReadOnlyList<RosterMember> displayMembers = view.Self is { } self ? [self, .. members] : members;
         var stacked = ImGui.GetContentRegionAvail().X < ImGui.GetFontSize() * 52;
         if (stacked)
         {
-            DrawMembers(view, members);
+            DrawMembers(view, displayMembers);
             ImGui.Separator();
-            DrawEquipment(view, members);
+            DrawEquipment(view, displayMembers);
         }
         else if (ImGui.BeginTable("RosterLayout", 2, ImGuiTableFlags.Resizable | ImGuiTableFlags.BordersInnerV))
         {
             ImGui.TableSetupColumn("成员名单", ImGuiTableColumnFlags.WidthStretch, 1.05f);
             ImGui.TableSetupColumn("装备详情", ImGuiTableColumnFlags.WidthStretch, 1f);
             ImGui.TableNextColumn();
-            DrawMembers(view, members);
+            DrawMembers(view, displayMembers);
             ImGui.TableNextColumn();
             ImGui.PushStyleColor(ImGuiCol.ChildBg, Panel);
             ImGui.PushStyleVar(ImGuiStyleVar.ChildRounding, 5);
             if (ImGui.BeginChild("EquipmentPane", Vector2.Zero, false, ImGuiWindowFlags.AlwaysUseWindowPadding))
-                DrawEquipment(view, members);
+                DrawEquipment(view, displayMembers);
             ImGui.EndChild();
             ImGui.PopStyleVar();
             ImGui.PopStyleColor();
@@ -244,7 +246,7 @@ internal sealed class RosterWindow : Window
         ImGui.EndPopup();
     }
 
-    private void DrawMembers(GameView view, List<RosterMember> members)
+    private void DrawMembers(GameView view, IReadOnlyList<RosterMember> members)
     {
         var online = members.Count(member => GameRoster.Lookup(view, member.ContentId).Presence is Presence.Online or Presence.InParty);
         ImGui.TextColored(Gold, "成员名单");
@@ -281,7 +283,8 @@ internal sealed class RosterWindow : Window
             ImGui.PushID(member.ContentId.ToString());
             var (presence, _) = GameRoster.Lookup(view, member.ContentId);
             ImGui.TableNextColumn();
-            if (ImGui.Selectable(member.Name, selected == member.ContentId))
+            var isSelf = member.ContentId == owner;
+            if (ImGui.Selectable(isSelf ? $"{member.Name}（自己）" : member.Name, selected == member.ContentId))
             {
                 selected = member.ContentId;
                 selectedJob = 0;
@@ -306,7 +309,10 @@ internal sealed class RosterWindow : Window
                 }
             }
             ImGui.TableNextColumn();
-            DrawInvite(view, member, presence);
+            if (isSelf)
+                ImGui.TextDisabled("—");
+            else
+                DrawInvite(view, member, presence);
             ImGui.PopID();
         }
         ImGui.EndTable();
@@ -333,7 +339,7 @@ internal sealed class RosterWindow : Window
             ImGui.SetTooltip(block);
     }
 
-    private void DrawEquipment(GameView view, List<RosterMember> members)
+    private void DrawEquipment(GameView view, IReadOnlyList<RosterMember> members)
     {
         var member = members.FirstOrDefault(entry => entry.ContentId == selected);
         if (member is null)
@@ -344,16 +350,20 @@ internal sealed class RosterWindow : Window
         ImGui.TextColored(Gold, $"{member.Name} · 装备详情");
         var presence = GameRoster.Lookup(view, member.ContentId).Presence;
         ImGui.BeginDisabled(presence == Presence.Offline);
-        if (ImGui.Button("查看装备"))
+        var isSelf = member.ContentId == owner;
+        if (ImGui.Button(isSelf ? "读取自己的装备" : "查看装备"))
             game.Examine(view.Owner, member);
         ImGui.EndDisabled();
-        ImGui.SameLine();
-        if (ImGui.Button("移出名单"))
+        if (!isSelf)
         {
-            members.Remove(member);
-            selected = 0;
-            save();
-            return;
+            ImGui.SameLine();
+            if (ImGui.Button("移出名单"))
+            {
+                config.Rosters[owner].Remove(member);
+                selected = owner;
+                save();
+                return;
+            }
         }
 
         var snapshot = Latest(member.ContentId);
