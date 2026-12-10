@@ -348,8 +348,9 @@ internal sealed unsafe class GameRoster(
             }
             if (items.Count > 0)
             {
-                var materia = ReadMateria(InventoryType.Examine, items);
-                GearResults.Enqueue((request.Owner, request.Member, new(request.JobId, DateTimeOffset.UtcNow, items, materia)));
+                var (materia, highQuality) = ReadEquipmentDetails(InventoryType.Examine, items);
+                GearResults.Enqueue((request.Owner, request.Member,
+                    new(request.JobId, DateTimeOffset.UtcNow, items, materia, highQuality)));
                 pendingInspect = null;
                 SetMessage("装备记录已更新。");
                 return;
@@ -376,7 +377,7 @@ internal sealed unsafe class GameRoster(
         foreach (var (slot, _) in GearPlans.Slots)
         {
             var item = container->GetInventorySlot(slot);
-            if (item != null && item->GetItemId() is > 0 and var id)
+            if (item != null && item->GetBaseItemId() is > 0 and var id)
                 items[slot] = id;
         }
         if (items.Count == 0)
@@ -384,24 +385,27 @@ internal sealed unsafe class GameRoster(
             SetMessage("装备栏尚未提供数据。");
             return;
         }
-        var snapshot = new GearSnapshot(local.ClassJob.RowId, DateTimeOffset.UtcNow, items,
-            ReadMateria(InventoryType.EquippedItems, items));
+        var (materia, highQuality) = ReadEquipmentDetails(InventoryType.EquippedItems, items);
+        var snapshot = new GearSnapshot(local.ClassJob.RowId, DateTimeOffset.UtcNow, items, materia, highQuality);
         GearResults.Enqueue((owner, owner, snapshot));
         SetMessage("已记录当前角色的装备。");
     }
 
-    private static Dictionary<int, Meld[]> ReadMateria(InventoryType inventoryType, Dictionary<int, uint> items)
+    private static (Dictionary<int, Meld[]> Materia, Dictionary<int, bool> HighQuality) ReadEquipmentDetails(
+        InventoryType inventoryType, Dictionary<int, uint> items)
     {
         var result = new Dictionary<int, Meld[]>();
+        var highQuality = new Dictionary<int, bool>();
         var inventory = InventoryManager.Instance();
         var container = inventory == null ? null : inventory->GetInventoryContainer(inventoryType);
         if (container == null || !container->IsLoaded)
-            return result;
+            return (result, highQuality);
         foreach (var (slot, id) in items)
         {
             var item = container->GetInventorySlot(slot);
-            if (item == null || item->GetItemId() != id)
+            if (item == null || item->GetBaseItemId() != id)
                 continue;
+            highQuality.Add(slot, item->IsHighQuality());
             var melds = new List<Meld>();
             for (byte index = 0; index < 5; index++)
             {
@@ -411,7 +415,7 @@ internal sealed unsafe class GameRoster(
             }
             result.Add(slot, melds.ToArray());
         }
-        return result;
+        return (result, highQuality);
     }
 
     private void SetMessage(string message) => view = View with { Message = message };

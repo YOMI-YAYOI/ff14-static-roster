@@ -5,6 +5,7 @@ using Lumina.Excel.Sheets;
 namespace StaticRoster;
 
 internal readonly record struct MateriaDisplay(string Name, string Attribute);
+internal enum ProgressionResult { Matches, Empty, DifferentItem, UnknownQuality, NeedsHighQuality, UnknownMateria, MissingMelds, DifferentMelds }
 
 internal sealed class GearPlans
 {
@@ -15,24 +16,31 @@ internal sealed class GearPlans
     ];
 
     private readonly IDataManager data;
-    private readonly GearPlan[] plans;
+    private readonly GearPlan[] bisPlans;
+    private readonly GearPlan[] progressionPlans;
 
     public GearPlans(string directory, IDataManager data, IPluginLog log)
     {
         this.data = data;
+        bisPlans = Load(Path.Combine(directory, "Data", "gear-plans.json"), log);
+        progressionPlans = Load(Path.Combine(directory, "Data", "progression-plans.json"), log);
+    }
+
+    private static GearPlan[] Load(string path, IPluginLog log)
+    {
         try
         {
-            var path = Path.Combine(directory, "Data", "gear-plans.json");
-            plans = JsonSerializer.Deserialize<GearPlan[]>(File.ReadAllText(path)) ?? [];
+            return JsonSerializer.Deserialize<GearPlan[]>(File.ReadAllText(path)) ?? [];
         }
         catch (Exception ex) when (ex is IOException or JsonException or UnauthorizedAccessException)
         {
-            log.Warning(ex, "Could not read bundled gear plans");
-            plans = [];
+            log.Warning(ex, "Could not read bundled gear plans at {Path}", path);
+            return [];
         }
     }
 
-    public GearPlan[] ForJob(uint jobId) => plans.Where(plan => plan.JobId == jobId).ToArray();
+    public GearPlan[] ForJob(uint jobId, bool progression) =>
+        (progression ? progressionPlans : bisPlans).Where(plan => plan.JobId == jobId).ToArray();
     public string WorldName(ushort id) => data.GetExcelSheet<World>().GetRowOrDefault(id)?.Name.ToString() ?? id.ToString();
     public string JobName(uint id) => data.GetExcelSheet<ClassJob>().GetRowOrDefault(id)?.Name.ToString() ?? id.ToString();
     public string ItemName(uint id) => id == 0 ? "—" : data.GetExcelSheet<Item>().GetRowOrDefault(id)?.Name.ToString() ?? id.ToString();
@@ -50,30 +58,41 @@ internal sealed class GearPlans
         return new(item?.Name.ToString() ?? $"魔晶石 {meld.Type}", attribute);
     }
 
-    public int AverageItemLevel(GearSnapshot snapshot)
+    public uint ItemLevel(uint itemId) =>
+        data.GetExcelSheet<Item>().GetRowOrDefault(itemId)?.LevelItem.RowId ?? 0;
+
+    public int AverageItemLevel(GearSnapshot snapshot) => AverageItemLevel(snapshot.JobId, snapshot.Items);
+
+    public int PlanItemLevel(GearPlan plan) => AverageItemLevel(plan.JobId, plan.Items);
+
+    public int AverageItemLevel(uint jobId, IReadOnlyDictionary<int, uint> items)
     {
         var total = 0;
         foreach (var (slot, _) in Slots)
         {
-            var itemId = snapshot.Items.GetValueOrDefault(slot);
-            var level = data.GetExcelSheet<Item>().GetRowOrDefault(itemId)?.LevelItem.RowId ?? 0;
-            var weight = slot == 0 && snapshot.JobId is not (1 or 19) && snapshot.Items.GetValueOrDefault(1) == 0 ? 2 : 1;
-            total += (int)level * weight;
+            var level = (int)ItemLevel(items.GetValueOrDefault(slot));
+            var weight = slot == 0 && jobId is not (1 or 19) && items.GetValueOrDefault(1) == 0 ? 2 : 1;
+            total += level * weight;
         }
         return total / 12;
     }
 
-    public static Dictionary<int, GearTarget> MatchTargets(GearSnapshot snapshot, GearPlan plan)
+    public static Dictionary<int, GearTarget> MatchTargets(GearSnapshot snapshot, GearPlan plan, bool checkMelds = false)
     {
         var targets = plan.Items.ToDictionary(
             entry => entry.Key,
-            entry => new GearTarget(entry.Value, plan.Materia?.GetValueOrDefault(entry.Key)));
+            entry => new GearTarget(entry.Value, plan.Materia?.GetValueOrDefault(entry.Key),
+                plan.HighQualitySlots?.Contains(entry.Key) == true));
         if (targets.TryGetValue(11, out var first) && targets.TryGetValue(12, out var second))
         {
-            var left = snapshot.Items.GetValueOrDefault(11);
-            var right = snapshot.Items.GetValueOrDefault(12);
-            var direct = (left == first.ItemId ? 1 : 0) + (right == second.ItemId ? 1 : 0);
-            var swapped = (left == second.ItemId ? 1 : 0) + (right == first.ItemId ? 1 : 0);
+            int Score(int slot, GearTarget target)
+            {
+                if (snapshot.Items.GetValueOrDefault(slot) != target.ItemId)
+                    return 0;
+                return checkMelds && CheckProgression(snapshot, slot, target) == ProgressionResult.Matches ? 4 : 1;
+            }
+            var direct = Score(11, first) + Score(12, second);
+            var swapped = Score(11, second) + Score(12, first);
             if (swapped > direct)
             {
                 targets[11] = second;
@@ -81,5 +100,29 @@ internal sealed class GearPlans
             }
         }
         return targets;
+    }
+
+    public static ProgressionResult CheckProgression(GearSnapshot snapshot, int slot, GearTarget target)
+    {
+        var current = snapshot.Items.GetValueOrDefault(slot);
+        if (current == 0)
+            return ProgressionResult.Empty;
+        if (current != target.ItemId)
+            return ProgressionResult.DifferentItem;
+        if (target.RequiresHighQuality)
+        {
+            if (snapshot.HighQuality?.TryGetValue(slot, out var isHighQuality) != true)
+                return ProgressionResult.UnknownQuality;
+            if (!isHighQuality)
+                return ProgressionResult.NeedsHighQuality;
+        }
+        if (target.Materia is not { Length: > 0 } expected)
+            return ProgressionResult.Matches;
+        if (snapshot.Materia?.GetValueOrDefault(slot) is not { } actual)
+            return ProgressionResult.UnknownMateria;
+        if (actual.Length < expected.Length)
+            return ProgressionResult.MissingMelds;
+        return actual.OrderBy(meld => (meld.Type, meld.Grade)).SequenceEqual(expected.OrderBy(meld => (meld.Type, meld.Grade)))
+            ? ProgressionResult.Matches : ProgressionResult.DifferentMelds;
     }
 }

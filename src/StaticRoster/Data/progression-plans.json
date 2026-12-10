@@ -1,0 +1,292 @@
+[
+  {
+    "Id": "cn-7.4-blm-l12",
+    "Patch": "7.4零式",
+    "JobId": 25,
+    "Name": "黑魔 · 2.43 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?1FZdISi7lzMEMdiGDOJY82GL1QWhTYZo7VZ2nQ1t2bzgjpG0",
+    "Items": {"0": 49488, "2": 49301, "3": 49302, "4": 49303, "6": 49559, "7": 49305, "8": 49466, "9": 49315, "10": 49575, "11": 49580, "12": 49325},
+    "Materia": {"0": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "2": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 15, "Grade": 10}], "3": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "4": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 16, "Grade": 10}], "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "7": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "8": [{"Type": 15, "Grade": 11}], "9": [{"Type": 15, "Grade": 11}, {"Type": 25, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}, {"Type": 25, "Grade": 10}], "10": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "11": [{"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 11}], "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}]},
+    "HighQualitySlots": [2, 3, 4, 7, 9, 12]
+  },
+  {
+    "Id": "cn-7.4-war-l12",
+    "Patch": "7.4零式",
+    "JobId": 21,
+    "Name": "坦克通用 · 2.50 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?1OtcyEi2O2z3lJEBEu9YIntERTh0zU9HQTPh1w3tpEeWpj6",
+    "Items": {"0": 49484, "2": 49271, "3": 49527, "4": 49273, "6": 49274, "7": 49275, "8": 49306, "9": 49566, "10": 49316, "11": 49576, "12": 49321},
+    "Materia": {"0": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}], "2": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "3": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "4": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "7": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "8": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "9": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "10": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "11": [{"Type": 14, "Grade": 11}, {"Type": 17, "Grade": 11}], "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}]},
+    "HighQualitySlots": [2, 4, 6, 7, 8, 10, 12]
+  },
+  {
+    "Id": "cn-7.4-pld-l12",
+    "Patch": "7.4零式",
+    "JobId": 19,
+    "Name": "坦克通用 · 2.50 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?1OtcyEi2O2z3lJEBEu9YIntERTh0zU9HQTPh1w3tpEeWpj6",
+    "Items": {"0": 49482, "1": 49503, "2": 49271, "3": 49527, "4": 49273, "6": 49274, "7": 49275, "8": 49306, "9": 49566, "10": 49316, "11": 49576, "12": 49321},
+    "Materia": {"0": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}], "2": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "3": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "4": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "7": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "8": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "9": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "10": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "11": [{"Type": 14, "Grade": 11}, {"Type": 17, "Grade": 11}], "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}]},
+    "HighQualitySlots": [2, 4, 6, 7, 8, 10, 12]
+  },
+  {
+    "Id": "cn-7.4-drk-l12",
+    "Patch": "7.4零式",
+    "JobId": 32,
+    "Name": "坦克通用 · 2.50 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?1OtcyEi2O2z3lJEBEu9YIntERTh0zU9HQTPh1w3tpEeWpj6",
+    "Items": {"0": 49492, "2": 49271, "3": 49527, "4": 49273, "6": 49274, "7": 49275, "8": 49306, "9": 49566, "10": 49316, "11": 49576, "12": 49321},
+    "Materia": {"0": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}], "2": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "3": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "4": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "7": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "8": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "9": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "10": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "11": [{"Type": 14, "Grade": 11}, {"Type": 17, "Grade": 11}], "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}]},
+    "HighQualitySlots": [2, 4, 6, 7, 8, 10, 12]
+  },
+  {
+    "Id": "cn-7.4-gnb-l12",
+    "Patch": "7.4零式",
+    "JobId": 37,
+    "Name": "坦克通用 · 2.50 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?1OtcyEi2O2z3lJEBEu9YIntERTh0zU9HQTPh1w3tpEeWpj6",
+    "Items": {"0": 49497, "2": 49271, "3": 49527, "4": 49273, "6": 49274, "7": 49275, "8": 49306, "9": 49566, "10": 49316, "11": 49576, "12": 49321},
+    "Materia": {"0": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}], "2": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "3": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "4": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "7": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "8": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "9": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "10": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "11": [{"Type": 14, "Grade": 11}, {"Type": 17, "Grade": 11}], "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}]},
+    "HighQualitySlots": [2, 4, 6, 7, 8, 10, 12]
+  },
+  {
+    "Id": "cn-7.4-whm-l12",
+    "Patch": "7.4零式",
+    "JobId": 24,
+    "Name": "4H通用 · 2.40 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?9aMPtxufh7Zcs8Hhf7aVcnqLNDoGT4sE8u9dzaBLpiz",
+    "Items": {"0": 49487, "2": 49296, "3": 49552, "4": 49298, "6": 49455, "7": 49300, "8": 49564, "9": 49314, "10": 49574, "11": 49324, "12": 49324},
+    "Materia": {"0": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "2": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 25, "Grade": 10}], "3": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}], "4": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "7": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "8": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}], "9": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "10": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "11": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}]},
+    "HighQualitySlots": [2, 4, 7, 9, 11, 12]
+  },
+  {
+    "Id": "cn-7.4-sch-l12",
+    "Patch": "7.4零式",
+    "JobId": 28,
+    "Name": "4H通用 · 2.40 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?9aMPtxufh7Zcs8Hhf7aVcnqLNDoGT4sE8u9dzaBLpiz",
+    "Items": {"0": 49490, "2": 49296, "3": 49552, "4": 49298, "6": 49455, "7": 49300, "8": 49564, "9": 49314, "10": 49574, "11": 49324, "12": 49324},
+    "Materia": {"0": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "2": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 25, "Grade": 10}], "3": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}], "4": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "7": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "8": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}], "9": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "10": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "11": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}]},
+    "HighQualitySlots": [2, 4, 7, 9, 11, 12]
+  },
+  {
+    "Id": "cn-7.4-ast-l12",
+    "Patch": "7.4零式",
+    "JobId": 33,
+    "Name": "4H通用 · 2.40 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?9aMPtxufh7Zcs8Hhf7aVcnqLNDoGT4sE8u9dzaBLpiz",
+    "Items": {"0": 49494, "2": 49296, "3": 49552, "4": 49298, "6": 49455, "7": 49300, "8": 49564, "9": 49314, "10": 49574, "11": 49324, "12": 49324},
+    "Materia": {"0": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "2": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 25, "Grade": 10}], "3": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}], "4": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "7": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "8": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}], "9": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "10": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "11": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}]},
+    "HighQualitySlots": [2, 4, 7, 9, 11, 12]
+  },
+  {
+    "Id": "cn-7.4-sge-l12",
+    "Patch": "7.4零式",
+    "JobId": 40,
+    "Name": "4H通用 · 2.40 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?9aMPtxufh7Zcs8Hhf7aVcnqLNDoGT4sE8u9dzaBLpiz",
+    "Items": {"0": 49500, "2": 49296, "3": 49552, "4": 49298, "6": 49455, "7": 49300, "8": 49564, "9": 49314, "10": 49574, "11": 49324, "12": 49324},
+    "Materia": {"0": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "2": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 25, "Grade": 10}], "3": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}], "4": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "7": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "8": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}], "9": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "10": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "11": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}]},
+    "HighQualitySlots": [2, 4, 7, 9, 11, 12]
+  },
+  {
+    "Id": "cn-7.4-sch-l13",
+    "Patch": "7.4零式",
+    "JobId": 28,
+    "Name": "学者 · 2.31 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?5lk3ltiidOC51pwKMa9dA5fRKzosx1wtNA8TQaVZQq4",
+    "Items": {"0": 49490, "2": 49296, "3": 49552, "4": 49298, "6": 49455, "7": 49300, "8": 49309, "9": 49314, "10": 49574, "11": 49579, "12": 49324},
+    "Materia": {"0": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "2": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 25, "Grade": 10}, {"Type": 25, "Grade": 10}], "3": [{"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 11}], "4": [{"Type": 14, "Grade": 11}, {"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 10}, {"Type": 25, "Grade": 10}], "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "7": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 25, "Grade": 10}], "8": [{"Type": 15, "Grade": 11}, {"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 10}, {"Type": 25, "Grade": 10}, {"Type": 25, "Grade": 10}], "9": [{"Type": 15, "Grade": 11}, {"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 10}, {"Type": 25, "Grade": 10}, {"Type": 25, "Grade": 10}], "10": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "11": [{"Type": 15, "Grade": 11}, {"Type": 25, "Grade": 11}], "12": [{"Type": 15, "Grade": 11}, {"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 10}, {"Type": 25, "Grade": 10}, {"Type": 25, "Grade": 10}]},
+    "HighQualitySlots": [2, 4, 7, 8, 9, 12]
+  },
+  {
+    "Id": "cn-7.4-drg-l9",
+    "Patch": "7.4零式",
+    "JobId": 22,
+    "Name": "龙骑 · 2.50 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?X1GsltvHYIrKcPQUZ1woH2lbiQPCTsacloYmzVtFFnUQ0",
+    "Items": {"0": 49485, "2": 49531, "3": 49277, "4": 49278, "6": 49534, "7": 49280, "8": 49307, "9": 49567, "10": 49473, "11": 49322, "12": 49322},
+    "Materia": {"0": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}], "2": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "3": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "4": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 14, "Grade": 10}], "6": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "7": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 14, "Grade": 10}], "8": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "9": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}], "10": [{"Type": 15, "Grade": 11}], "11": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "12": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}]},
+    "HighQualitySlots": [3, 4, 7, 8, 11, 12]
+  },
+  {
+    "Id": "cn-7.4-drg-l10",
+    "Patch": "7.4零式",
+    "JobId": 22,
+    "Name": "点数武器 龙骑专供 · 2.50 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?jfrXc7EbBpt4NaOAIrH4AZOjbZAJGkS1bOukuJL1MmF7G",
+    "Items": {"0": 49507, "2": 49531, "3": 49277, "4": 49278, "6": 49279, "7": 49280, "8": 49307, "9": 49567, "10": 49473, "11": 49577, "12": 49322},
+    "Materia": {"0": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "2": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "3": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "4": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 14, "Grade": 10}], "6": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "7": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 14, "Grade": 10}], "8": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "9": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}], "10": [{"Type": 15, "Grade": 11}], "11": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "12": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}]},
+    "HighQualitySlots": [3, 4, 6, 7, 8, 12]
+  },
+  {
+    "Id": "cn-7.4-rpr-l9",
+    "Patch": "7.4零式",
+    "JobId": 39,
+    "Name": "钐镰 · 2.50 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?X1GskJxEldcJpj7n0q2EiHvDlcH91jZ1aADGO0Ey626Uv",
+    "Items": {"0": 49499, "2": 49531, "3": 49277, "4": 49278, "6": 49534, "7": 49280, "8": 49307, "9": 49567, "10": 49473, "11": 49322, "12": 49322},
+    "Materia": {"0": [{"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 11}], "2": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "3": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "4": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 14, "Grade": 10}], "6": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "7": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 14, "Grade": 10}], "8": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "9": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}], "10": [{"Type": 15, "Grade": 11}], "11": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "12": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}]},
+    "HighQualitySlots": [3, 4, 7, 8, 11, 12]
+  },
+  {
+    "Id": "cn-7.4-rpr-l10",
+    "Patch": "7.4零式",
+    "JobId": 39,
+    "Name": "点数武器 钐镰专供 · 2.50 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?jfrXbnG82S6DRLFaidSgJnIDqXGcmRUMrlXhLJyz2FybJ",
+    "Items": {"0": 49521, "2": 49531, "3": 49277, "4": 49278, "6": 49279, "7": 49280, "8": 49307, "9": 49567, "10": 49473, "11": 49577, "12": 49322},
+    "Materia": {"0": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "2": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "3": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "4": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 14, "Grade": 10}], "6": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "7": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 14, "Grade": 10}], "8": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "9": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}], "10": [{"Type": 15, "Grade": 11}], "11": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "12": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}]},
+    "HighQualitySlots": [3, 4, 6, 7, 8, 12]
+  },
+  {
+    "Id": "cn-7.4-mnk-l11",
+    "Patch": "7.4零式",
+    "JobId": 20,
+    "Name": "武僧 · 1.94 GCD",
+    "Source": "https://asvel.github.io/ffxiv-gearing/?d4nKmFP8466WlTFT6gUKHzykyKvoDNqpsgUAi45ZkeEdy3ldd",
+    "Items": {"0": 49483, "2": 49281, "3": 49537, "4": 49283, "6": 49284, "7": 49285, "8": 49562, "9": 49567, "10": 49317, "11": 49322, "12": 49322},
+    "Materia": {"0": [{"Type": 24, "Grade": 11}, {"Type": 24, "Grade": 11}], "2": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "3": [{"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 11}], "4": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "7": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 14, "Grade": 10}], "8": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}], "9": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "10": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "11": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "12": [{"Type": 15, "Grade": 11}, {"Type": 24, "Grade": 11}, {"Type": 24, "Grade": 10}, {"Type": 24, "Grade": 10}, {"Type": 24, "Grade": 10}]},
+    "HighQualitySlots": [2, 4, 6, 7, 10, 11, 12]
+  },
+  {
+    "Id": "cn-7.4-sam-l10",
+    "Patch": "7.4零式",
+    "JobId": 34,
+    "Name": "武士 · 2.14 GCD",
+    "Source": "https://asvel.github.io/ffxiv-gearing/?rgf2mOb1g2VxlzAxRZhghu2jcAaOl4iaEJxJgsAjikbKzY",
+    "Items": {"0": 49495, "2": 49281, "3": 49537, "4": 49283, "6": 49284, "7": 49285, "8": 49562, "9": 49567, "10": 49317, "11": 49322, "12": 49322},
+    "Materia": {"0": [{"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 11}], "2": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "3": [{"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 11}], "4": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "7": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 14, "Grade": 10}], "8": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}], "9": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "10": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "11": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "12": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}]},
+    "HighQualitySlots": [2, 4, 6, 7, 10, 11, 12]
+  },
+  {
+    "Id": "cn-7.4-vpr-l10",
+    "Patch": "7.4零式",
+    "JobId": 41,
+    "Name": "蝰蛇 · 2.12 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?7NJoChkFV21yekOgZ0fVd1Xr5unZqWsmMegnTnu2gmek4",
+    "Items": {"0": 49501, "2": 49291, "3": 49547, "4": 49293, "6": 49294, "7": 49295, "8": 49308, "9": 49469, "10": 49573, "11": 49578, "12": 49323},
+    "Materia": {"0": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}], "2": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 15, "Grade": 10}], "3": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "4": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 14, "Grade": 10}], "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "7": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 15, "Grade": 10}], "8": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "9": [{"Type": 15, "Grade": 11}], "10": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "11": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}]},
+    "HighQualitySlots": [2, 4, 6, 7, 8, 12]
+  },
+  {
+    "Id": "cn-7.4-vpr-l11",
+    "Patch": "7.4零式",
+    "JobId": 41,
+    "Name": "蝰蛇 · 2.08 GCD",
+    "Source": "https://asvel.github.io/ffxiv-gearing/?7dLJbVK9QHhFNatqHQiOMr10HZE1L5shUKEUh0PO09KSQeoE",
+    "Items": {"0": 49501, "2": 49291, "3": 49547, "4": 49293, "6": 49294, "7": 49295, "8": 49308, "9": 49313, "10": 49573, "11": 49578, "12": 49323},
+    "Materia": {"0": [{"Type": 24, "Grade": 11}, {"Type": 24, "Grade": 11}], "2": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 15, "Grade": 10}], "3": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "4": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 14, "Grade": 10}], "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "7": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 15, "Grade": 10}], "8": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "9": [{"Type": 14, "Grade": 11}, {"Type": 24, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "10": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "11": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}]},
+    "HighQualitySlots": [2, 4, 6, 7, 8, 9, 12]
+  },
+  {
+    "Id": "cn-7.4-nin-l9",
+    "Patch": "7.4零式",
+    "JobId": 30,
+    "Name": "忍者 · 2.12 GCD",
+    "Source": "https://asvel.github.io/ffxiv-gearing/?7NJoCGsudTFZ6UcaPnK6SnHYJVOWYWVK06md5XrqNjSot",
+    "Items": {"0": 49491, "2": 49291, "3": 49547, "4": 49293, "6": 49294, "7": 49295, "8": 49308, "9": 49469, "10": 49573, "11": 49578, "12": 49323},
+    "Materia": {"0": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}], "2": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 15, "Grade": 10}], "3": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "4": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 14, "Grade": 10}], "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "7": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 15, "Grade": 10}], "8": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "9": [{"Type": 15, "Grade": 11}], "10": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "11": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}]},
+    "HighQualitySlots": [2, 4, 6, 7, 8, 12]
+  },
+  {
+    "Id": "cn-7.4-mch-l10",
+    "Patch": "7.4零式",
+    "JobId": 31,
+    "Name": "机工 · 2.50 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?7NK489wbaMVCU2j2djzr9njqmCGeF2hTFOdCliHXbBLJQ",
+    "Items": {"0": 49493, "2": 49286, "3": 49287, "4": 49288, "6": 49544, "7": 49290, "8": 49308, "9": 49469, "10": 49573, "11": 49578, "12": 49323},
+    "Materia": {"0": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "2": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "3": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 16, "Grade": 10}], "4": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "6": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "7": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 15, "Grade": 10}], "8": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "9": [{"Type": 15, "Grade": 11}], "10": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "11": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}]},
+    "HighQualitySlots": [2, 3, 4, 7, 8, 12]
+  },
+  {
+    "Id": "cn-7.4-brd-l10",
+    "Patch": "7.4零式",
+    "JobId": 23,
+    "Name": "诗人 · 2.50 GCD",
+    "Source": "https://asvel.github.io/ffxiv-gearing/?7NK48r6EbASVIDtz6A0LIwl0jVSUlrq3JjSTAj4VL57BT",
+    "Items": {"0": 49486, "2": 49286, "3": 49287, "4": 49288, "6": 49544, "7": 49290, "8": 49308, "9": 49469, "10": 49573, "11": 49578, "12": 49323},
+    "Materia": {"0": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "2": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "3": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 16, "Grade": 10}], "4": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "6": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "7": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 15, "Grade": 10}], "8": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "9": [{"Type": 15, "Grade": 11}], "10": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "11": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}]},
+    "HighQualitySlots": [2, 3, 4, 7, 8, 12]
+  },
+  {
+    "Id": "cn-7.4-dnc-l10",
+    "Patch": "7.4零式",
+    "JobId": 38,
+    "Name": "舞者 · 2.50 GCD",
+    "Source": "https://asvel.github.io/ffxiv-gearing/?7NK47WXh1m6psKC5i7PljHr9xoXKT23d3SaHK0JfV7WH1",
+    "Items": {"0": 49498, "2": 49286, "3": 49287, "4": 49288, "6": 49544, "7": 49290, "8": 49308, "9": 49469, "10": 49573, "11": 49578, "12": 49323},
+    "Materia": {"0": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "2": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "3": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 16, "Grade": 10}], "4": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "6": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "7": [{"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 15, "Grade": 10}], "8": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}, {"Type": 15, "Grade": 10}], "9": [{"Type": 15, "Grade": 11}], "10": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "11": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}]},
+    "HighQualitySlots": [2, 3, 4, 7, 8, 12]
+  },
+  {
+    "Id": "cn-7.4-pct-l10",
+    "Patch": "7.4零式",
+    "JobId": 42,
+    "Name": "画家 · 2.50 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?XfhyfGaYRqsLAA3hI1rJoxUGIinK4XC3qwA7vmU8lhd",
+    "Items": {"0": 49502, "2": 49301, "3": 49302, "4": 49459, "6": 49559, "7": 49305, "8": 49466, "9": 49570, "10": 49575, "11": 49325, "12": 49325},
+    "Materia": {"0": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}], "2": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 15, "Grade": 10}], "3": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "4": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "7": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "8": [{"Type": 15, "Grade": 11}], "9": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}], "10": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "11": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}]},
+    "HighQualitySlots": [2, 3, 7, 11, 12]
+  },
+  {
+    "Id": "cn-7.4-pct-l11",
+    "Patch": "7.4零式",
+    "JobId": 42,
+    "Name": "画家 · 2.48 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?3VGaHIDTCsP5bKxaq1hs1pP9betbxIUPxgGiSKIxWFl71",
+    "Items": {"0": 49502, "2": 49301, "3": 49302, "4": 49459, "6": 49559, "7": 49305, "8": 49466, "9": 49570, "10": 49575, "11": 49325, "12": 49325},
+    "Materia": {"0": [{"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 11}], "2": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 15, "Grade": 10}], "3": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "4": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "7": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "8": [{"Type": 15, "Grade": 11}], "9": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}], "10": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "11": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}]},
+    "HighQualitySlots": [2, 3, 7, 11, 12]
+  },
+  {
+    "Id": "cn-7.4-rdm-l10",
+    "Patch": "7.4零式",
+    "JobId": 35,
+    "Name": "赤魔 · 2.50 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?XfhyhRVmufvuuYmy0EHEQqvmyri2tUR8xk123FNZdB0",
+    "Items": {"0": 49496, "2": 49301, "3": 49302, "4": 49459, "6": 49559, "7": 49305, "8": 49466, "9": 49570, "10": 49575, "11": 49325, "12": 49325},
+    "Materia": {"0": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}], "2": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 15, "Grade": 10}], "3": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "4": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "7": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "8": [{"Type": 15, "Grade": 11}], "9": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}], "10": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "11": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}]},
+    "HighQualitySlots": [2, 3, 7, 11, 12]
+  },
+  {
+    "Id": "cn-7.4-rdm-l11",
+    "Patch": "7.4零式",
+    "JobId": 35,
+    "Name": "赤魔 · 2.48 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?3VGaHNxJI7Fdd1hhdDff1rRBuPu2VWCicjpzHQZVp9tS2",
+    "Items": {"0": 49496, "2": 49301, "3": 49302, "4": 49459, "6": 49559, "7": 49305, "8": 49466, "9": 49570, "10": 49575, "11": 49325, "12": 49325},
+    "Materia": {"0": [{"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 11}], "2": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 15, "Grade": 10}], "3": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "4": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "7": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "8": [{"Type": 15, "Grade": 11}], "9": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}], "10": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "11": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}]},
+    "HighQualitySlots": [2, 3, 7, 11, 12]
+  },
+  {
+    "Id": "cn-7.4-smn-l9",
+    "Patch": "7.4零式",
+    "JobId": 27,
+    "Name": "召唤 · 2.48 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?3VGaHTgdu3E1TPOp9vRZR9zNRH03dRVZYcgokNZx6IE5L",
+    "Items": {"0": 49489, "2": 49301, "3": 49302, "4": 49459, "6": 49559, "7": 49305, "8": 49466, "9": 49570, "10": 49575, "11": 49325, "12": 49325},
+    "Materia": {"0": [{"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 11}], "2": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 15, "Grade": 10}], "3": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "4": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "7": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "8": [{"Type": 15, "Grade": 11}], "9": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}], "10": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "11": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}]},
+    "HighQualitySlots": [2, 3, 7, 11, 12]
+  },
+  {
+    "Id": "cn-7.4-blm-l11",
+    "Patch": "7.4零式",
+    "JobId": 25,
+    "Name": "黑魔 · 2.45 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?7AVfbPylUZ8oQ9bKR5UvKzFN4Lje3dPd5OwR0noaGGfzqo",
+    "Items": {"0": 49488, "2": 49301, "3": 49302, "4": 49459, "6": 49559, "7": 49305, "8": 49466, "9": 49315, "10": 49575, "11": 49580, "12": 49325},
+    "Materia": {"0": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "2": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 15, "Grade": 10}], "3": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}], "4": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "6": [{"Type": 15, "Grade": 11}, {"Type": 15, "Grade": 11}], "7": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}], "8": [{"Type": 15, "Grade": 11}], "9": [{"Type": 15, "Grade": 11}, {"Type": 25, "Grade": 11}, {"Type": 14, "Grade": 10}, {"Type": 14, "Grade": 10}, {"Type": 25, "Grade": 10}], "10": [{"Type": 15, "Grade": 11}, {"Type": 14, "Grade": 11}], "11": [{"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 11}], "12": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}, {"Type": 16, "Grade": 10}]},
+    "HighQualitySlots": [2, 3, 7, 9, 12]
+  },
+  {
+    "Id": "cn-7.4-blm-l13",
+    "Patch": "7.4零式",
+    "JobId": 25,
+    "Name": "黑魔 · 2.19 GCD",
+    "Source": "https://ffxivgearing.neko7ina.com/?tu2oL57LqN4FYmmCl1L920KW6OI49OAV8PpdriuWFP12",
+    "Items": {"0": 49488, "2": 49301, "3": 49557, "4": 49558, "6": 49304, "7": 49305, "8": 49565, "9": 49315, "10": 49320, "11": 49325, "12": 49325},
+    "Materia": {"0": [{"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 11}], "2": [{"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 10}, {"Type": 25, "Grade": 10}], "3": [{"Type": 14, "Grade": 11}, {"Type": 14, "Grade": 11}], "4": [{"Type": 25, "Grade": 11}, {"Type": 14, "Grade": 11}], "6": [{"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 10}, {"Type": 25, "Grade": 10}], "7": [{"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 10}, {"Type": 14, "Grade": 10}], "8": [{"Type": 16, "Grade": 11}, {"Type": 16, "Grade": 11}], "9": [{"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 10}, {"Type": 25, "Grade": 10}, {"Type": 25, "Grade": 10}], "10": [{"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 10}, {"Type": 25, "Grade": 10}, {"Type": 25, "Grade": 10}], "11": [{"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 10}, {"Type": 25, "Grade": 10}, {"Type": 25, "Grade": 10}], "12": [{"Type": 16, "Grade": 11}, {"Type": 25, "Grade": 11}, {"Type": 25, "Grade": 10}, {"Type": 25, "Grade": 10}, {"Type": 25, "Grade": 10}]},
+    "HighQualitySlots": [2, 6, 7, 9, 10, 11, 12]
+  }
+]

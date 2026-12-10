@@ -5,10 +5,14 @@ namespace StaticRoster;
 [Serializable]
 public sealed class RosterConfig : IPluginConfiguration
 {
-    public int Version { get; set; } = 1;
+    public int Version { get; set; } = 2;
     public Dictionary<ulong, List<RosterMember>> Rosters { get; set; } = [];
     public Dictionary<ulong, Dictionary<uint, GearSnapshot>> Equipment { get; set; } = [];
     public Dictionary<uint, string> SelectedPlans { get; set; } = [];
+    public Dictionary<uint, string> SelectedProgressions { get; set; } = [];
+
+    /// <summary>装备详情默认的检查方式：bis 毕业检查 / progression 开荒检查。</summary>
+    public string CheckMode { get; set; } = "bis";
 }
 
 public sealed record RosterMember(ulong ContentId, string Name, ushort HomeWorld);
@@ -17,12 +21,13 @@ public sealed record GearSnapshot(
     uint JobId,
     DateTimeOffset CapturedAt,
     Dictionary<int, uint> Items,
-    Dictionary<int, Meld[]>? Materia = null);
+    Dictionary<int, Meld[]>? Materia = null,
+    Dictionary<int, bool>? HighQuality = null);
 
 public sealed record Meld(ushort Type, byte Grade);
 
 internal sealed record GearPlan(
     string Id, string Patch, uint JobId, string Name, Dictionary<int, uint> Items,
-    Dictionary<int, Meld[]>? Materia = null);
+    Dictionary<int, Meld[]>? Materia = null, string Source = "", int[]? HighQualitySlots = null);
 
-internal readonly record struct GearTarget(uint ItemId, Meld[]? Materia);
+internal readonly record struct GearTarget(uint ItemId, Meld[]? Materia, bool RequiresHighQuality = false);

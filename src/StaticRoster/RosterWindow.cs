@@ -17,10 +17,14 @@ internal sealed class RosterWindow : Window
     private int source;
     private string search = "";
     private bool onlyMissing;
+    private bool progression;
     private bool focusSearch;
     private bool openAddRequested;
     private const string AddPopup = "添加队员###StaticRosterAdd";
     private static readonly Vector4 Gold = new(0.91f, 0.78f, 0.56f, 1);
+    private static readonly Vector4 Good = new(0.62f, 0.86f, 0.68f, 1);
+    private static readonly Vector4 Warn = new(0.95f, 0.76f, 0.42f, 1);
+    private static readonly Vector4 Bad = new(0.96f, 0.55f, 0.50f, 1);
     private static readonly Vector4 Panel = new(0.105f, 0.13f, 0.17f, 1);
     private static readonly (ImGuiCol Slot, Vector4 Color)[] Colors =
     [
@@ -52,6 +56,7 @@ internal sealed class RosterWindow : Window
         this.game = game;
         this.gear = gear;
         this.save = save;
+        progression = string.Equals(config.CheckMode, "progression", StringComparison.OrdinalIgnoreCase);
         Size = new Vector2(950, 590);
         SizeCondition = ImGuiCond.FirstUseEver;
         SizeConstraints = new() { MinimumSize = new Vector2(540, 340), MaximumSize = new Vector2(2000, 1200) };
@@ -301,11 +306,11 @@ internal sealed class RosterWindow : Window
                 ImGui.TextUnformatted($"装等 {gear.AverageItemLevel(snapshot)}");
                 var plan = PlanFor(snapshot.JobId);
                 if (plan is null)
-                    ImGui.TextDisabled("未配置方案");
+                    ImGui.TextDisabled(progression ? "未配置开荒方案" : "未配置方案");
                 else
                 {
-                    var targets = GearPlans.MatchTargets(snapshot, plan);
-                    ImGui.TextUnformatted($"毕业 {CountMatches(snapshot, targets)}/{targets.Count}");
+                    var targets = GearPlans.MatchTargets(snapshot, plan, progression);
+                    ImGui.TextUnformatted($"{Metric} {Reached(snapshot, targets)}/{targets.Count}");
                 }
             }
             ImGui.TableNextColumn();
@@ -366,6 +371,7 @@ internal sealed class RosterWindow : Window
             }
         }
 
+        DrawMode();
         var snapshot = Latest(member.ContentId);
         if (snapshot is null)
         {
@@ -386,39 +392,87 @@ internal sealed class RosterWindow : Window
         ImGui.TextUnformatted($"{gear.JobName(snapshot.JobId)} · 平均装等 {gear.AverageItemLevel(snapshot)}");
         ImGui.TextDisabled($"装备记录 · {snapshot.CapturedAt.ToLocalTime():MM-dd HH:mm}");
         var plan = DrawPlans(snapshot.JobId);
-        var targets = plan is null ? [] : GearPlans.MatchTargets(snapshot, plan);
+        var targets = plan is null ? [] : GearPlans.MatchTargets(snapshot, plan, progression);
         if (plan is not null)
         {
-            ImGui.TextUnformatted($"毕业 {CountMatches(snapshot, targets)}/{targets.Count}");
-            ImGui.Checkbox("只看待换部位", ref onlyMissing);
+            var done = Reached(snapshot, targets);
+            ImGui.TextDisabled($"对比目标 · 方案装等 {gear.PlanItemLevel(plan)} · {plan.Patch}");
+            ImGui.SameLine();
+            ImGui.TextColored(done == targets.Count ? Good : Gold,
+                $"{(progression ? "符合方案" : "毕业")} {done}/{targets.Count}");
+            ImGui.SameLine();
+            ImGui.Checkbox(progression ? "只看差异" : "只看待换", ref onlyMissing);
         }
         DrawGearTable(snapshot, targets);
     }
 
+    private void DrawMode()
+    {
+        if (ImGui.RadioButton("毕业检查", !progression))
+            SetMode(false);
+        ImGui.SameLine();
+        if (ImGui.RadioButton("开荒禁断", progression))
+            SetMode(true);
+    }
+
+    private void SetMode(bool value)
+    {
+        if (progression == value)
+            return;
+        progression = value;
+        config.CheckMode = value ? "progression" : "bis";
+        onlyMissing = false;
+        save();
+    }
+
+    /// <summary>当前检查方式对应的方案选择表。</summary>
+    private Dictionary<uint, string> SelectedPlans() =>
+        progression ? config.SelectedProgressions : config.SelectedPlans;
+
+    private string Metric => progression ? "开荒符合" : "毕业";
+
     private GearPlan? DrawPlans(uint jobId)
     {
-        var available = gear.ForJob(jobId);
+        var available = gear.ForJob(jobId, progression);
         var current = PlanFor(jobId);
         if (current is null)
         {
-            ImGui.TextDisabled("当前职业未配置毕业方案");
+            ImGui.TextDisabled(progression ? "当前职业未配置开荒方案" : "当前职业未配置毕业方案");
             return null;
         }
+        var label = progression ? "对比开荒禁断" : "对比毕业方案";
         if (available.Length == 1)
-            ImGui.TextUnformatted($"毕业方案 · {current.Name} · {current.Patch}");
-        else if (ImGui.BeginCombo("毕业方案", $"{current.Name} · {current.Patch}"))
+        {
+            ImGui.TextUnformatted($"{label} · {current.Name} · {current.Patch}");
+            if (ImGui.IsItemHovered())
+                PlanTooltip(current);
+        }
+        else if (ImGui.BeginCombo(label, $"{current.Name} · {current.Patch}"))
         {
             foreach (var plan in available)
             {
-                if (!ImGui.Selectable($"{plan.Name} · {plan.Patch}##{plan.Id}", plan.Id == current.Id))
-                    continue;
-                config.SelectedPlans[jobId] = plan.Id;
-                current = plan;
-                save();
+                if (ImGui.Selectable($"{plan.Name} · {plan.Patch}##{plan.Id}", plan.Id == current.Id))
+                {
+                    SelectedPlans()[jobId] = plan.Id;
+                    current = plan;
+                    save();
+                }
+                if (ImGui.IsItemHovered())
+                    PlanTooltip(plan);
             }
             ImGui.EndCombo();
         }
         return current;
+    }
+
+    private void PlanTooltip(GearPlan plan)
+    {
+        ImGui.BeginTooltip();
+        ImGui.TextUnformatted($"{plan.Name} · {plan.Patch}");
+        ImGui.TextDisabled($"方案装等 {gear.PlanItemLevel(plan)}");
+        if (plan.Source.Length > 0)
+            ImGui.TextDisabled(plan.Source);
+        ImGui.EndTooltip();
     }
 
     private void DrawGearTable(GearSnapshot snapshot, Dictionary<int, GearTarget> targets)
@@ -434,41 +488,77 @@ internal sealed class RosterWindow : Window
         ImGui.TableSetupColumn("镶嵌", ImGuiTableColumnFlags.WidthFixed, dotStep * 5);
         if (comparing)
         {
-            ImGui.TableSetupColumn("目标装备", ImGuiTableColumnFlags.WidthStretch, 1f);
-            ImGui.TableSetupColumn("状态", ImGuiTableColumnFlags.WidthFixed, labelWidth);
+            ImGui.TableSetupColumn(progression ? "开荒目标" : "毕业目标", ImGuiTableColumnFlags.WidthStretch, 1f);
+            ImGui.TableSetupColumn("状态", ImGuiTableColumnFlags.WidthFixed, labelWidth * 1.7f);
         }
         ImGui.TableHeadersRow();
         foreach (var (slot, name) in GearPlans.Slots)
         {
             var item = snapshot.Items.GetValueOrDefault(slot);
             var target = targets.GetValueOrDefault(slot);
-            if ((slot == 1 && item == 0 && target.ItemId == 0) ||
-                (comparing && onlyMissing && (target.ItemId == 0 || target.ItemId == item)))
+            if (slot == 1 && item == 0 && target.ItemId == 0)
+                continue;
+            var itemLevel = gear.ItemLevel(item);
+            var targetLevel = gear.ItemLevel(target.ItemId);
+            var result = progression && target.ItemId != 0 ? GearPlans.CheckProgression(snapshot, slot, target) : default;
+            var reached = target.ItemId != 0 && (progression ? result == ProgressionResult.Matches : item == target.ItemId);
+            if (comparing && onlyMissing && (target.ItemId == 0 || reached))
                 continue;
             ImGui.TableNextRow();
             ImGui.TableSetColumnIndex(0);
             ImGui.TextUnformatted(name);
             ImGui.TableSetColumnIndex(1);
-            ImGui.TextWrapped(gear.ItemName(item));
+            var hq = progression && snapshot.HighQuality?.GetValueOrDefault(slot) == true ? " HQ" : "";
+            ImGui.TextWrapped(progression && item != 0 ? $"{gear.ItemName(item)}{hq} · {itemLevel}" : gear.ItemName(item));
             ImGui.TableSetColumnIndex(2);
             if (snapshot.Materia?.GetValueOrDefault(slot) is { Length: > 0 } melds)
                 DrawMateriaDots(melds, gear.MateriaSlotCount(item), dotStep, lineHeight);
-            if (comparing)
+            if (!comparing)
+                continue;
+            ImGui.TableSetColumnIndex(3);
+            ImGui.TextWrapped(target.ItemId != 0 && progression
+                ? $"{gear.ItemName(target.ItemId)}{(target.RequiresHighQuality ? " HQ" : "")} · {targetLevel}"
+                : gear.ItemName(target.ItemId));
+            if (target.Materia is { Length: > 0 } targetMelds && ImGui.IsItemHovered())
             {
-                ImGui.TableSetColumnIndex(3);
-                ImGui.TextWrapped(gear.ItemName(target.ItemId));
-                if (target.Materia is { Length: > 0 } targetMelds && ImGui.IsItemHovered())
-                {
-                    ImGui.BeginTooltip();
-                    foreach (var meld in targetMelds)
-                        DrawMateriaDetails(gear.DescribeMateria(meld));
-                    ImGui.EndTooltip();
-                }
-                ImGui.TableSetColumnIndex(4);
-                ImGui.TextUnformatted(target.ItemId == 0 ? "—" : target.ItemId == item ? "毕业" : "待换");
+                ImGui.BeginTooltip();
+                foreach (var meld in targetMelds)
+                    DrawMateriaDetails(gear.DescribeMateria(meld));
+                ImGui.EndTooltip();
             }
+            ImGui.TableSetColumnIndex(4);
+            DrawCompareStatus(item, itemLevel, target.ItemId, targetLevel, result,
+                (target.Materia?.Length ?? 0) - (snapshot.Materia?.GetValueOrDefault(slot)?.Length ?? 0));
         }
         ImGui.EndTable();
+    }
+
+    private void DrawCompareStatus(uint item, uint itemLevel, uint targetId, uint targetLevel,
+        ProgressionResult result, int missingMelds)
+    {
+        if (targetId == 0)
+        {
+            ImGui.TextDisabled("—");
+            return;
+        }
+        if (!progression)
+        {
+            ImGui.TextUnformatted(item == targetId ? "毕业" : "待换");
+            return;
+        }
+        var (label, color) = result switch
+        {
+            ProgressionResult.Matches => ("符合", Good),
+            ProgressionResult.Empty => ("未穿", Bad),
+            ProgressionResult.DifferentItem when itemLevel > targetLevel => ("高装等替代", Gold),
+            ProgressionResult.DifferentItem => ("装备不同", Warn),
+            ProgressionResult.UnknownQuality => ("HQ 待读取", Warn),
+            ProgressionResult.NeedsHighQuality => ("需要 HQ", Warn),
+            ProgressionResult.UnknownMateria => ("镶嵌待读取", Warn),
+            ProgressionResult.MissingMelds => ($"少 {missingMelds} 颗", Warn),
+            _ => ("镶嵌不同", Warn)
+        };
+        ImGui.TextColored(color, label);
     }
 
     private void DrawMateriaDots(Meld[] melds, int? regularSlots, float step, float height)
@@ -532,13 +622,20 @@ internal sealed class RosterWindow : Window
 
     private GearPlan? PlanFor(uint jobId)
     {
-        var plans = gear.ForJob(jobId);
-        var preferred = config.SelectedPlans.GetValueOrDefault(jobId);
+        var plans = gear.ForJob(jobId, progression);
+        var preferred = SelectedPlans().GetValueOrDefault(jobId);
         return plans.FirstOrDefault(plan => plan.Id == preferred) ?? plans.FirstOrDefault();
     }
 
+    private int Reached(GearSnapshot snapshot, Dictionary<int, GearTarget> targets) =>
+        progression ? CountProgression(snapshot, targets) : CountMatches(snapshot, targets);
+
     private static int CountMatches(GearSnapshot snapshot, Dictionary<int, GearTarget> targets) =>
         targets.Count(pair => pair.Value.ItemId != 0 && snapshot.Items.GetValueOrDefault(pair.Key) == pair.Value.ItemId);
+
+    private static int CountProgression(GearSnapshot snapshot, Dictionary<int, GearTarget> targets) =>
+        targets.Count(pair => pair.Value.ItemId != 0 &&
+            GearPlans.CheckProgression(snapshot, pair.Key, pair.Value) == ProgressionResult.Matches);
 
     private static void DrawPresence(Presence presence)
     {
