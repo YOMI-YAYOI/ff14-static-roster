@@ -46,12 +46,12 @@ internal readonly record struct DamageBenchmark(GearStat Main, GearStat Weapon, 
     int BaseMain, int Divisor, int AttackCoefficient)
 {
     /// <summary>Same-occupation direct hit proxy, normalized without buffs, trait multiplier or rotation.</summary>
-    public double? Estimate(SyncedSet set)
+    public double? Estimate(SyncedSet set, IReadOnlyDictionary<GearStat, int>? food = null)
     {
         if (!set.IsComplete || set.Totals.GetValueOrDefault(Weapon) == 0)
             return null;
 
-        int Value(GearStat stat) => set.Totals.GetValueOrDefault(stat);
+        int Value(GearStat stat) => set.Totals.GetValueOrDefault(stat) + (food?.GetValueOrDefault(stat) ?? 0);
         var attack = 100 + AttackCoefficient * (BaseMain * JobModifier / 100 + Value(Main) - BaseMain) / BaseMain;
         var weapon = Value(Weapon) + BaseMain * JobModifier / 1000;
         var determination = 1000 + 140 * Value(GearStat.Determination) / Divisor;

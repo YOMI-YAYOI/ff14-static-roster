@@ -32,9 +32,12 @@ def create_plan(row, variant):
     job = row['job']
     gear, melds = {}, {}
     custom = {}
+    food = None
     for piece in row['gears']:
         item = items[piece['id']]
         if item['slot'] == 0:
+            assert food is None and not item['allowedJobs'] and not piece['materias'], (row['sheet'], row['cell'])
+            food = item['id']
             continue
         assert job in item['allowedJobs'], (job, item)
         slot = slots[item['slot']]
@@ -59,7 +62,7 @@ def create_plan(row, variant):
         'Id': f"ultimate-{duty}-{job.lower()}-{row['cell'].lower()}", 'Patch': str(row['patch']),
         'JobId': catalog['Jobs'][job], 'Name': f"{row['gcd']} · {variant} · {row['cell']}",
         'Items': dict(sorted(gear.items())), 'Materia': dict(sorted(melds.items())), 'Source': row['source'],
-    }, **({'CustomStats': custom} if custom else {})}
+    }, **({'CustomStats': custom} if custom else {}), **({'FoodItemId': food} if food else {})}
 
 
 plans = []

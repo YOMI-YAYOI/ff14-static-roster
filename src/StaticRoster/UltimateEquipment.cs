@@ -72,7 +72,7 @@ internal sealed partial class RosterWindow
                 targets.ToDictionary(pair => pair.Key, pair => pair.Value.Materia ?? []), null, plan.CustomStats, true);
         }
         if (currentSynced is { Pieces.Count: > 0 } current)
-            DrawSyncedSummary(snapshot.JobId, duty.JobCap, current, referenceSynced);
+            DrawSyncedSummary(snapshot.JobId, duty.JobCap, current, referenceSynced, plan);
         DrawSyncedItems(duty, snapshot, targets, currentSynced!, referenceSynced);
     }
 
@@ -205,18 +205,26 @@ internal sealed partial class RosterWindow
         ImGui.EndTable();
     }
 
-    private void DrawSyncedSummary(uint jobId, uint dutyLevel, SyncedSet current, SyncedSet? reference)
+    private void DrawSyncedSummary(uint jobId, uint dutyLevel, SyncedSet current, SyncedSet? reference, UltimatePlan? plan)
     {
         var benchmark = gear.Benchmark(jobId, dutyLevel);
-        var currentDamage = benchmark?.Estimate(current);
-        var referenceDamage = reference is null ? null : benchmark?.Estimate(reference);
+        DrawFoodPicker("现穿食物", ref currentFoodChoice, null, false);
+        var workbookFood = GetRaidFood(plan?.FoodItemId ?? 0);
+        if (reference is not null)
+            DrawFoodPicker("参考食物", ref referenceFoodChoice, workbookFood, true);
+        var (currentMeal, currentHq) = ResolveFood(currentFoodChoice, null);
+        var (referenceMeal, referenceHq) = ResolveFood(referenceFoodChoice, workbookFood);
+        var currentFood = gear.FoodGains(current, currentMeal, currentHq, jobId, dutyLevel, benchmark);
+        var referenceFood = reference is null ? [] : gear.FoodGains(reference, referenceMeal, referenceHq, jobId, dutyLevel, benchmark);
+        var currentDamage = benchmark?.Estimate(current, currentFood);
+        var referenceDamage = reference is null ? null : benchmark?.Estimate(reference, referenceFood);
         if (currentDamage is { } actual && referenceDamage is > 0)
         {
             var delta = (actual / referenceDamage.Value - 1) * 100;
             ImGui.TextColored(Math.Abs(delta) < 0.005 ? Gold : delta > 0 ? Good : Warn,
                 $"理论单击伤害 · 对比参考 {delta:+0.00;-0.00;0.00}%");
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip("同职业的普通 100 威力技能，按暴击和直击期望估算。技速与咏速见下表。食物、药水、队伍增益和技能循环另计。");
+                ImGui.SetTooltip("同职业的普通 100 威力技能，计入所选食物并按暴击与直击期望估算。药水、队伍增益和技能循环另计。");
         }
         else if (reference is not null)
         {
@@ -225,9 +233,9 @@ internal sealed partial class RosterWindow
             ImGui.TextColored(Warn, $"伤害差暂不可估算 · {(issues.Length == 0 ? "职业或武器性能待核对" : string.Join("、", issues))}");
         }
 
-        DrawGcdComparison(gear.GcdFor(jobId, dutyLevel, benchmark), current, reference);
+        DrawGcdComparison(gear.GcdFor(jobId, dutyLevel, benchmark), current, reference, currentFood, referenceFood);
 
-        if (!ImGui.CollapsingHeader("同步后装备属性", ImGuiTreeNodeFlags.DefaultOpen))
+        if (!ImGui.CollapsingHeader("同步后属性", ImGuiTreeNodeFlags.DefaultOpen))
             return;
         var partial = !current.IsComplete || reference is { IsComplete: false };
         if (partial)
@@ -244,24 +252,27 @@ internal sealed partial class RosterWindow
         ImGui.TableHeadersRow();
         foreach (var stat in display)
         {
-            var value = current.Totals.GetValueOrDefault(stat);
-            var target = reference?.Totals.GetValueOrDefault(stat);
+            var currentBonus = currentFood.GetValueOrDefault(stat);
+            var referenceBonus = referenceFood.GetValueOrDefault(stat);
+            var value = current.Totals.GetValueOrDefault(stat) + currentBonus;
+            var target = reference?.Totals.GetValueOrDefault(stat) + referenceBonus;
             if (value == 0 && target.GetValueOrDefault() == 0)
                 continue;
             ImGui.TableNextRow();
             ImGui.TableNextColumn();
             ImGui.TextUnformatted(gear.StatName(stat));
             ImGui.TableNextColumn();
-            ImGui.TextUnformatted(value.ToString());
+            ImGui.TextUnformatted(currentBonus != 0 ? $"{value}（食物 +{currentBonus}）" : value.ToString());
             ImGui.TableNextColumn();
-            ImGui.TextUnformatted(target?.ToString() ?? "—");
+            ImGui.TextUnformatted(referenceBonus != 0 ? $"{target}（食物 +{referenceBonus}）" : target?.ToString() ?? "—");
             ImGui.TableNextColumn();
             ImGui.TextUnformatted(!partial && target is { } known ? (value - known).ToString("+0;-0;0") : "—");
         }
         ImGui.EndTable();
     }
 
-    private void DrawGcdComparison(GcdProfile? profile, SyncedSet current, SyncedSet? reference)
+    private void DrawGcdComparison(GcdProfile? profile, SyncedSet current, SyncedSet? reference,
+        IReadOnlyDictionary<GearStat, int> currentFood, IReadOnlyDictionary<GearStat, int> referenceFood)
     {
         if (profile is not { } model)
             return;
@@ -270,26 +281,26 @@ internal sealed partial class RosterWindow
         if (ImGui.IsItemHovered())
             ImGui.SetTooltip("按基础复唱 2.50 秒计算。固定复唱的技能、临时加速与队伍增益另计。");
 
-        void DrawTier(string label, SyncedSet set)
+        void DrawTier(string label, SyncedSet set, IReadOnlyDictionary<GearStat, int> food)
         {
             if (!set.IsComplete)
             {
                 ImGui.TextDisabled($"{label} · 待核对装备属性");
                 return;
             }
-            var bonus = set.Totals.GetValueOrDefault(model.SpeedStat);
+            var bonus = set.Totals.GetValueOrDefault(model.SpeedStat) + food.GetValueOrDefault(model.SpeedStat);
             var value = model.Estimate(bonus);
             var progress = value.NextCentiseconds is { } next
                 ? $" · 再加 {value.SpeedNeeded} 到 {next / 100d:F2}s" : "";
             ImGui.TextUnformatted($"{label} {value.Centiseconds / 100d:F2}s · {gear.StatName(model.SpeedStat)} {model.BaseSpeed + bonus}{progress}");
         }
 
-        DrawTier("当前", current);
+        DrawTier("当前", current, currentFood);
         if (reference is not null)
         {
             if (ImGui.GetContentRegionAvail().X >= ImGui.GetFontSize() * 55)
                 ImGui.SameLine(0, ImGui.GetFontSize() * 1.5f);
-            DrawTier("参考", reference);
+            DrawTier("参考", reference, referenceFood);
         }
     }
 
