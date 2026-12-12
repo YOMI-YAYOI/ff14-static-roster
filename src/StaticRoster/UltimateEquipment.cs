@@ -225,6 +225,8 @@ internal sealed partial class RosterWindow
             ImGui.TextColored(Warn, $"伤害差暂不可估算 · {(issues.Length == 0 ? "职业或武器性能待核对" : string.Join("、", issues))}");
         }
 
+        DrawGcdComparison(gear.GcdFor(jobId, dutyLevel, benchmark), current, reference);
+
         if (!ImGui.CollapsingHeader("同步后装备属性", ImGuiTreeNodeFlags.DefaultOpen))
             return;
         var partial = !current.IsComplete || reference is { IsComplete: false };
@@ -257,6 +259,38 @@ internal sealed partial class RosterWindow
             ImGui.TextUnformatted(!partial && target is { } known ? (value - known).ToString("+0;-0;0") : "—");
         }
         ImGui.EndTable();
+    }
+
+    private void DrawGcdComparison(GcdProfile? profile, SyncedSet current, SyncedSet? reference)
+    {
+        if (profile is not { } model)
+            return;
+        var title = model.SpeedStat == GearStat.SkillSpeed ? "常用武技 GCD" : "常用法术 GCD";
+        ImGui.TextColored(Gold, model.HasteLabel is { } haste ? $"{title} · {haste}" : title);
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip("按基础复唱 2.50 秒计算。固定复唱的技能、临时加速与队伍增益另计。");
+
+        void DrawTier(string label, SyncedSet set)
+        {
+            if (!set.IsComplete)
+            {
+                ImGui.TextDisabled($"{label} · 待核对装备属性");
+                return;
+            }
+            var bonus = set.Totals.GetValueOrDefault(model.SpeedStat);
+            var value = model.Estimate(bonus);
+            var progress = value.NextCentiseconds is { } next
+                ? $" · 再加 {value.SpeedNeeded} 到 {next / 100d:F2}s" : "";
+            ImGui.TextUnformatted($"{label} {value.Centiseconds / 100d:F2}s · {gear.StatName(model.SpeedStat)} {model.BaseSpeed + bonus}{progress}");
+        }
+
+        DrawTier("当前", current);
+        if (reference is not null)
+        {
+            if (ImGui.GetContentRegionAvail().X >= ImGui.GetFontSize() * 55)
+                ImGui.SameLine(0, ImGui.GetFontSize() * 1.5f);
+            DrawTier("参考", reference);
+        }
     }
 
     private void DrawPieceStats(SyncedPiece piece)

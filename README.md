@@ -18,6 +18,8 @@
 
 「理论单击伤害」比较同职业的普通 100 威力技能。百分比采用参考配装作分母，计入武器性能、主属性、信念、暴击、直击及坦克坚韧。技速和咏速在属性表单列，食物、药水、队伍增益、持续伤害、强制暴直和实际循环另计。缺少当前肝武属性、需要的 HQ 或镶嵌记录时，会显示已知属性并暂缓给出伤害百分比。
 
+GCD 对照显示当前和参考配装的速度总值、复唱时间及下一档所需属性。按基础复唱 2.50 秒换算，计入绝本同步等级下的武僧、忍者常驻加速，以及武士维持风花、蝰蛇剑士维持自身加速的情形。固定复唱技能和临时团队加速另计。公式参考 [XivGear 技能速度](https://github.com/xiv-gear-planner/gear-planner/blob/main/packages/xivmath/src/xivmath.ts)。
+
 计算参考 [XivGear 属性上限](https://math.xivgear.app/math/ilvl-sync-cap)、[XivGear 战斗公式](https://github.com/xiv-gear-planner/gear-planner/blob/main/packages/xivmath/src/xivmath.ts)和 [Asvel 配装同步逻辑](https://github.com/asvel/ffxiv-gearing/blob/master/src/stores/Gear.ts)。
 
 ## 打法与进度
