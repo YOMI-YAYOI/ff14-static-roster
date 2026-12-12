@@ -4,7 +4,7 @@ using Dalamud.Interface.Windowing;
 
 namespace StaticRoster;
 
-internal sealed class RosterWindow : Window
+internal sealed partial class RosterWindow : Window
 {
     private readonly RosterConfig config;
     private readonly GameRoster game;
@@ -114,6 +114,7 @@ internal sealed class RosterWindow : Window
             owner = view.Owner;
             selected = owner;
             selectedJob = 0;
+            selectedSeat = null;
             inviteCooldowns.Clear();
         }
         while (game.InviteResults.TryDequeue(out var invite))
@@ -124,6 +125,30 @@ internal sealed class RosterWindow : Window
         if (!config.Rosters.TryGetValue(owner, out var members))
             config.Rosters[owner] = members = [];
         IReadOnlyList<RosterMember> displayMembers = view.Self is { } self ? [self, .. members] : members;
+        if (ImGui.BeginTabBar("RosterTabs"))
+        {
+            if (ImGui.BeginTabItem("成员名单"))
+            {
+                DrawRoster(view, displayMembers);
+                if (openAddRequested)
+                {
+                    openAddRequested = false;
+                    ImGui.OpenPopup(AddPopup);
+                }
+                DrawAdd(view, members);
+                ImGui.EndTabItem();
+            }
+            if (ImGui.BeginTabItem("开打前总览"))
+            {
+                DrawRaidPreparation(view, displayMembers);
+                ImGui.EndTabItem();
+            }
+            ImGui.EndTabBar();
+        }
+    }
+
+    private void DrawRoster(GameView view, IReadOnlyList<RosterMember> displayMembers)
+    {
         var stacked = ImGui.GetContentRegionAvail().X < ImGui.GetFontSize() * 52;
         if (stacked)
         {
@@ -147,12 +172,6 @@ internal sealed class RosterWindow : Window
             ImGui.PopStyleColor();
             ImGui.EndTable();
         }
-        if (openAddRequested)
-        {
-            openAddRequested = false;
-            ImGui.OpenPopup(AddPopup);
-        }
-        DrawAdd(view, members);
     }
 
     private static void DrawSources(GameView view)
@@ -365,6 +384,9 @@ internal sealed class RosterWindow : Window
             if (ImGui.Button("移出名单"))
             {
                 config.Rosters[owner].Remove(member);
+                if (config.RaidSeats.TryGetValue(owner, out var seats))
+                    foreach (var seat in seats.Where(pair => pair.Value.MemberId == member.ContentId).Select(pair => pair.Key).ToArray())
+                        seats.Remove(seat);
                 selected = owner;
                 save();
                 return;
@@ -475,8 +497,10 @@ internal sealed class RosterWindow : Window
         ImGui.EndTooltip();
     }
 
-    private void DrawGearTable(GearSnapshot snapshot, Dictionary<int, GearTarget> targets)
+    private void DrawGearTable(GearSnapshot snapshot, Dictionary<int, GearTarget> targets,
+        bool? checkProgression = null, bool? differencesOnly = null, Action<int, GearTarget>? drawApproval = null)
     {
+        var isProgression = checkProgression ?? progression;
         var comparing = targets.Count > 0;
         var lineHeight = ImGui.GetTextLineHeight();
         var dotStep = lineHeight * 0.72f;
@@ -488,7 +512,7 @@ internal sealed class RosterWindow : Window
         ImGui.TableSetupColumn("镶嵌", ImGuiTableColumnFlags.WidthFixed, dotStep * 5);
         if (comparing)
         {
-            ImGui.TableSetupColumn(progression ? "开荒目标" : "毕业目标", ImGuiTableColumnFlags.WidthStretch, 1f);
+            ImGui.TableSetupColumn(isProgression ? "开荒目标" : "毕业目标", ImGuiTableColumnFlags.WidthStretch, 1f);
             ImGui.TableSetupColumn("状态", ImGuiTableColumnFlags.WidthFixed, labelWidth * 1.7f);
         }
         ImGui.TableHeadersRow();
@@ -500,23 +524,23 @@ internal sealed class RosterWindow : Window
                 continue;
             var itemLevel = gear.ItemLevel(item);
             var targetLevel = gear.ItemLevel(target.ItemId);
-            var result = progression && target.ItemId != 0 ? GearPlans.CheckProgression(snapshot, slot, target) : default;
-            var reached = target.ItemId != 0 && (progression ? result == ProgressionResult.Matches : item == target.ItemId);
-            if (comparing && onlyMissing && (target.ItemId == 0 || reached))
+            var result = isProgression && target.ItemId != 0 ? GearPlans.CheckProgression(snapshot, slot, target) : default;
+            var reached = target.ItemId != 0 && (isProgression ? result == ProgressionResult.Matches : item == target.ItemId);
+            if (comparing && (differencesOnly ?? onlyMissing) && (target.ItemId == 0 || reached))
                 continue;
             ImGui.TableNextRow();
             ImGui.TableSetColumnIndex(0);
             ImGui.TextUnformatted(name);
             ImGui.TableSetColumnIndex(1);
-            var hq = progression && snapshot.HighQuality?.GetValueOrDefault(slot) == true ? " HQ" : "";
-            ImGui.TextWrapped(progression && item != 0 ? $"{gear.ItemName(item)}{hq} · {itemLevel}" : gear.ItemName(item));
+            var hq = isProgression && snapshot.HighQuality?.GetValueOrDefault(slot) == true ? " HQ" : "";
+            ImGui.TextWrapped(isProgression && item != 0 ? $"{gear.ItemName(item)}{hq} · {itemLevel}" : gear.ItemName(item));
             ImGui.TableSetColumnIndex(2);
             if (snapshot.Materia?.GetValueOrDefault(slot) is { Length: > 0 } melds)
                 DrawMateriaDots(melds, gear.MateriaSlotCount(item), dotStep, lineHeight);
             if (!comparing)
                 continue;
             ImGui.TableSetColumnIndex(3);
-            ImGui.TextWrapped(target.ItemId != 0 && progression
+            ImGui.TextWrapped(target.ItemId != 0 && isProgression
                 ? $"{gear.ItemName(target.ItemId)}{(target.RequiresHighQuality ? " HQ" : "")} · {targetLevel}"
                 : gear.ItemName(target.ItemId));
             if (target.Materia is { Length: > 0 } targetMelds && ImGui.IsItemHovered())
@@ -527,21 +551,23 @@ internal sealed class RosterWindow : Window
                 ImGui.EndTooltip();
             }
             ImGui.TableSetColumnIndex(4);
-            DrawCompareStatus(item, itemLevel, target.ItemId, targetLevel, result,
+            DrawCompareStatus(item, itemLevel, target.ItemId, targetLevel, result, isProgression,
                 (target.Materia?.Length ?? 0) - (snapshot.Materia?.GetValueOrDefault(slot)?.Length ?? 0));
+            if (target.ItemId != 0)
+                drawApproval?.Invoke(slot, target);
         }
         ImGui.EndTable();
     }
 
     private void DrawCompareStatus(uint item, uint itemLevel, uint targetId, uint targetLevel,
-        ProgressionResult result, int missingMelds)
+        ProgressionResult result, bool isProgression, int missingMelds)
     {
         if (targetId == 0)
         {
             ImGui.TextDisabled("—");
             return;
         }
-        if (!progression)
+        if (!isProgression)
         {
             ImGui.TextUnformatted(item == targetId ? "毕业" : "待换");
             return;

@@ -10,12 +10,18 @@ public sealed class RosterConfig : IPluginConfiguration
     public Dictionary<ulong, Dictionary<uint, GearSnapshot>> Equipment { get; set; } = [];
     public Dictionary<uint, string> SelectedPlans { get; set; } = [];
     public Dictionary<uint, string> SelectedProgressions { get; set; } = [];
+    public Dictionary<ulong, Dictionary<string, RaidSeat>> RaidSeats { get; set; } = [];
 
     /// <summary>装备详情默认的检查方式：bis 毕业检查 / progression 开荒检查。</summary>
     public string CheckMode { get; set; } = "bis";
 }
 
 public sealed record RosterMember(ulong ContentId, string Name, ushort HomeWorld);
+
+public sealed record RaidSeat(ulong MemberId = 0, uint JobId = 0, string? PlanId = null,
+    GearApproval[]? Approvals = null);
+
+public sealed record GearApproval(string PlanId, int Slot, uint TargetItemId, uint ItemId, DateTimeOffset CapturedAt);
 
 public sealed record GearSnapshot(
     uint JobId,

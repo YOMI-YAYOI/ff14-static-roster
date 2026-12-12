@@ -41,6 +41,7 @@ internal sealed class GearPlans
 
     public GearPlan[] ForJob(uint jobId, bool progression) =>
         (progression ? progressionPlans : bisPlans).Where(plan => plan.JobId == jobId).ToArray();
+    public uint[] ProgressionJobs() => progressionPlans.Select(plan => plan.JobId).Distinct().Order().ToArray();
     public string WorldName(ushort id) => data.GetExcelSheet<World>().GetRowOrDefault(id)?.Name.ToString() ?? id.ToString();
     public string JobName(uint id) => data.GetExcelSheet<ClassJob>().GetRowOrDefault(id)?.Name.ToString() ?? id.ToString();
     public string ItemName(uint id) => id == 0 ? "—" : data.GetExcelSheet<Item>().GetRowOrDefault(id)?.Name.ToString() ?? id.ToString();
