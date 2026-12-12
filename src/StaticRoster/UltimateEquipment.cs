@@ -2,29 +2,15 @@ using Dalamud.Bindings.ImGui;
 
 namespace StaticRoster;
 
-internal readonly record struct RaidDuty(uint Id, string Name, uint ItemCap, uint JobCap);
-internal enum SyncEffect { Unknown, None, Level, ItemLevel }
-
-internal readonly record struct SyncedItem(uint OriginalLevel, uint? EffectiveLevel, SyncEffect Effect)
-{
-    public static SyncedItem Evaluate(uint itemLevel, uint equipLevel, RaidDuty duty)
-    {
-        if (itemLevel == 0)
-            return default;
-        var effective = duty.ItemCap == 0 ? (uint?)null : Math.Min(itemLevel, duty.ItemCap);
-        var effect = duty.ItemCap > 0 && itemLevel > duty.ItemCap ? SyncEffect.ItemLevel :
-            duty.JobCap > 0 && equipLevel > duty.JobCap ? SyncEffect.Level :
-            duty.ItemCap == 0 || duty.JobCap == 0 ? SyncEffect.Unknown : SyncEffect.None;
-        return new(itemLevel, effective, effect);
-    }
-}
-
 internal sealed partial class RosterWindow
 {
     private RaidDuty[]? ultimateDuties;
     private uint ultimateDutyId = 788;
     private ulong ultimateMember;
     private uint ultimateJob;
+    private (RaidDuty Duty, GearSnapshot Snapshot, UltimatePlan? Plan)? comparisonKey;
+    private SyncedSet? currentSynced;
+    private SyncedSet? referenceSynced;
 
     private void DrawUltimate(GameView view, IReadOnlyList<RosterMember> members)
     {
@@ -76,7 +62,18 @@ internal sealed partial class RosterWindow
         ultimateJob = snapshot.JobId;
         ImGui.TextDisabled($"装备记录 · {snapshot.CapturedAt.ToLocalTime():MM-dd HH:mm}");
         var plan = DrawUltimatePlan(duty, snapshot.JobId);
-        DrawSyncedItems(duty, snapshot, plan);
+        var targets = plan is null ? [] : GearPlans.MatchTargets(snapshot, plan.Gear, true);
+        if (comparisonKey != (duty, snapshot, plan))
+        {
+            comparisonKey = (duty, snapshot, plan);
+            currentSynced = gear.ReadSyncedSet(duty, snapshot.JobId, snapshot.Items, snapshot.Materia, snapshot.HighQuality);
+            referenceSynced = plan is null ? null : gear.ReadSyncedSet(duty, snapshot.JobId,
+                targets.ToDictionary(pair => pair.Key, pair => pair.Value.ItemId),
+                targets.ToDictionary(pair => pair.Key, pair => pair.Value.Materia ?? []), null, plan.CustomStats, true);
+        }
+        if (currentSynced is { Pieces.Count: > 0 } current)
+            DrawSyncedSummary(snapshot.JobId, duty.JobCap, current, referenceSynced);
+        DrawSyncedItems(duty, snapshot, targets, currentSynced!, referenceSynced);
     }
 
     private static RaidDuty DrawDutyPicker(string label, RaidDuty[] duties, uint currentId)
@@ -124,17 +121,17 @@ internal sealed partial class RosterWindow
         return current;
     }
 
-    private void DrawSyncedItems(RaidDuty duty, GearSnapshot snapshot, UltimatePlan? plan)
+    private void DrawSyncedItems(RaidDuty duty, GearSnapshot snapshot, Dictionary<int, GearTarget> targets,
+        SyncedSet current, SyncedSet? reference)
     {
-        var targets = plan is null ? [] : GearPlans.MatchTargets(snapshot, plan.Gear, true);
-        if (!ImGui.BeginTable("UltimateItems", plan is null ? 4 : 6, ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInnerH))
+        if (!ImGui.BeginTable("UltimateItems", reference is null ? 4 : 6, ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInnerH))
             return;
         var unit = ImGui.GetFontSize();
         ImGui.TableSetupColumn("部位", ImGuiTableColumnFlags.WidthFixed, unit * 3);
         ImGui.TableSetupColumn("当前装备", ImGuiTableColumnFlags.WidthStretch);
         ImGui.TableSetupColumn("品级同步", ImGuiTableColumnFlags.WidthFixed, unit * 7);
         ImGui.TableSetupColumn("魔晶石", ImGuiTableColumnFlags.WidthFixed, unit * 6);
-        if (plan is not null)
+        if (reference is not null)
         {
             ImGui.TableSetupColumn("参考装备", ImGuiTableColumnFlags.WidthStretch);
             ImGui.TableSetupColumn("对照", ImGuiTableColumnFlags.WidthFixed, unit * 5.5f);
@@ -147,51 +144,146 @@ internal sealed partial class RosterWindow
                 continue;
             var item = gear.SyncItem(id, duty);
             var melds = snapshot.Materia?.GetValueOrDefault(slot);
+            var actualStats = current.Pieces.GetValueOrDefault(slot);
+            var referenceStats = reference?.Pieces.GetValueOrDefault(slot);
             ImGui.TableNextRow();
             ImGui.TableNextColumn();
             ImGui.TextUnformatted(name);
             ImGui.TableNextColumn();
             ImGui.TextWrapped(gear.ItemName(id));
+            if (actualStats is not null && ImGui.IsItemHovered())
+            {
+                ImGui.BeginTooltip();
+                DrawPieceStats(actualStats);
+                ImGui.EndTooltip();
+            }
             ImGui.TableNextColumn();
             var level = item.Effect == SyncEffect.ItemLevel ? $"{item.OriginalLevel} → {item.EffectiveLevel}" :
-                item.EffectiveLevel is { } known ? $"{known}{(item.Effect == SyncEffect.Level ? "（等级同步）" : "")}" :
+                item.EffectiveLevel is { } effective ? $"{effective}{(item.Effect == SyncEffect.Level ? "（等级同步）" : "")}" :
                 item.OriginalLevel != 0 ? $"{item.OriginalLevel} · 上限未知" : "—";
             ImGui.TextWrapped(level);
             ImGui.TableNextColumn();
             DrawSyncedMateria(id, item.Effect, melds);
-            if (plan is null)
+            if (reference is null)
                 continue;
             ImGui.TableNextColumn();
             var target = targets.GetValueOrDefault(slot);
             ImGui.TextWrapped(gear.ItemName(target.ItemId));
-            if (target.Materia is { Length: > 0 } recommended && ImGui.IsItemHovered())
+            if (referenceStats is not null && ImGui.IsItemHovered())
             {
                 ImGui.BeginTooltip();
-                foreach (var meld in recommended)
-                    DrawMateriaDetails(gear.DescribeMateria(meld));
+                DrawPieceStats(referenceStats);
                 ImGui.EndTooltip();
             }
             ImGui.TableNextColumn();
+            var known = actualStats is { Issue: null } && referenceStats is { Issue: null };
+            var hasDelta = known && StatDifference(actualStats!, referenceStats!).Any();
             var (message, color) = id == 0 ? ("未穿", Bad) : target.ItemId == 0 ? ("—", Gold) :
-                id != target.ItemId ? ("待比属性", Warn) : plan.CustomStatSlots.Contains(slot) ? ("肝武属性待核", Warn) :
-                item.Effect == SyncEffect.None && GearPlans.CheckProgression(snapshot, slot, target) != ProgressionResult.Matches ? ("镶嵌待核", Warn) :
-                item.Effect == SyncEffect.Unknown ? ("同步待核", Warn) : ("符合参考", Good);
+                !known ? ("属性待核", Warn) : hasDelta ? ("查看属性差", Gold) : ("属性相同", Good);
             ImGui.PushStyleColor(ImGuiCol.Text, color);
             ImGui.TextWrapped(message);
             ImGui.PopStyleColor();
+            if (ImGui.IsItemHovered() && (hasDelta || !known))
+            {
+                ImGui.BeginTooltip();
+                if (known)
+                {
+                    ImGui.TextColored(Gold, "同步后 · 当前减参考");
+                    foreach (var (stat, delta) in StatDifference(actualStats!, referenceStats!))
+                        ImGui.TextUnformatted($"{gear.StatName(stat)} {delta:+0;-0}");
+                }
+                else
+                {
+                    if (actualStats?.Issue is { } actualIssue)
+                        ImGui.TextUnformatted($"当前 · {actualIssue}");
+                    if (referenceStats?.Issue is { } referenceIssue)
+                        ImGui.TextUnformatted($"参考 · {referenceIssue}");
+                }
+                ImGui.EndTooltip();
+            }
         }
         ImGui.EndTable();
     }
 
+    private void DrawSyncedSummary(uint jobId, uint dutyLevel, SyncedSet current, SyncedSet? reference)
+    {
+        var benchmark = gear.Benchmark(jobId, dutyLevel);
+        var currentDamage = benchmark?.Estimate(current);
+        var referenceDamage = reference is null ? null : benchmark?.Estimate(reference);
+        if (currentDamage is { } actual && referenceDamage is > 0)
+        {
+            var delta = (actual / referenceDamage.Value - 1) * 100;
+            ImGui.TextColored(Math.Abs(delta) < 0.005 ? Gold : delta > 0 ? Good : Warn,
+                $"理论单击伤害 · 对比参考 {delta:+0.00;-0.00;0.00}%");
+            if (ImGui.IsItemHovered())
+                ImGui.SetTooltip("同职业的普通 100 威力技能，按暴击和直击期望估算。技速与咏速见下表。食物、药水、队伍增益和技能循环另计。");
+        }
+        else if (reference is not null)
+        {
+            var issues = current.Pieces.Values.Concat(reference.Pieces.Values).Select(piece => piece.Issue)
+                .OfType<string>().Distinct().ToArray();
+            ImGui.TextColored(Warn, $"伤害差暂不可估算 · {(issues.Length == 0 ? "职业或武器性能待核对" : string.Join("、", issues))}");
+        }
+
+        if (!ImGui.CollapsingHeader("同步后装备属性", ImGuiTreeNodeFlags.DefaultOpen))
+            return;
+        var partial = !current.IsComplete || reference is { IsComplete: false };
+        if (partial)
+            ImGui.TextDisabled("有部位资料待核对，暂显示已知部分。");
+        GearStat[] display = [benchmark?.Weapon ?? GearStat.PhysicalDamage, benchmark?.Main ?? GearStat.Strength,
+            GearStat.Vitality, GearStat.CriticalHit, GearStat.DirectHit, GearStat.Determination,
+            GearStat.SkillSpeed, GearStat.SpellSpeed, GearStat.Tenacity, GearStat.Piety];
+        if (!ImGui.BeginTable("SyncedStats", 4, ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInnerH))
+            return;
+        ImGui.TableSetupColumn("属性");
+        ImGui.TableSetupColumn("当前");
+        ImGui.TableSetupColumn("参考");
+        ImGui.TableSetupColumn("当前减参考");
+        ImGui.TableHeadersRow();
+        foreach (var stat in display)
+        {
+            var value = current.Totals.GetValueOrDefault(stat);
+            var target = reference?.Totals.GetValueOrDefault(stat);
+            if (value == 0 && target.GetValueOrDefault() == 0)
+                continue;
+            ImGui.TableNextRow();
+            ImGui.TableNextColumn();
+            ImGui.TextUnformatted(gear.StatName(stat));
+            ImGui.TableNextColumn();
+            ImGui.TextUnformatted(value.ToString());
+            ImGui.TableNextColumn();
+            ImGui.TextUnformatted(target?.ToString() ?? "—");
+            ImGui.TableNextColumn();
+            ImGui.TextUnformatted(!partial && target is { } known ? (value - known).ToString("+0;-0;0") : "—");
+        }
+        ImGui.EndTable();
+    }
+
+    private void DrawPieceStats(SyncedPiece piece)
+    {
+        ImGui.TextColored(Gold, "同步后属性");
+        foreach (var (stat, value) in piece.Stats.Where(pair => pair.Value != 0))
+            ImGui.TextUnformatted($"{gear.StatName(stat)} {value}");
+        if (piece.Issue is { } issue)
+            ImGui.TextColored(Warn, issue);
+    }
+
+    private static IEnumerable<(GearStat Stat, int Delta)> StatDifference(SyncedPiece current, SyncedPiece reference) =>
+        current.Stats.Keys.Union(reference.Stats.Keys)
+            .Select(stat => (Stat: stat, Delta: current.Stats.GetValueOrDefault(stat) - reference.Stats.GetValueOrDefault(stat)))
+            .Where(pair => pair.Delta != 0);
+
     private void DrawSyncedMateria(uint itemId, SyncEffect effect, Meld[]? melds)
     {
-        var text = itemId == 0 ? "—" : effect is SyncEffect.ItemLevel or SyncEffect.Level ? "同步失效" :
+        var text = itemId == 0 ? "—" : effect is SyncEffect.ItemLevel or SyncEffect.Level ? "进本不生效" :
             melds is null ? "待读取" : melds.Length == 0 ? "未镶嵌" :
             effect == SyncEffect.None ? $"{melds.Length} 颗保留" : "待确认";
         ImGui.TextWrapped(text);
         if (melds is not { Length: > 0 } || !ImGui.IsItemHovered())
             return;
         ImGui.BeginTooltip();
+        if (effect is SyncEffect.ItemLevel or SyncEffect.Level)
+            ImGui.TextDisabled("进本前的镶嵌属性");
         foreach (var meld in melds)
             DrawMateriaDetails(gear.DescribeMateria(meld));
         ImGui.EndTooltip();

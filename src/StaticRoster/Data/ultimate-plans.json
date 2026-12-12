@@ -22,9 +22,13 @@
       "Materia": {},
       "Source": "https://ffxivgearing.neko7ina.com/?hm5B1KzvfDyISWNlHLAeBNy4ayFI2nduRCax1AOPNx"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 447,
+        "44": 447,
+        "19": 108
+      }
+    }
   },
   {
     "DutyId": 788,
@@ -49,9 +53,13 @@
       "Materia": {},
       "Source": "https://ffxivgearing.neko7ina.com/?hm5B1KzvfDyISWNlHLAeBNy4ayFI2nduRCax1AKZPl"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 447,
+        "44": 447,
+        "19": 108
+      }
+    }
   },
   {
     "DutyId": 788,
@@ -76,9 +84,13 @@
       "Materia": {},
       "Source": "https://ffxivgearing.neko7ina.com/?h7lw2ut0V5dAWW5Vi7lkANXNCsDmMhkc5mpgH5gzZh"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 447,
+        "44": 108,
+        "19": 447
+      }
+    }
   },
   {
     "DutyId": 908,
@@ -144,9 +156,13 @@
       },
       "Source": "https://ffxivgearing.neko7ina.com/?1tstnLbdSeGQ8DCZS39LJBbvPvch5O6wTj8aMwhwyKqabmG24DKr"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 447,
+        "44": 447,
+        "19": 108
+      }
+    }
   },
   {
     "DutyId": 788,
@@ -212,9 +228,13 @@
       },
       "Source": "https://ffxivgearing.neko7ina.com/?3SSxirEninDwPZ9Vq7WZKG4z1mDH1b0JPLbkxlZTSbX0jIPUtI3N"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 447,
+        "44": 447,
+        "19": 108
+      }
+    }
   },
   {
     "DutyId": 788,
@@ -270,9 +290,13 @@
       },
       "Source": "https://ffxivgearing.neko7ina.com/?DqPgLCiTiQI8yVGS6yenBIsgkikvYY2iBXtriEvsu4IehYDp"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 108,
+        "44": 447,
+        "19": 447
+      }
+    }
   },
   {
     "DutyId": 908,
@@ -341,8 +365,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?UK8BO5YMqBdIFzJMCF9lZE5N2DK2xbhBlU1Y3PI"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 908,
@@ -427,8 +450,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?2AJvP0LcKlYBqVKo4omHlViCmCnFT4qS6jWmD4m5bK"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 908,
@@ -463,8 +485,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?MdqHZl2G4lUchc3AQF6CpAPu4NMl2zzXzSd5n4"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 908,
@@ -509,8 +530,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?2ZFzhZtGqOkV0teXVMEG18oxuf2gXNF3kKGJsUA"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 788,
@@ -609,8 +629,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?ce9H2j1PJi4IPXflqtppWUXCPQWlNctel6UnYTHV8iS"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 788,
@@ -655,8 +674,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?NzXRFysLCSq3bU9sjlNc8jwB4AO5TkQDWs6dazw"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 788,
@@ -701,8 +719,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?ewXq0yReVo8oYdKUJ2sATsid2KpRyL5Nzf9bBUnw"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 908,
@@ -780,9 +797,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?3ivZXW1Yq1zaxrvCNJCR0haMIv22oGaj93cClwGif2vvxMqhe8s"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 293,
+        "44": 293,
+        "46": 72
+      }
+    }
   },
   {
     "DutyId": 908,
@@ -844,9 +865,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?2Vzat8xKnsarbWFYeDDFH3sx4mTxlXU8ayHGtEE58AIoT2aPBt"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 287,
+        "44": 72,
+        "46": 287
+      }
+    }
   },
   {
     "DutyId": 788,
@@ -932,9 +957,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?4yHuXCPojYjMLzbSHUYicL1zXaKvq0L3eZFjBIdb5nYK2HLce"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 999,
+        "44": 269,
+        "46": 72
+      }
+    }
   },
   {
     "DutyId": 908,
@@ -989,8 +1018,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?2dMTI5VVREIR7xnf1HGCd4vVUrAaVwiexEqvMeBB"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 788,
@@ -1045,8 +1073,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?dHu3JL2aAfANuwmyNgR8hdImAKTOHMiPrU13AGDN"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 908,
@@ -1122,9 +1149,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?1e4eKMHTBTMOQXqWttlz1N92GlLr8EKKFmLi88iyL3rCrPfJ"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 287,
+        "44": 287,
+        "22": 72
+      }
+    }
   },
   {
     "DutyId": 788,
@@ -1220,9 +1251,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?qCO8CaIl6vjZAdJ9OFbLo8p2rN3sn4ddrfTaAlGDdlYyd92z"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 293,
+        "44": 269,
+        "22": 72
+      }
+    }
   },
   {
     "DutyId": 908,
@@ -1277,8 +1312,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?6FaQBPw3tOdWLgd4XMQQ14a0kJeSpxeOj6c9sHJE"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 908,
@@ -1333,8 +1367,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?BrufCsRZnVfBtzFM4at9C3oJ1M1RaM5fjU6HzcTg"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 788,
@@ -1389,8 +1422,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?SOK74pcGLXZVap8CB29p1xrFVCFBoQvplJcYj2Ke"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 908,
@@ -1466,9 +1498,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?27uhGsjSJVpWEPHPkCwiPNaPFdww6tAd9mlFBGxqOqlFRnFiO"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 287,
+        "44": 287,
+        "22": 72
+      }
+    }
   },
   {
     "DutyId": 908,
@@ -1554,9 +1590,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?7JxkZylVeHRkTVwVtgyN3yZaPISXicxwapOyfRlXCwDcsVeem"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 287,
+        "44": 287,
+        "22": 72
+      }
+    }
   },
   {
     "DutyId": 788,
@@ -1652,9 +1692,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?nIYZm7qEgkqkksrFoNICTnHl5Y5xdOg5h1pdFuiGAHllpbjZU"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 269,
+        "44": 269,
+        "22": 72
+      }
+    }
   },
   {
     "DutyId": 908,
@@ -1719,8 +1763,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?KEWeCVZsmzOcXyD0PU6BSh2BKbpBOrAe0E6aPoa"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 788,
@@ -1795,8 +1838,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?f6p91J6pd8tRQl4oGlAGjaRHGnRhVnTmoByM0N7gXc"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 908,
@@ -1892,9 +1934,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?7QRb71a0XtI9fdcWLyg8zeiqa2JIwajO4V7FfE1SZZROumUVJc"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 293,
+        "44": 293,
+        "45": 72
+      }
+    }
   },
   {
     "DutyId": 788,
@@ -1990,9 +2036,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?om6mqFFmNEPB7eD3hzwhJFal08WK1U7bU8naR841ZhA78ZcVU"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 293,
+        "44": 293,
+        "45": 72
+      }
+    }
   },
   {
     "DutyId": 908,
@@ -2067,8 +2117,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?9XSsg4GzZNYs8BqqDeZUJA5zEPy3aCe5euxN1J3Yq9"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 788,
@@ -2153,8 +2202,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?3mFvcuegeu2qr7eIqh4FHueFH0r0VDBtW0emx4jLIK9"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 908,
@@ -2260,9 +2308,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?W7e6cxY8ftD73RSciyoeOnfyu2PdrbzEbz1lsO8CGTPNUeo8t"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 287,
+        "44": 287,
+        "45": 72
+      }
+    }
   },
   {
     "DutyId": 788,
@@ -2358,9 +2410,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?rnxY93DIKoWBJYdtYsG66n0nNdqcgVbnrb8YptiT1jzlvCiF"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 293,
+        "44": 269,
+        "45": 72
+      }
+    }
   },
   {
     "DutyId": 908,
@@ -2469,8 +2525,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?ugxmXLwAoAnMcIqEaQrpAdGFVaQuOXaIQD6xQ4KmH"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 788,
@@ -2555,8 +2610,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?8Kx5sh5Z5ByCEBUPQI4UDacrTeCMLAHjJ1smAlS7"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 908,
@@ -2611,8 +2665,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?8GQbuVtW3QMTGRVPcrEYdK0Jwbq7SrFkLJHPTeKs"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 788,
@@ -2657,8 +2710,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?WhktE9WTdA39Z61I9lqtlcRlrK25lh90MLFxQ2k"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 908,
@@ -2754,9 +2806,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?28m0GzOiZF8IDlj6OFQsRcyodQV4PnvfSVP4Od1XII8ZQdrI4"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 293,
+        "44": 72,
+        "22": 293
+      }
+    }
   },
   {
     "DutyId": 788,
@@ -2842,9 +2898,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?1J6mVdtls0sXGScyVp3dc9UXDi9m55QGLGFx04YCtmb3DEIE"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 269,
+        "44": 72,
+        "22": 269
+      }
+    }
   },
   {
     "DutyId": 908,
@@ -2909,8 +2969,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?41mU8IuhvHJxfQVlsbBXFuDpHZpfWXfgICMTX5TdD"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 788,
@@ -2955,8 +3014,7 @@
         ]
       },
       "Source": "https://ffxivgearing.neko7ina.com/?TJNZmIPA3JXJ6ibL0wmi7zUSB69V4VX1O9h5rdL"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 908,
@@ -3042,9 +3100,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?tEkb0Z0fpH1eBRpkz9J5Gdt3v6hjcnaON253csJgYMoJeh4R"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 287,
+        "44": 287,
+        "22": 72
+      }
+    }
   },
   {
     "DutyId": 788,
@@ -3120,9 +3182,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?cpM5nFoairoB13k360yf2vTJxDFMYdB3jwgum7Y2CjIb3wR"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 269,
+        "44": 269,
+        "22": 72
+      }
+    }
   },
   {
     "DutyId": 788,
@@ -3208,9 +3274,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?1DsnhSNw8canLJI1onmAaM7veJrVm8Q2H0YGmbWq6Fht1Nzm"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 269,
+        "44": 269,
+        "22": 72
+      }
+    }
   },
   {
     "DutyId": 788,
@@ -3296,9 +3366,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?1tmiYVfo1kzfJnfewjRZ7AERi9922mcQOEzEbK0ysP68cXWA"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 269,
+        "44": 269,
+        "22": 72
+      }
+    }
   },
   {
     "DutyId": 908,
@@ -3387,8 +3461,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?M0HG9y7BEEpQNf10qN1tJdQpXQ6rmrchrvlzVSim"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 788,
@@ -3453,8 +3526,7 @@
         ]
       },
       "Source": "https://asvel.github.io/ffxiv-gearing//?23vO8FGo4FPLTZvVyRiAYr8prtQBMIGBqGOUoGFfk"
-    },
-    "CustomStatSlots": []
+    }
   },
   {
     "DutyId": 908,
@@ -3520,9 +3592,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?1XasQmEGwDAcMyJqYce9T0zJpWIkznI4Z99TsHCBlLG20eMd"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 293,
+        "44": 287,
+        "22": 72
+      }
+    }
   },
   {
     "DutyId": 908,
@@ -3598,9 +3674,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?3crrPwDqoYimueRQKHKqfeZJRRNJKlqVFUdHgFHCZKYthUyx"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 293,
+        "44": 287,
+        "22": 72
+      }
+    }
   },
   {
     "DutyId": 788,
@@ -3666,9 +3746,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?3b6QZvVk89Er9RSb9aPDQTfNp9TUwDZHqvO3M9EiKIPZBsgB"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 269,
+        "44": 269,
+        "22": 72
+      }
+    }
   },
   {
     "DutyId": 788,
@@ -3744,9 +3828,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?s22uwmwekl5Vf2vKdrJfD6WdCIYrEcShtrJnbsabQNW65o9"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 269,
+        "44": 269,
+        "22": 72
+      }
+    }
   },
   {
     "DutyId": 908,
@@ -3822,9 +3910,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?2qcb8cMINYwurVQrZYrvwJPb0wE0OagljooiktXcvuKrZwda"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 287,
+        "44": 287,
+        "22": 72
+      }
+    }
   },
   {
     "DutyId": 788,
@@ -3900,9 +3992,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?3fv1IoFZXE6eRtPffKbOidvgkE1P9zKiGG695PRJO0KMHptu"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 269,
+        "44": 269,
+        "22": 72
+      }
+    }
   },
   {
     "DutyId": 908,
@@ -3968,9 +4064,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?1XasQmEGwDAcMyJqYi1JS6ATwTaNqr7Z2SFU3UTVBRl8t6rh"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 293,
+        "44": 287,
+        "22": 72
+      }
+    }
   },
   {
     "DutyId": 908,
@@ -4066,9 +4166,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?kNWZk9jD3GIjyFDcywE2P2qIWIlms4sfHqmft54DMJuZ39Na5B"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 293,
+        "44": 287,
+        "22": 72
+      }
+    }
   },
   {
     "DutyId": 908,
@@ -4174,9 +4278,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?1Hbtyj0PFbw78KxssGlefsansXRYzD91joAjcncAMN2iEmyntV"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "44": 287,
+        "22": 72,
+        "46": 287
+      }
+    }
   },
   {
     "DutyId": 788,
@@ -4242,9 +4350,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?rBs1D9WWjoeEib3hjd4cWIP5fj8aodosa11kKoUWlJFBpIf"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 293,
+        "44": 269,
+        "22": 72
+      }
+    }
   },
   {
     "DutyId": 788,
@@ -4340,9 +4452,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?rM5HZleAmWzJqgOQIWWws3UwSIKJKuEYFN8TMrRwotyjrvlV"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 293,
+        "44": 269,
+        "22": 72
+      }
+    }
   },
   {
     "DutyId": 788,
@@ -4438,9 +4554,13 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?oKuXHAZfOJspn2zCA1G5l7ZwKsrPAA93YH1mqHtrwaQGT0qY3"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "27": 293,
+        "44": 269,
+        "22": 72
+      }
+    }
   },
   {
     "DutyId": 788,
@@ -4526,8 +4646,12 @@
       },
       "Source": "https://asvel.github.io/ffxiv-gearing/?mcRxh4Jza1fgIwFuaPfNg8Ex4qJ7LZYnLo8nFN8QIS4NXBhV"
     },
-    "CustomStatSlots": [
-      0
-    ]
+    "CustomStats": {
+      "0": {
+        "44": 269,
+        "22": 72,
+        "46": 269
+      }
+    }
   }
 ]

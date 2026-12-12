@@ -31,7 +31,7 @@ by_cell = {(row['sheet'], row['cell']): row for row in rows}
 def create_plan(row, variant):
     job = row['job']
     gear, melds = {}, {}
-    custom = []
+    custom = {}
     for piece in row['gears']:
         item = items[piece['id']]
         if item['slot'] == 0:
@@ -43,7 +43,7 @@ def create_plan(row, variant):
         assert slot not in gear
         gear[slot] = item['id']
         if piece.get('customStats'):
-            custom.append(slot)
+            custom[slot] = {stat_ids[stat]: value for stat, value in piece['customStats'].items() if value}
         for meld in piece['materias']:
             if meld is None:
                 continue
@@ -59,7 +59,7 @@ def create_plan(row, variant):
         'Id': f"ultimate-{duty}-{job.lower()}-{row['cell'].lower()}", 'Patch': str(row['patch']),
         'JobId': catalog['Jobs'][job], 'Name': f"{row['gcd']} · {variant} · {row['cell']}",
         'Items': dict(sorted(gear.items())), 'Materia': dict(sorted(melds.items())), 'Source': row['source'],
-    }, 'CustomStatSlots': sorted(custom)}
+    }, **({'CustomStats': custom} if custom else {})}
 
 
 plans = []

@@ -7,7 +7,7 @@ namespace StaticRoster;
 internal readonly record struct MateriaDisplay(string Name, string Attribute);
 internal enum ProgressionResult { Matches, Empty, DifferentItem, UnknownQuality, NeedsHighQuality, UnknownMateria, MissingMelds, DifferentMelds }
 
-internal sealed class GearPlans
+internal sealed partial class GearPlans
 {
     internal static readonly (int Id, string Name)[] Slots =
     [

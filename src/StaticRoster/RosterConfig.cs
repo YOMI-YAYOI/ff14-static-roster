@@ -40,4 +40,4 @@ internal sealed record GearPlan(
 
 internal readonly record struct GearTarget(uint ItemId, Meld[]? Materia, bool RequiresHighQuality = false);
 
-internal sealed record UltimatePlan(uint DutyId, GearPlan Gear, int[] CustomStatSlots);
+internal sealed record UltimatePlan(uint DutyId, GearPlan Gear, Dictionary<int, Dictionary<GearStat, int>>? CustomStats = null);
