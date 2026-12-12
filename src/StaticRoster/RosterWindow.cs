@@ -150,6 +150,11 @@ internal sealed partial class RosterWindow : Window
                 DrawUltimate(view, displayMembers);
                 ImGui.EndTabItem();
             }
+            if (ImGui.BeginTabItem("打法与进度"))
+            {
+                DrawTactics();
+                ImGui.EndTabItem();
+            }
             ImGui.EndTabBar();
         }
     }

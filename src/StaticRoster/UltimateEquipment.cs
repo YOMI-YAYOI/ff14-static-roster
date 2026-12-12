@@ -34,14 +34,7 @@ internal sealed partial class RosterWindow
             ImGui.TextDisabled("客户端未提供绝本数据。");
             return;
         }
-        var duty = duties.FirstOrDefault(entry => entry.Id == ultimateDutyId, duties[0]);
-        if (ImGui.BeginCombo("绝本", duty.Name))
-        {
-            foreach (var entry in duties)
-                if (ImGui.Selectable($"{entry.Name}##{entry.Id}", entry.Id == duty.Id))
-                    duty = entry;
-            ImGui.EndCombo();
-        }
+        var duty = DrawDutyPicker("绝本", duties, ultimateDutyId);
         ultimateDutyId = duty.Id;
         ImGui.TextDisabled($"职业等级同步 {duty.JobCap} · {(duty.ItemCap == 0 ? "客户端未列出品级上限" : $"品级同步上限 {duty.ItemCap}")}");
 
@@ -84,6 +77,19 @@ internal sealed partial class RosterWindow
         ImGui.TextDisabled($"装备记录 · {snapshot.CapturedAt.ToLocalTime():MM-dd HH:mm}");
         var plan = DrawUltimatePlan(duty, snapshot.JobId);
         DrawSyncedItems(duty, snapshot, plan);
+    }
+
+    private static RaidDuty DrawDutyPicker(string label, RaidDuty[] duties, uint currentId)
+    {
+        var duty = duties.FirstOrDefault(entry => entry.Id == currentId, duties[0]);
+        if (!ImGui.BeginCombo(label, duty.Name))
+            return duty;
+
+        foreach (var entry in duties)
+            if (ImGui.Selectable($"{entry.Name}##{entry.Id}", entry.Id == duty.Id))
+                duty = entry;
+        ImGui.EndCombo();
+        return duty;
     }
 
     private UltimatePlan? DrawUltimatePlan(RaidDuty duty, uint jobId)

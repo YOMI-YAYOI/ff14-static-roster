@@ -47,8 +47,8 @@ internal sealed class GearPlans
     public UltimatePlan[] ForUltimate(uint dutyId, uint jobId) =>
         ultimatePlans.Where(plan => plan.DutyId == dutyId && plan.Gear.JobId == jobId).ToArray();
 
-    public RaidDuty[] RaidDuties() => data.GetExcelSheet<ContentFinderCondition>()
-        .Where(row => row.ContentType.RowId == 28)
+    public RaidDuty[] RaidDuties(bool savage = false) => data.GetExcelSheet<ContentFinderCondition>()
+        .Where(row => savage ? row.ContentType.RowId == 5 && row.Name.ToString().Contains("零式") : row.ContentType.RowId == 28)
         .Select(row => new RaidDuty(row.RowId, row.Name.ToString(), row.ItemLevelSync, row.ClassJobLevelSync))
         .OrderByDescending(duty => duty.Id).ToArray();
     public string WorldName(ushort id) => data.GetExcelSheet<World>().GetRowOrDefault(id)?.Name.ToString() ?? id.ToString();

@@ -12,6 +12,7 @@ public sealed class RosterConfig : IPluginConfiguration
     public Dictionary<uint, string> SelectedProgressions { get; set; } = [];
     public Dictionary<ulong, Dictionary<string, RaidSeat>> RaidSeats { get; set; } = [];
     public Dictionary<uint, Dictionary<uint, string>> SelectedUltimatePlans { get; set; } = [];
+    public Dictionary<ulong, Dictionary<uint, RaidTacticsCard>> RaidTactics { get; set; } = [];
 
     /// <summary>装备详情默认的检查方式：bis 毕业检查 / progression 开荒检查。</summary>
     public string CheckMode { get; set; } = "bis";

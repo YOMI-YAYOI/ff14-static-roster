@@ -14,13 +14,21 @@
 
 龙诗和绝欧内置 61 套来自 Excel 的参考配装，合计覆盖 16 个职业。方案按链接实际编码的职业导入。全队可查各绝本的同步状态，内置配装覆盖以面板为准。不同装备需复核副属性，带自定义属性的肝武需核对实际属性分配。同时支持比较未失效的镶嵌。内置参考暂未比较食物。
 
+## 打法与进度
+
+在「打法与进度」选择零式楼层或绝本，为队伍填写当前阶段、本次目标、攻略链接、站位分工、减伤安排和卡点复盘。「保存卡片」按当前角色和副本保存。切换副本会在插件当前会话中保留未保存的草稿。
+
+「复制群聊文本」将当前卡片的非空内容放入剪贴板，可直接粘贴到 QQ、微信或飞书。复制也包含正在编辑的草稿内容。
+
 ## 工程结构
 
 - `StaticRoster.slnx` 是 VS Code 和 .NET 使用的解决方案。
 - `src/StaticRoster/RosterWindow.cs` 绘制双栏面板。左侧是固定队名单和邀请操作，右侧是装备详情。
+- `src/StaticRoster/RaidPreparation.cs`、`UltimateEquipment.cs` 和 `RaidTactics.cs` 分别维护八人准备总览、绝本同步和打法卡。
 - `src/StaticRoster/GameRoster.cs` 读取游戏社交名单、请求刷新及发送游戏原生邀请，并从检查窗口采集装备。
 - `src/StaticRoster/Data/gear-plans.json` 包含 21 个战斗职业的 33 套国服 7.55 毕业方案。
 - `src/StaticRoster/Data/progression-plans.json` 包含 21 个战斗职业的 29 套国服 7.4 零式（重量级）开荒方案。
+- `src/StaticRoster/Data/ultimate-plans.json` 收录经国服物品表核对的龙诗、绝欧参考方案和原配装器链接。
 - `tools/build-progression-plans.py` 从解码后的配装表生成开荒方案数据。
 - `ui/static-roster.html` 是可独立查看的界面原型，使用演示数据。
 
