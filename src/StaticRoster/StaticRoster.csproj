@@ -1,6 +1,6 @@
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
-    <Version>0.1.0.11</Version>
+    <Version>0.1.0.12</Version>
     <LangVersion>13</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Nullable>enable</Nullable>
@@ -15,5 +15,6 @@
   <ItemGroup>
     <Content Include="Data/gear-plans.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Data/progression-plans.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Data/ultimate-plans.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

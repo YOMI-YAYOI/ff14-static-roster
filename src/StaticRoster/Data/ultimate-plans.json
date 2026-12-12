@@ -1,0 +1,4533 @@
+[
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-war-l33",
+      "Patch": "底线",
+      "JobId": 21,
+      "Name": "2.5 · 参考 · L33",
+      "Items": {
+        "0": 51002,
+        "2": 49680,
+        "3": 49604,
+        "4": 49682,
+        "6": 49683,
+        "7": 49607,
+        "8": 49715,
+        "9": 49643,
+        "10": 49648,
+        "11": 49653,
+        "12": 49730
+      },
+      "Materia": {},
+      "Source": "https://ffxivgearing.neko7ina.com/?hm5B1KzvfDyISWNlHLAeBNy4ayFI2nduRCax1AOPNx"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-war-l35",
+      "Patch": "底线",
+      "JobId": 21,
+      "Name": "2.5 · 参考 · L35",
+      "Items": {
+        "0": 51002,
+        "2": 49680,
+        "3": 49604,
+        "4": 49682,
+        "6": 49683,
+        "7": 49607,
+        "8": 49715,
+        "9": 49643,
+        "10": 49648,
+        "11": 49653,
+        "12": 49730
+      },
+      "Materia": {},
+      "Source": "https://ffxivgearing.neko7ina.com/?hm5B1KzvfDyISWNlHLAeBNy4ayFI2nduRCax1AKZPl"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-war-l37",
+      "Patch": "底线",
+      "JobId": 21,
+      "Name": "2.5 · 参考 · L37",
+      "Items": {
+        "0": 51002,
+        "2": 49680,
+        "3": 49681,
+        "4": 49682,
+        "6": 49606,
+        "7": 49607,
+        "8": 49638,
+        "9": 49643,
+        "10": 49648,
+        "11": 49653,
+        "12": 49730
+      },
+      "Materia": {},
+      "Source": "https://ffxivgearing.neko7ina.com/?h7lw2ut0V5dAWW5Vi7lkANXNCsDmMhkc5mpgH5gzZh"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-war-l32",
+      "Patch": "BIS",
+      "JobId": 21,
+      "Name": "2.5 · 进阶 · L32",
+      "Items": {
+        "0": 51002,
+        "2": 49680,
+        "3": 49604,
+        "4": 49682,
+        "6": 49683,
+        "7": 49607,
+        "8": 38136,
+        "9": 38066,
+        "10": 49648,
+        "11": 38076,
+        "12": 38076
+      },
+      "Materia": {
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://ffxivgearing.neko7ina.com/?1tstnLbdSeGQ8DCZS39LJBbvPvch5O6wTj8aMwhwyKqabmG24DKr"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-war-l34",
+      "Patch": "BIS",
+      "JobId": 21,
+      "Name": "2.5 · 进阶 · L34",
+      "Items": {
+        "0": 51002,
+        "2": 49680,
+        "3": 49604,
+        "4": 49682,
+        "6": 49683,
+        "7": 38961,
+        "8": 35300,
+        "9": 49643,
+        "10": 35235,
+        "11": 35315,
+        "12": 49730
+      },
+      "Materia": {
+        "7": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://ffxivgearing.neko7ina.com/?3SSxirEninDwPZ9Vq7WZKG4z1mDH1b0JPLbkxlZTSbX0jIPUtI3N"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-war-l36",
+      "Patch": "BIS",
+      "JobId": 21,
+      "Name": "2.5 · 进阶 · L36",
+      "Items": {
+        "0": 51002,
+        "2": 35265,
+        "3": 46400,
+        "4": 38959,
+        "6": 43049,
+        "7": 51815,
+        "8": 49462,
+        "9": 43086,
+        "10": 35310,
+        "11": 46082,
+        "12": 46082
+      },
+      "Materia": {
+        "2": [
+          {
+            "Type": 17,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "4": [
+          {
+            "Type": 17,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://ffxivgearing.neko7ina.com/?DqPgLCiTiQI8yVGS6yenBIsgkikvYY2iBXtriEvsu4IehYDp"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-whm-l61",
+      "Patch": "7.2",
+      "JobId": 24,
+      "Name": "2.5 · 参考 · L61",
+      "Items": {
+        "0": 39172,
+        "2": 46600,
+        "3": 46678,
+        "4": 40792,
+        "6": 46603,
+        "7": 46681,
+        "8": 46613,
+        "9": 43089,
+        "10": 38074,
+        "11": 38154,
+        "12": 46705
+      },
+      "Materia": {
+        "0": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "4": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?UK8BO5YMqBdIFzJMCF9lZE5N2DK2xbhBlU1Y3PI"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-ast-l62",
+      "Patch": "7.2",
+      "JobId": 33,
+      "Name": "2.4 · 参考 · L62",
+      "Items": {
+        "0": 39176,
+        "2": 46600,
+        "3": 43072,
+        "4": 40792,
+        "6": 46603,
+        "7": 46681,
+        "8": 40803,
+        "9": 38069,
+        "10": 38074,
+        "11": 38154,
+        "12": 46705
+      },
+      "Materia": {
+        "0": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "4": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 25,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?2AJvP0LcKlYBqVKo4omHlViCmCnFT4qS6jWmD4m5bK"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-whm-l66",
+      "Patch": "7.2",
+      "JobId": 24,
+      "Name": "2.5 · 参考 · L66",
+      "Items": {
+        "0": 46635,
+        "2": 46600,
+        "3": 46678,
+        "4": 46426,
+        "6": 46603,
+        "7": 46681,
+        "8": 46613,
+        "9": 43089,
+        "10": 38074,
+        "11": 46705,
+        "12": 43176
+      },
+      "Materia": {
+        "10": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?MdqHZl2G4lUchc3AQF6CpAPu4NMl2zzXzSd5n4"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-ast-l67",
+      "Patch": "7.2",
+      "JobId": 33,
+      "Name": "2.4 · 参考 · L67",
+      "Items": {
+        "0": 46642,
+        "2": 46600,
+        "3": 46678,
+        "4": 46426,
+        "6": 46603,
+        "7": 46681,
+        "8": 46070,
+        "9": 38069,
+        "10": 38074,
+        "11": 43176,
+        "12": 46452
+      },
+      "Materia": {
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 25,
+            "Grade": 9
+          },
+          {
+            "Type": 25,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?2ZFzhZtGqOkV0teXVMEG18oxuf2gXNF3kKGJsUA"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-whm-l75",
+      "Patch": "7.2",
+      "JobId": 24,
+      "Name": "2.5 · 参考 · L75",
+      "Items": {
+        "0": 36951,
+        "2": 38982,
+        "3": 43149,
+        "4": 35217,
+        "6": 43074,
+        "7": 35294,
+        "8": 35303,
+        "9": 43089,
+        "10": 35313,
+        "11": 35318,
+        "12": 43176
+      },
+      "Materia": {
+        "0": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "2": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "4": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "7": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?ce9H2j1PJi4IPXflqtppWUXCPQWlNctel6UnYTHV8iS"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-whm-l79",
+      "Patch": "7.2",
+      "JobId": 24,
+      "Name": "2.5 · 参考 · L79",
+      "Items": {
+        "0": 46459,
+        "2": 46424,
+        "3": 46058,
+        "4": 35217,
+        "6": 43074,
+        "7": 42844,
+        "8": 35303,
+        "9": 43089,
+        "10": 46080,
+        "11": 46705,
+        "12": 43176
+      },
+      "Materia": {
+        "4": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?NzXRFysLCSq3bU9sjlNc8jwB4AO5TkQDWs6dazw"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-whm-l80",
+      "Patch": "7.2",
+      "JobId": 24,
+      "Name": "2.4 · 参考 · L80",
+      "Items": {
+        "0": 46459,
+        "2": 43071,
+        "3": 43072,
+        "4": 35217,
+        "6": 46060,
+        "7": 42844,
+        "8": 46070,
+        "9": 35233,
+        "10": 46080,
+        "11": 46705,
+        "12": 43176
+      },
+      "Materia": {
+        "4": [
+          {
+            "Type": 25,
+            "Grade": 9
+          },
+          {
+            "Type": 25,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?ewXq0yReVo8oYdKUJ2sATsid2KpRyL5Nzf9bBUnw"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-ast-l63",
+      "Patch": "7.2",
+      "JobId": 33,
+      "Name": "2.4 · 进阶 · L63",
+      "Items": {
+        "0": 39932,
+        "2": 46600,
+        "3": 46678,
+        "4": 40792,
+        "6": 46603,
+        "7": 46681,
+        "8": 40803,
+        "9": 38069,
+        "10": 38074,
+        "11": 38154,
+        "12": 40818
+      },
+      "Materia": {
+        "4": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 25,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 25,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?3ivZXW1Yq1zaxrvCNJCR0haMIv22oGaj93cClwGif2vvxMqhe8s"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-sch-l64",
+      "Patch": "7.2",
+      "JobId": 28,
+      "Name": "2.31 · 进阶 · L64",
+      "Items": {
+        "0": 40943,
+        "2": 46600,
+        "3": 46678,
+        "4": 46602,
+        "6": 44542,
+        "7": 46681,
+        "8": 40803,
+        "9": 38069,
+        "10": 38074,
+        "11": 46705,
+        "12": 38154
+      },
+      "Materia": {
+        "8": [
+          {
+            "Type": 25,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?2Vzat8xKnsarbWFYeDDFH3sx4mTxlXU8ayHGtEE58AIoT2aPBt"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-whm-l76",
+      "Patch": "7.2",
+      "JobId": 24,
+      "Name": "2.4 · 进阶 · L76",
+      "Items": {
+        "0": 39928,
+        "2": 38982,
+        "3": 43072,
+        "4": 35217,
+        "6": 46060,
+        "7": 35294,
+        "8": 35303,
+        "9": 35233,
+        "10": 35313,
+        "11": 43176,
+        "12": 46705
+      },
+      "Materia": {
+        "2": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "4": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "7": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 25,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?4yHuXCPojYjMLzbSHUYicL1zXaKvq0L3eZFjBIdb5nYK2HLce"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-drg-l34",
+      "Patch": "7.2",
+      "JobId": 22,
+      "Name": "2.5 · 参考 · L34",
+      "Items": {
+        "0": 46633,
+        "2": 46580,
+        "3": 46581,
+        "4": 46582,
+        "6": 46660,
+        "7": 46661,
+        "8": 38062,
+        "9": 38067,
+        "10": 46078,
+        "11": 46450,
+        "12": 38077
+      },
+      "Materia": {
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?2dMTI5VVREIR7xnf1HGCd4vVUrAaVwiexEqvMeBB"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-drg-l38",
+      "Patch": "7.2",
+      "JobId": 22,
+      "Name": "2.5 · 参考 · L38",
+      "Items": {
+        "0": 44699,
+        "2": 43051,
+        "3": 43129,
+        "4": 46039,
+        "6": 43054,
+        "7": 46408,
+        "8": 46435,
+        "9": 35231,
+        "10": 43169,
+        "11": 35241,
+        "12": 35241
+      },
+      "Materia": {
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?dHu3JL2aAfANuwmyNgR8hdImAKTOHMiPrU13AGDN"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-drg-l33",
+      "Patch": "7.2",
+      "JobId": 22,
+      "Name": "2.5 · 进阶 · L33",
+      "Items": {
+        "0": 40935,
+        "2": 46657,
+        "3": 46581,
+        "4": 46582,
+        "6": 46660,
+        "7": 46661,
+        "8": 38062,
+        "9": 38067,
+        "10": 38147,
+        "11": 38077,
+        "12": 38152
+      },
+      "Materia": {
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?1e4eKMHTBTMOQXqWttlz1N92GlLr8EKKFmLi88iyL3rCrPfJ"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-drg-l37",
+      "Patch": "7.2",
+      "JobId": 22,
+      "Name": "2.5 · 进阶 · L37",
+      "Items": {
+        "0": 39923,
+        "2": 42974,
+        "3": 43129,
+        "4": 38964,
+        "6": 43054,
+        "7": 38966,
+        "8": 35301,
+        "9": 35231,
+        "10": 35311,
+        "11": 35241,
+        "12": 35241
+      },
+      "Materia": {
+        "4": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "7": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?qCO8CaIl6vjZAdJ9OFbLo8p2rN3sn4ddrfTaAlGDdlYyd92z"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-rpr-l35",
+      "Patch": "7.2",
+      "JobId": 39,
+      "Name": "2.49 · 参考 · L35",
+      "Items": {
+        "0": 46027,
+        "2": 46580,
+        "3": 46581,
+        "4": 46582,
+        "6": 46660,
+        "7": 46661,
+        "8": 38062,
+        "9": 38067,
+        "10": 46698,
+        "11": 46703,
+        "12": 38077
+      },
+      "Materia": {
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 24,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?6FaQBPw3tOdWLgd4XMQQ14a0kJeSpxeOj6c9sHJE"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-rpr-l36",
+      "Patch": "7.2",
+      "JobId": 39,
+      "Name": "2.46 · 参考 · L36",
+      "Items": {
+        "0": 46027,
+        "2": 46580,
+        "3": 46581,
+        "4": 46406,
+        "6": 46660,
+        "7": 46661,
+        "8": 38062,
+        "9": 38067,
+        "10": 46698,
+        "11": 46703,
+        "12": 38077
+      },
+      "Materia": {
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 24,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?BrufCsRZnVfBtzFM4at9C3oJ1M1RaM5fjU6HzcTg"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-rpr-l42",
+      "Patch": "7.2",
+      "JobId": 39,
+      "Name": "2.49 · 参考 · L42",
+      "Items": {
+        "0": 44713,
+        "2": 43051,
+        "3": 43129,
+        "4": 46039,
+        "6": 43054,
+        "7": 46408,
+        "8": 46435,
+        "9": 35231,
+        "10": 46445,
+        "11": 35241,
+        "12": 35241
+      },
+      "Materia": {
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 24,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?SOK74pcGLXZVap8CB29p1xrFVCFBoQvplJcYj2Ke"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-rpr-l33",
+      "Patch": "7.2",
+      "JobId": 39,
+      "Name": "2.49 · 进阶 · L33",
+      "Items": {
+        "0": 39938,
+        "2": 46580,
+        "3": 46581,
+        "4": 46582,
+        "6": 46660,
+        "7": 46661,
+        "8": 38062,
+        "9": 38067,
+        "10": 38147,
+        "11": 38077,
+        "12": 38152
+      },
+      "Materia": {
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 24,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?27uhGsjSJVpWEPHPkCwiPNaPFdww6tAd9mlFBGxqOqlFRnFiO"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-rpr-l34",
+      "Patch": "7.2",
+      "JobId": 39,
+      "Name": "2.46 · 进阶 · L34",
+      "Items": {
+        "0": 39938,
+        "2": 46580,
+        "3": 46581,
+        "4": 40772,
+        "6": 46660,
+        "7": 46661,
+        "8": 38062,
+        "9": 38067,
+        "10": 38147,
+        "11": 38077,
+        "12": 38152
+      },
+      "Materia": {
+        "4": [
+          {
+            "Type": 24,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 24,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?7JxkZylVeHRkTVwVtgyN3yZaPISXicxwapOyfRlXCwDcsVeem"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-rpr-l41",
+      "Patch": "7.2",
+      "JobId": 39,
+      "Name": "2.49 · 进阶 · L41",
+      "Items": {
+        "0": 40950,
+        "2": 43051,
+        "3": 43129,
+        "4": 38964,
+        "6": 43054,
+        "7": 38966,
+        "8": 35301,
+        "9": 35231,
+        "10": 35311,
+        "11": 35241,
+        "12": 35241
+      },
+      "Materia": {
+        "4": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "7": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 24,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?nIYZm7qEgkqkksrFoNICTnHl5Y5xdOg5h1pdFuiGAHllpbjZU"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-mnk-l41",
+      "Patch": "7.2",
+      "JobId": 20,
+      "Name": "1.94 · 参考 · L41",
+      "Items": {
+        "0": 46631,
+        "2": 46585,
+        "3": 46043,
+        "4": 43058,
+        "6": 46588,
+        "7": 46666,
+        "8": 38062,
+        "9": 38067,
+        "10": 46078,
+        "11": 38077,
+        "12": 38077
+      },
+      "Materia": {
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 24,
+            "Grade": 9
+          },
+          {
+            "Type": 24,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 24,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 24,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?KEWeCVZsmzOcXyD0PU6BSh2BKbpBOrAe0E6aPoa"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-mnk-l45",
+      "Patch": "7.2",
+      "JobId": 20,
+      "Name": "1.94 · 参考 · L45",
+      "Items": {
+        "0": 44697,
+        "2": 46585,
+        "3": 43134,
+        "4": 35202,
+        "6": 43136,
+        "7": 44780,
+        "8": 46435,
+        "9": 35231,
+        "10": 35236,
+        "11": 35241,
+        "12": 35241
+      },
+      "Materia": {
+        "4": [
+          {
+            "Type": 24,
+            "Grade": 9
+          },
+          {
+            "Type": 24,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 24,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?f6p91J6pd8tRQl4oGlAGjaRHGnRhVnTmoByM0N7gXc"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-mnk-l39",
+      "Patch": "7.2",
+      "JobId": 20,
+      "Name": "1.94 · 进阶 · L39",
+      "Items": {
+        "0": 39921,
+        "2": 40775,
+        "3": 46663,
+        "4": 40777,
+        "6": 46588,
+        "7": 40779,
+        "8": 38062,
+        "9": 38067,
+        "10": 46621,
+        "11": 38077,
+        "12": 38152
+      },
+      "Materia": {
+        "2": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "4": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "7": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 24,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?7QRb71a0XtI9fdcWLyg8zeiqa2JIwajO4V7FfE1SZZROumUVJc"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-mnk-l44",
+      "Patch": "7.2",
+      "JobId": 20,
+      "Name": "1.94 · 进阶 · L44",
+      "Items": {
+        "0": 39921,
+        "2": 46585,
+        "3": 43134,
+        "4": 38969,
+        "6": 43136,
+        "7": 35279,
+        "8": 35301,
+        "9": 35231,
+        "10": 35311,
+        "11": 35241,
+        "12": 35241
+      },
+      "Materia": {
+        "4": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "7": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 24,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?om6mqFFmNEPB7eD3hzwhJFal08WK1U7bU8naR841ZhA78ZcVU"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-sam-l44",
+      "Patch": "7.2",
+      "JobId": 34,
+      "Name": "2.14 · 参考 · L44",
+      "Items": {
+        "0": 46643,
+        "2": 46585,
+        "3": 46586,
+        "4": 38038,
+        "6": 46588,
+        "7": 46666,
+        "8": 38062,
+        "9": 38067,
+        "10": 46078,
+        "11": 38077,
+        "12": 38077
+      },
+      "Materia": {
+        "4": [
+          {
+            "Type": 24,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 24,
+            "Grade": 9
+          },
+          {
+            "Type": 24,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 24,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 24,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?9XSsg4GzZNYs8BqqDeZUJA5zEPy3aCe5euxN1J3Yq9"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-sam-l49",
+      "Patch": "7.2",
+      "JobId": 34,
+      "Name": "2.14 · 参考 · L49",
+      "Items": {
+        "0": 46467,
+        "2": 46585,
+        "3": 43057,
+        "4": 35202,
+        "6": 43136,
+        "7": 35279,
+        "8": 46435,
+        "9": 35231,
+        "10": 35236,
+        "11": 35241,
+        "12": 35241
+      },
+      "Materia": {
+        "4": [
+          {
+            "Type": 24,
+            "Grade": 9
+          },
+          {
+            "Type": 24,
+            "Grade": 9
+          }
+        ],
+        "7": [
+          {
+            "Type": 24,
+            "Grade": 9
+          },
+          {
+            "Type": 24,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 24,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?3mFvcuegeu2qr7eIqh4FHueFH0r0VDBtW0emx4jLIK9"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-sam-l43",
+      "Patch": "7.2",
+      "JobId": 34,
+      "Name": "2.14 · 进阶 · L43",
+      "Items": {
+        "0": 40945,
+        "2": 40775,
+        "3": 46663,
+        "4": 40777,
+        "6": 46588,
+        "7": 40779,
+        "8": 38062,
+        "9": 38067,
+        "10": 38147,
+        "11": 38077,
+        "12": 38152
+      },
+      "Materia": {
+        "2": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "4": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "7": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?W7e6cxY8ftD73RSciyoeOnfyu2PdrbzEbz1lsO8CGTPNUeo8t"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-sam-l47",
+      "Patch": "7.2",
+      "JobId": 34,
+      "Name": "2.14 · 进阶 · L47",
+      "Items": {
+        "0": 39933,
+        "2": 44615,
+        "3": 46663,
+        "4": 38969,
+        "6": 43136,
+        "7": 38971,
+        "8": 35301,
+        "9": 35231,
+        "10": 35311,
+        "11": 35241,
+        "12": 35241
+      },
+      "Materia": {
+        "4": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "7": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?rnxY93DIKoWBJYdtYsG66n0nNdqcgVbnrb8YptiT1jzlvCiF"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-vpr-l44",
+      "Patch": "7.2",
+      "JobId": 41,
+      "Name": "2.12 · 参考 · L44",
+      "Items": {
+        "0": 43642,
+        "2": 40785,
+        "3": 46673,
+        "4": 46674,
+        "6": 46598,
+        "7": 40789,
+        "8": 38138,
+        "9": 38143,
+        "10": 38073,
+        "11": 38078,
+        "12": 38078
+      },
+      "Materia": {
+        "0": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "2": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "7": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?ugxmXLwAoAnMcIqEaQrpAdGFVaQuOXaIQD6xQ4KmH"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-vpr-l49",
+      "Patch": "7.2",
+      "JobId": 41,
+      "Name": "2.12 · 参考 · L49",
+      "Items": {
+        "0": 43120,
+        "2": 38977,
+        "3": 43144,
+        "4": 43068,
+        "6": 43069,
+        "7": 38981,
+        "8": 35302,
+        "9": 35232,
+        "10": 35237,
+        "11": 43098,
+        "12": 35317
+      },
+      "Materia": {
+        "2": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "7": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?8Kx5sh5Z5ByCEBUPQI4UDacrTeCMLAHjJ1smAlS7"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-nin-l32",
+      "Patch": "7.2",
+      "JobId": 30,
+      "Name": "2.12 · 参考 · L32",
+      "Items": {
+        "0": 46639,
+        "2": 46595,
+        "3": 46673,
+        "4": 46597,
+        "6": 46598,
+        "7": 46676,
+        "8": 46612,
+        "9": 46694,
+        "10": 38073,
+        "11": 38078,
+        "12": 38078
+      },
+      "Materia": {
+        "10": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?8GQbuVtW3QMTGRVPcrEYdK0Jwbq7SrFkLJHPTeKs"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-nin-l36",
+      "Patch": "7.2",
+      "JobId": 30,
+      "Name": "2.12 · 参考 · L36",
+      "Items": {
+        "0": 46463,
+        "2": 46052,
+        "3": 46053,
+        "4": 46054,
+        "6": 46055,
+        "7": 46423,
+        "8": 46436,
+        "9": 35232,
+        "10": 35237,
+        "11": 43098,
+        "12": 46451
+      },
+      "Materia": {
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?WhktE9WTdA39Z61I9lqtlcRlrK25lh90MLFxQ2k"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-nin-l31",
+      "Patch": "7.2",
+      "JobId": 30,
+      "Name": "2.12 · 进阶 · L31",
+      "Items": {
+        "0": 39925,
+        "2": 40785,
+        "3": 46673,
+        "4": 46674,
+        "6": 46598,
+        "7": 40789,
+        "8": 38138,
+        "9": 38143,
+        "10": 38073,
+        "11": 38078,
+        "12": 38078
+      },
+      "Materia": {
+        "2": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "7": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?28m0GzOiZF8IDlj6OFQsRcyodQV4PnvfSVP4Od1XII8ZQdrI4"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-nin-l35",
+      "Patch": "7.2",
+      "JobId": 30,
+      "Name": "2.12 · 进阶 · L35",
+      "Items": {
+        "0": 40937,
+        "2": 38977,
+        "3": 43144,
+        "4": 43068,
+        "6": 43069,
+        "7": 38981,
+        "8": 35302,
+        "9": 35232,
+        "10": 35237,
+        "11": 43098,
+        "12": 35317
+      },
+      "Materia": {
+        "2": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "7": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?1J6mVdtls0sXGScyVp3dc9UXDi9m55QGLGFx04YCtmb3DEIE"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-mch-l37",
+      "Patch": "7.2",
+      "JobId": 31,
+      "Name": "2.5 · 参考 · L37",
+      "Items": {
+        "0": 46641,
+        "2": 46667,
+        "3": 46591,
+        "4": 38043,
+        "6": 46670,
+        "7": 46594,
+        "8": 46612,
+        "9": 46694,
+        "10": 38073,
+        "11": 38078,
+        "12": 38078
+      },
+      "Materia": {
+        "4": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?41mU8IuhvHJxfQVlsbBXFuDpHZpfWXfgICMTX5TdD"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-mch-l42",
+      "Patch": "7.2",
+      "JobId": 31,
+      "Name": "2.5 · 参考 · L42",
+      "Items": {
+        "0": 46465,
+        "2": 46047,
+        "3": 46048,
+        "4": 43063,
+        "6": 46050,
+        "7": 46051,
+        "8": 46436,
+        "9": 35232,
+        "10": 35237,
+        "11": 43098,
+        "12": 46451
+      },
+      "Materia": {
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://ffxivgearing.neko7ina.com/?TJNZmIPA3JXJ6ibL0wmi7zUSB69V4VX1O9h5rdL"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-mch-l35",
+      "Patch": "7.2",
+      "JobId": 31,
+      "Name": "2.5 · 进阶 · L35",
+      "Items": {
+        "0": 39927,
+        "2": 46667,
+        "3": 46591,
+        "4": 40782,
+        "6": 46670,
+        "7": 40784,
+        "8": 46612,
+        "9": 38143,
+        "10": 38073,
+        "11": 38078,
+        "12": 38078
+      },
+      "Materia": {
+        "4": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "7": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?tEkb0Z0fpH1eBRpkz9J5Gdt3v6hjcnaON253csJgYMoJeh4R"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-mch-l41",
+      "Patch": "7.2",
+      "JobId": 31,
+      "Name": "2.5 · 进阶 · L41",
+      "Items": {
+        "0": 40939,
+        "2": 38972,
+        "3": 43062,
+        "4": 43063,
+        "6": 46670,
+        "7": 38976,
+        "8": 35302,
+        "9": 35232,
+        "10": 35237,
+        "11": 46627,
+        "12": 46704
+      },
+      "Materia": {
+        "2": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "7": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?cpM5nFoairoB13k360yf2vTJxDFMYdB3jwgum7Y2CjIb3wR"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-brd-l44",
+      "Patch": "7.05",
+      "JobId": 23,
+      "Name": "2.5 · 进阶 · L44",
+      "Items": {
+        "0": 40936,
+        "2": 38972,
+        "3": 43062,
+        "4": 43063,
+        "6": 43141,
+        "7": 38976,
+        "8": 35302,
+        "9": 35232,
+        "10": 35237,
+        "11": 43098,
+        "12": 35317
+      },
+      "Materia": {
+        "2": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "7": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?1DsnhSNw8canLJI1onmAaM7veJrVm8Q2H0YGmbWq6Fht1Nzm"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-brd-l45",
+      "Patch": "7.05",
+      "JobId": 23,
+      "Name": "2.48 · 进阶 · L45",
+      "Items": {
+        "0": 40936,
+        "2": 38972,
+        "3": 43062,
+        "4": 43063,
+        "6": 43141,
+        "7": 38976,
+        "8": 35227,
+        "9": 35232,
+        "10": 35237,
+        "11": 43098,
+        "12": 35317
+      },
+      "Materia": {
+        "2": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "7": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?1tmiYVfo1kzfJnfewjRZ7AERi9922mcQOEzEbK0ysP68cXWA"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-pct-l37",
+      "Patch": "7.2",
+      "JobId": 42,
+      "Name": "2.48 · 参考 · L37",
+      "Items": {
+        "0": 43663,
+        "2": 46682,
+        "3": 46606,
+        "4": 46607,
+        "6": 46685,
+        "7": 40799,
+        "8": 38140,
+        "9": 38070,
+        "10": 38150,
+        "11": 46629,
+        "12": 38155
+      },
+      "Materia": {
+        "0": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "7": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?M0HG9y7BEEpQNf10qN1tJdQpXQ6rmrchrvlzVSim"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-pct-l39",
+      "Patch": "7.2",
+      "JobId": 42,
+      "Name": "2.5 · 参考 · L39",
+      "Items": {
+        "0": 44716,
+        "2": 43076,
+        "3": 43154,
+        "4": 46607,
+        "6": 46685,
+        "7": 43157,
+        "8": 35229,
+        "9": 46619,
+        "10": 35239,
+        "11": 35244,
+        "12": 35244
+      },
+      "Materia": {
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing//?23vO8FGo4FPLTZvVyRiAYr8prtQBMIGBqGOUoGFfk"
+    },
+    "CustomStatSlots": []
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-rdm-l36",
+      "Patch": "7.2",
+      "JobId": 35,
+      "Name": "2.5 · 进阶 · L36",
+      "Items": {
+        "0": 39934,
+        "2": 46682,
+        "3": 46606,
+        "4": 46607,
+        "6": 46685,
+        "7": 40799,
+        "8": 38140,
+        "9": 38070,
+        "10": 38150,
+        "11": 46629,
+        "12": 46706
+      },
+      "Materia": {
+        "7": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?1XasQmEGwDAcMyJqYce9T0zJpWIkznI4Z99TsHCBlLG20eMd"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-rdm-l37",
+      "Patch": "7.2",
+      "JobId": 35,
+      "Name": "2.48 · 进阶 · L37",
+      "Items": {
+        "0": 39934,
+        "2": 46682,
+        "3": 46606,
+        "4": 46607,
+        "6": 46685,
+        "7": 40799,
+        "8": 38140,
+        "9": 38070,
+        "10": 38150,
+        "11": 46629,
+        "12": 38155
+      },
+      "Materia": {
+        "7": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?3crrPwDqoYimueRQKHKqfeZJRRNJKlqVFUdHgFHCZKYthUyx"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-rdm-l42",
+      "Patch": "7.2",
+      "JobId": 35,
+      "Name": "2.5 · 进阶 · L42",
+      "Items": {
+        "0": 40946,
+        "2": 46062,
+        "3": 43154,
+        "4": 46431,
+        "6": 46685,
+        "7": 43157,
+        "8": 35229,
+        "9": 46619,
+        "10": 35239,
+        "11": 35244,
+        "12": 35244
+      },
+      "Materia": {
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?3b6QZvVk89Er9RSb9aPDQTfNp9TUwDZHqvO3M9EiKIPZBsgB"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-rdm-l45",
+      "Patch": "7.2",
+      "JobId": 35,
+      "Name": "2.48 · 进阶 · L45",
+      "Items": {
+        "0": 39934,
+        "2": 43076,
+        "3": 43154,
+        "4": 46431,
+        "6": 46432,
+        "7": 43157,
+        "8": 35229,
+        "9": 35309,
+        "10": 35239,
+        "11": 35244,
+        "12": 35319
+      },
+      "Materia": {
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?s22uwmwekl5Vf2vKdrJfD6WdCIYrEcShtrJnbsabQNW65o9"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-smn-l32",
+      "Patch": "7.2",
+      "JobId": 27,
+      "Name": "2.48 · 进阶 · L32",
+      "Items": {
+        "0": 40942,
+        "2": 46682,
+        "3": 46606,
+        "4": 46607,
+        "6": 46685,
+        "7": 40799,
+        "8": 38140,
+        "9": 38070,
+        "10": 38150,
+        "11": 46629,
+        "12": 38155
+      },
+      "Materia": {
+        "7": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?2qcb8cMINYwurVQrZYrvwJPb0wE0OagljooiktXcvuKrZwda"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-smn-l35",
+      "Patch": "7.2",
+      "JobId": 27,
+      "Name": "2.48 · 进阶 · L35",
+      "Items": {
+        "0": 40942,
+        "2": 43076,
+        "3": 43154,
+        "4": 46431,
+        "6": 46432,
+        "7": 43157,
+        "8": 35229,
+        "9": 35309,
+        "10": 35239,
+        "11": 35244,
+        "12": 35319
+      },
+      "Materia": {
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?3fv1IoFZXE6eRtPffKbOidvgkE1P9zKiGG695PRJO0KMHptu"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-blm-l48",
+      "Patch": "7.2",
+      "JobId": 25,
+      "Name": "400咏唱 · 进阶 · L48",
+      "Items": {
+        "0": 39929,
+        "2": 46682,
+        "3": 46606,
+        "4": 46607,
+        "6": 46685,
+        "7": 40799,
+        "8": 38140,
+        "9": 38070,
+        "10": 38150,
+        "11": 46629,
+        "12": 46706
+      },
+      "Materia": {
+        "7": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?1XasQmEGwDAcMyJqYi1JS6ATwTaNqr7Z2SFU3UTVBRl8t6rh"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-blm-l49",
+      "Patch": "7.2",
+      "JobId": 25,
+      "Name": "827咏唱 · 进阶 · L49",
+      "Items": {
+        "0": 39929,
+        "2": 40795,
+        "3": 46606,
+        "4": 40797,
+        "6": 46685,
+        "7": 40799,
+        "8": 38140,
+        "9": 38070,
+        "10": 38150,
+        "11": 46706,
+        "12": 38155
+      },
+      "Materia": {
+        "2": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 25,
+            "Grade": 9
+          }
+        ],
+        "4": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ],
+        "7": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?kNWZk9jD3GIjyFDcywE2P2qIWIlms4sfHqmft54DMJuZ39Na5B"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 908,
+    "Gear": {
+      "Id": "ultimate-908-blm-l50",
+      "Patch": "7.2",
+      "JobId": 25,
+      "Name": "2303咏唱 · 进阶 · L50",
+      "Items": {
+        "0": 39929,
+        "2": 38131,
+        "3": 38057,
+        "4": 40797,
+        "6": 46608,
+        "7": 46686,
+        "8": 38065,
+        "9": 38145,
+        "10": 38075,
+        "11": 38080,
+        "12": 38155
+      },
+      "Materia": {
+        "2": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "3": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "4": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 25,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?1Hbtyj0PFbw78KxssGlefsansXRYzD91joAjcncAMN2iEmyntV"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-blm-l54",
+      "Patch": "7.2",
+      "JobId": 25,
+      "Name": "400咏唱 · 进阶 · L54",
+      "Items": {
+        "0": 39929,
+        "2": 46062,
+        "3": 46063,
+        "4": 46607,
+        "6": 43079,
+        "7": 43157,
+        "8": 35229,
+        "9": 46443,
+        "10": 35239,
+        "11": 35244,
+        "12": 35244
+      },
+      "Materia": {
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?rBs1D9WWjoeEib3hjd4cWIP5fj8aodosa11kKoUWlJFBpIf"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-blm-l55",
+      "Patch": "7.2",
+      "JobId": 25,
+      "Name": "766咏唱 · 进阶 · L55",
+      "Items": {
+        "0": 39929,
+        "2": 38987,
+        "3": 46063,
+        "4": 38989,
+        "6": 43079,
+        "7": 43157,
+        "8": 35229,
+        "9": 35309,
+        "10": 35239,
+        "11": 35244,
+        "12": 35319
+      },
+      "Materia": {
+        "2": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "4": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?rM5HZleAmWzJqgOQIWWws3UwSIKJKuEYFN8TMrRwotyjrvlV"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-blm-l56",
+      "Patch": "7.2",
+      "JobId": 25,
+      "Name": "827咏唱 · 进阶 · L56",
+      "Items": {
+        "0": 39929,
+        "2": 38987,
+        "3": 46063,
+        "4": 38989,
+        "6": 43079,
+        "7": 43157,
+        "8": 35229,
+        "9": 35309,
+        "10": 35239,
+        "11": 35244,
+        "12": 35319
+      },
+      "Materia": {
+        "2": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "4": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "9": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 25,
+            "Grade": 9
+          }
+        ],
+        "11": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 25,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 15,
+            "Grade": 9
+          },
+          {
+            "Type": 15,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?oKuXHAZfOJspn2zCA1G5l7ZwKsrPAA93YH1mqHtrwaQGT0qY3"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  },
+  {
+    "DutyId": 788,
+    "Gear": {
+      "Id": "ultimate-788-blm-l57",
+      "Patch": "7.2",
+      "JobId": 25,
+      "Name": "2287咏唱 · 进阶 · L57",
+      "Items": {
+        "0": 39929,
+        "2": 38987,
+        "3": 43077,
+        "4": 35222,
+        "6": 46531,
+        "7": 38991,
+        "8": 35304,
+        "9": 43167,
+        "10": 35314,
+        "11": 46086,
+        "12": 35319
+      },
+      "Materia": {
+        "2": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "4": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "7": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "8": [
+          {
+            "Type": 25,
+            "Grade": 9
+          },
+          {
+            "Type": 16,
+            "Grade": 9
+          }
+        ],
+        "10": [
+          {
+            "Type": 16,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ],
+        "12": [
+          {
+            "Type": 14,
+            "Grade": 9
+          },
+          {
+            "Type": 14,
+            "Grade": 9
+          }
+        ]
+      },
+      "Source": "https://asvel.github.io/ffxiv-gearing/?mcRxh4Jza1fgIwFuaPfNg8Ex4qJ7LZYnLo8nFN8QIS4NXBhV"
+    },
+    "CustomStatSlots": [
+      0
+    ]
+  }
+]

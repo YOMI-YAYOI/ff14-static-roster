@@ -18,19 +18,21 @@ internal sealed class GearPlans
     private readonly IDataManager data;
     private readonly GearPlan[] bisPlans;
     private readonly GearPlan[] progressionPlans;
+    private readonly UltimatePlan[] ultimatePlans;
 
     public GearPlans(string directory, IDataManager data, IPluginLog log)
     {
         this.data = data;
-        bisPlans = Load(Path.Combine(directory, "Data", "gear-plans.json"), log);
-        progressionPlans = Load(Path.Combine(directory, "Data", "progression-plans.json"), log);
+        bisPlans = Load<GearPlan>(Path.Combine(directory, "Data", "gear-plans.json"), log);
+        progressionPlans = Load<GearPlan>(Path.Combine(directory, "Data", "progression-plans.json"), log);
+        ultimatePlans = Load<UltimatePlan>(Path.Combine(directory, "Data", "ultimate-plans.json"), log);
     }
 
-    private static GearPlan[] Load(string path, IPluginLog log)
+    private static T[] Load<T>(string path, IPluginLog log)
     {
         try
         {
-            return JsonSerializer.Deserialize<GearPlan[]>(File.ReadAllText(path)) ?? [];
+            return JsonSerializer.Deserialize<T[]>(File.ReadAllText(path)) ?? [];
         }
         catch (Exception ex) when (ex is IOException or JsonException or UnauthorizedAccessException)
         {
@@ -42,6 +44,13 @@ internal sealed class GearPlans
     public GearPlan[] ForJob(uint jobId, bool progression) =>
         (progression ? progressionPlans : bisPlans).Where(plan => plan.JobId == jobId).ToArray();
     public uint[] ProgressionJobs() => progressionPlans.Select(plan => plan.JobId).Distinct().Order().ToArray();
+    public UltimatePlan[] ForUltimate(uint dutyId, uint jobId) =>
+        ultimatePlans.Where(plan => plan.DutyId == dutyId && plan.Gear.JobId == jobId).ToArray();
+
+    public RaidDuty[] RaidDuties() => data.GetExcelSheet<ContentFinderCondition>()
+        .Where(row => row.ContentType.RowId == 28)
+        .Select(row => new RaidDuty(row.RowId, row.Name.ToString(), row.ItemLevelSync, row.ClassJobLevelSync))
+        .OrderByDescending(duty => duty.Id).ToArray();
     public string WorldName(ushort id) => data.GetExcelSheet<World>().GetRowOrDefault(id)?.Name.ToString() ?? id.ToString();
     public string JobName(uint id) => data.GetExcelSheet<ClassJob>().GetRowOrDefault(id)?.Name.ToString() ?? id.ToString();
     public string ItemName(uint id) => id == 0 ? "—" : data.GetExcelSheet<Item>().GetRowOrDefault(id)?.Name.ToString() ?? id.ToString();
@@ -61,6 +70,12 @@ internal sealed class GearPlans
 
     public uint ItemLevel(uint itemId) =>
         data.GetExcelSheet<Item>().GetRowOrDefault(itemId)?.LevelItem.RowId ?? 0;
+
+    public SyncedItem SyncItem(uint id, RaidDuty duty)
+    {
+        var item = data.GetExcelSheet<Item>().GetRowOrDefault(id);
+        return item is { } value ? SyncedItem.Evaluate(value.LevelItem.RowId, value.LevelEquip, duty) : default;
+    }
 
     public int AverageItemLevel(GearSnapshot snapshot) => AverageItemLevel(snapshot.JobId, snapshot.Items);
 

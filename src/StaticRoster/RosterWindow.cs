@@ -115,6 +115,8 @@ internal sealed partial class RosterWindow : Window
             selected = owner;
             selectedJob = 0;
             selectedSeat = null;
+            ultimateMember = owner;
+            ultimateJob = 0;
             inviteCooldowns.Clear();
         }
         while (game.InviteResults.TryDequeue(out var invite))
@@ -141,6 +143,11 @@ internal sealed partial class RosterWindow : Window
             if (ImGui.BeginTabItem("开打前总览"))
             {
                 DrawRaidPreparation(view, displayMembers);
+                ImGui.EndTabItem();
+            }
+            if (ImGui.BeginTabItem("绝本同步"))
+            {
+                DrawUltimate(view, displayMembers);
                 ImGui.EndTabItem();
             }
             ImGui.EndTabBar();
@@ -637,6 +644,8 @@ internal sealed partial class RosterWindow : Window
             equipment[result.Snapshot.JobId] = result.Snapshot;
             if (result.Owner == owner && result.Member == selected)
                 selectedJob = result.Snapshot.JobId;
+            if (result.Owner == owner && result.Member == ultimateMember)
+                ultimateJob = result.Snapshot.JobId;
             changed = true;
         }
         if (changed)
