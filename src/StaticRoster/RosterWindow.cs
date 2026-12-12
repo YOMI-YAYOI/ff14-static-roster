@@ -121,6 +121,7 @@ internal sealed partial class RosterWindow : Window
             onlyInvitable = false;
             editingMember = 0;
             openMemberDetails = false;
+            lineupEdit = LineupEdit.None;
         }
         while (game.InviteResults.TryDequeue(out var invite))
         {
@@ -410,9 +411,8 @@ internal sealed partial class RosterWindow : Window
             {
                 config.Rosters[owner].Remove(member);
                 config.MemberDetails.GetValueOrDefault(owner)?.Remove(member.ContentId);
-                if (config.RaidSeats.TryGetValue(owner, out var seats))
-                    foreach (var seat in seats.Where(pair => pair.Value.MemberId == member.ContentId).Select(pair => pair.Key).ToArray())
-                        seats.Remove(seat);
+                config.RemoveFromLineups(owner, member.ContentId);
+                game.ClearPartyGear(owner);
                 selected = owner;
                 save();
                 return;

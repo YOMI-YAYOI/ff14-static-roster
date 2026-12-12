@@ -10,10 +10,15 @@ internal sealed partial class RosterWindow
 
     private void DrawRaidPreparation(GameView view, IReadOnlyList<RosterMember> members)
     {
-        if (!config.RaidSeats.TryGetValue(owner, out var seats))
-            config.RaidSeats[owner] = seats = [];
+        var oldLineupId = config.ActiveRaidLineups.GetValueOrDefault(owner);
+        var lineup = DrawLineupPicker();
+        if (lineup.Id != oldLineupId)
+            view = view with { GearScan = null };
 
-        DrawPartyCheck(view, members);
+        var lineupMembers = SeatNames.Select(lineup.Seat).Select(seat => seat.MemberId).Where(id => id != 0).ToHashSet();
+        IReadOnlyList<RosterMember> scanMembers = lineupMembers.Count == 0 ? members :
+            members.Where(member => member.ContentId == owner || lineupMembers.Contains(member.ContentId)).ToArray();
+        DrawPartyCheck(view, scanMembers);
 
         if (ImGui.BeginTable("RaidSeats", 6, ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInnerH))
         {
@@ -36,9 +41,9 @@ internal sealed partial class RosterWindow
                 if (ImGui.Selectable(name, selectedSeat == name))
                     selectedSeat = name;
 
-                var previous = seats.GetValueOrDefault(name) ?? new RaidSeat();
+                var previous = lineup.Seat(name);
                 ImGui.TableNextColumn();
-                var seat = DrawSeatMember(previous, name, seats, members);
+                var seat = DrawSeatMember(previous, name, lineup, members);
                 ImGui.TableNextColumn();
                 seat = DrawSeatJob(seat, jobs);
                 ImGui.TableNextColumn();
@@ -46,8 +51,11 @@ internal sealed partial class RosterWindow
                 seat = DrawSeatPlan(seat, plans);
                 if (seat != previous)
                 {
-                    seats[name] = seat;
+                    var assignments = lineup.Substitutes.ContainsKey(name) ? lineup.Substitutes : lineup.Seats;
+                    assignments[name] = seat;
                     selectedSeat = name;
+                    if (seat.MemberId != previous.MemberId)
+                        game.ClearPartyGear(owner);
                     save();
                 }
 
@@ -67,16 +75,23 @@ internal sealed partial class RosterWindow
             ImGui.TextDisabled("点击席位或检查结果查看详细差异");
         }
 
-        if (selectedSeat is { } selectedName && seats.TryGetValue(selectedName, out var detail))
-            DrawSeatEquipment(view, members, seats, selectedName, detail);
+        if (selectedSeat is { } selectedName)
+            DrawSeatEquipment(view, members, lineup, selectedName, lineup.Seat(selectedName));
     }
 
-    private RaidSeat DrawSeatMember(RaidSeat seat, string name, Dictionary<string, RaidSeat> seats,
+    private RaidSeat DrawSeatMember(RaidSeat seat, string name, RaidLineup lineup,
         IReadOnlyList<RosterMember> members)
     {
         var current = members.FirstOrDefault(member => member.ContentId == seat.MemberId);
+        if (lineup.Substitutes.ContainsKey(name) && current is not null)
+        {
+            ImGui.TextUnformatted($"{MemberDisplay(current, DetailsFor(current.ContentId))}（替补）");
+            if (ImGui.IsItemHovered())
+                ImGui.SetTooltip("打开席位详情可以更换替补或恢复正式队员。");
+            return seat;
+        }
         ImGui.SetNextItemWidth(-1);
-        if (!ImGui.BeginCombo("##Member", current?.Name ?? "未分配"))
+        if (!ImGui.BeginCombo("##Member", current is null ? "未分配" : MemberDisplay(current, DetailsFor(current.ContentId))))
             return seat;
 
         var memberId = seat.MemberId;
@@ -84,10 +99,10 @@ internal sealed partial class RosterWindow
             memberId = 0;
         foreach (var member in members)
         {
-            if (seats.Any(pair => pair.Key != name && pair.Value.MemberId == member.ContentId))
+            if (!lineup.CanAssign(name, member.ContentId))
                 continue;
             var display = member.ContentId == owner ? "自己" : gear.WorldName(member.HomeWorld);
-            if (ImGui.Selectable($"{member.Name} · {display}##{member.ContentId}", member.ContentId == seat.MemberId))
+            if (ImGui.Selectable($"{MemberDisplay(member, DetailsFor(member.ContentId))} · {display}##{member.ContentId}", member.ContentId == seat.MemberId))
                 memberId = member.ContentId;
         }
         ImGui.EndCombo();
@@ -190,7 +205,7 @@ internal sealed partial class RosterWindow
     }
 
     private void DrawSeatEquipment(GameView view, IReadOnlyList<RosterMember> members,
-        Dictionary<string, RaidSeat> seats, string name, RaidSeat seat)
+        RaidLineup lineup, string name, RaidSeat seat)
     {
         var member = members.FirstOrDefault(entry => entry.ContentId == seat.MemberId);
         if (member is null)
@@ -198,6 +213,8 @@ internal sealed partial class RosterWindow
 
         ImGui.Separator();
         ImGui.TextColored(Gold, $"{name} · {member.Name} · 开荒禁断");
+        if (DrawSubstitute(lineup, name, members))
+            return;
         ImGui.BeginDisabled(view.GearScan is { Running: true } || GameRoster.Lookup(view, member.ContentId).Presence == Presence.Offline);
         if (ImGui.Button(member.ContentId == owner ? "读取自己的装备" : "查看队员装备"))
             game.Examine(owner, member);
@@ -222,7 +239,8 @@ internal sealed partial class RosterWindow
                 if (ImGui.SmallButton($"{(approved ? "撤销确认" : "确认替代")}##{slot}"))
                 {
                     var other = (seat.Approvals ?? []).Where(entry => entry.CapturedAt == snapshot.CapturedAt && entry.Slot != slot);
-                    seats[name] = seat with { Approvals = approved ? other.ToArray() : [.. other, approval] };
+                    var assignments = lineup.Substitutes.ContainsKey(name) ? lineup.Substitutes : lineup.Seats;
+                    assignments[name] = seat with { Approvals = approved ? other.ToArray() : [.. other, approval] };
                     save();
                 }
                 if (ImGui.IsItemHovered())

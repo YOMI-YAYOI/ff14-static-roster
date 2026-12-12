@@ -43,6 +43,14 @@ internal sealed unsafe partial class GameRoster
             StopGearScan();
     });
 
+    public void ClearPartyGear(ulong owner) => actions.Enqueue(() =>
+    {
+        if (owner == 0 || View.Owner != owner)
+            return;
+        StopGearScan();
+        view = View with { GearScan = null };
+    });
+
     private void StopGearScan()
     {
         if (View.GearScan is not { Running: true } scan)
