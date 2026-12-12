@@ -26,6 +26,7 @@ internal sealed unsafe class GameRoster(
     private DateTimeOffset nextRead;
     private DateTimeOffset nextRefresh;
     private DateTimeOffset? hideCrossWorldAfter;
+    private DateTimeOffset? linkshellOpenedAt;
     private GameView view = Empty;
     private (ulong Owner, ulong Member, uint EntityId, uint JobId, DateTimeOffset Deadline, bool SeenCleared)? pendingInspect;
     internal readonly ConcurrentQueue<(ulong Owner, ulong Member, GearSnapshot Snapshot)> GearResults = new();
@@ -42,8 +43,15 @@ internal sealed unsafe class GameRoster(
         var lists = View.SocialLists.ToArray();
         for (var i = 0; i < lists.Length; i++)
         {
+            var normalLinkshell = i == (int)SocialSource.Linkshell;
+            if (normalLinkshell && IsWorldVisiting())
+            {
+                refreshDeadline[i] = null;
+                lists[i] = RetainLinkshell(lists[i], "跨界期间不可用");
+                continue;
+            }
             var proxy = GetProxy(i);
-            var requested = proxy != null && TryRequest(proxy);
+            var requested = (normalLinkshell && TryLoadLinkshellViaAgent(now)) || (proxy != null && TryRequest(proxy));
             if (i == (int)SocialSource.CrossWorldLinkshell && !requested)
                 requested = TryLoadCrossWorldViaAgent(now);
             refreshDeadline[i] = requested ? now.AddSeconds(4) : null;
@@ -128,6 +136,7 @@ internal sealed unsafe class GameRoster(
             view = Empty with { Owner = owner };
             pendingInspect = null;
             hideCrossWorldAfter = null;
+            linkshellOpenedAt = null;
             nextRead = nextRefresh = default;
             Array.Clear(refreshDeadline);
             while (actions.TryDequeue(out _)) { }
@@ -140,6 +149,7 @@ internal sealed unsafe class GameRoster(
         ReadEquipment();
         var now = DateTimeOffset.UtcNow;
         HideCrossWorldWindow(now);
+        HideTemporaryLinkshell(now);
         if (!visible || now < nextRead)
             return;
 
@@ -173,7 +183,7 @@ internal sealed unsafe class GameRoster(
         if (contentId != 0 && world is > 0 and <= ushort.MaxValue && !string.IsNullOrWhiteSpace(name))
             return new(contentId, name, (ushort)world);
 
-        var candidates = ReadContacts(GetProxy(index))
+        var candidates = ReadContacts(GetProxy(index), index)
             .Select(contact => contact.Member)
             .Where(member => contentId != 0 ? member.ContentId == contentId :
                 !string.IsNullOrWhiteSpace(name) && string.Equals(member.Name, name, StringComparison.Ordinal) &&
@@ -222,6 +232,49 @@ internal sealed unsafe class GameRoster(
         }
     }
 
+    private bool IsWorldVisiting() => objects.LocalPlayer is { } local && local.CurrentWorld.RowId != 0 &&
+        local.HomeWorld.RowId != 0 && local.CurrentWorld.RowId != local.HomeWorld.RowId;
+
+    private bool TryLoadLinkshellViaAgent(DateTimeOffset now)
+    {
+        var agent = AgentLinkshell.Instance();
+        if (agent == null || linkshellOpenedAt is not null)
+            return false;
+        try
+        {
+            if (agent->IsAddonShown() || agent->IsAgentActive() || !agent->IsActivatable())
+                return false;
+            agent->Show();
+            linkshellOpenedAt = now;
+            return true;
+        }
+        catch (InvalidOperationException ex)
+        {
+            log.Debug(ex, "Native linkshell window unavailable");
+            return false;
+        }
+    }
+
+    private void HideTemporaryLinkshell(DateTimeOffset now)
+    {
+        if (linkshellOpenedAt is not { } opened || now < opened.AddSeconds(1))
+            return;
+        var index = (int)SocialSource.Linkshell;
+        if (refreshDeadline[index] is not null && now < opened.AddSeconds(3))
+            return;
+        linkshellOpenedAt = null;
+        var agent = AgentLinkshell.Instance();
+        try
+        {
+            if (agent != null && agent->IsAddonReady() && agent->IsAddonShown())
+                agent->HideAddon();
+        }
+        catch (InvalidOperationException ex)
+        {
+            log.Debug(ex, "Could not close the temporary linkshell window");
+        }
+    }
+
     private void HideCrossWorldWindow(DateTimeOffset now)
     {
         if (hideCrossWorldAfter is not { } deadline)
@@ -253,7 +306,20 @@ internal sealed unsafe class GameRoster(
 
     private SocialList ReadList(SocialList previous, int index, DateTimeOffset now)
     {
-        var values = ReadContacts(GetProxy(index));
+        var ordinary = index == (int)SocialSource.Linkshell;
+        if (ordinary && IsWorldVisiting())
+            return RetainLinkshell(previous, "跨界期间不可用");
+
+        var values = ReadContacts(GetProxy(index), index);
+        if (ordinary && values.Length == 0)
+        {
+            if (refreshDeadline[index] is { } waiting && now < waiting)
+                return previous;
+            var attempted = refreshDeadline[index] is not null;
+            refreshDeadline[index] = null;
+            return previous.Contacts.Length > 0 ? RetainLinkshell(previous, "保留上次名单") :
+                attempted ? previous with { RefreshStatus = "未收到名单" } : previous;
+        }
         if (!values.SequenceEqual(previous.Contacts))
         {
             refreshDeadline[index] = null;
@@ -267,18 +333,31 @@ internal sealed unsafe class GameRoster(
         return previous;
     }
 
-    private Contact[] ReadContacts(InfoProxyCommonList* proxy)
+    private static SocialList RetainLinkshell(SocialList previous, string status) =>
+        previous.RefreshStatus == status ? previous : previous with
+        {
+            Contacts = previous.Contacts.Select(contact => contact with { Presence = Presence.Unknown }).ToArray(),
+            RefreshStatus = status
+        };
+
+    private Contact[] ReadContacts(InfoProxyCommonList* proxy, int source)
     {
         if (proxy == null)
             return [];
         var contacts = new List<Contact>();
+        var fallbackWorld = source == (int)SocialSource.Linkshell && objects.LocalPlayer is { } local &&
+            local.CurrentWorld.RowId == local.HomeWorld.RowId && local.HomeWorld.RowId <= ushort.MaxValue
+            ? (ushort)local.HomeWorld.RowId : (ushort)0;
         try
         {
             var count = Math.Min(proxy->GetEntryCount(), 1024u);
             for (uint index = 0; index < count; index++)
             {
                 var entry = proxy->GetEntry(index);
-                if (entry == null || entry->ContentId == 0 || entry->ContentId == View.Owner || entry->HomeWorld == 0)
+                if (entry == null || entry->ContentId == 0 || entry->ContentId == View.Owner)
+                    continue;
+                var world = entry->HomeWorld == 0 ? fallbackWorld : entry->HomeWorld;
+                if (world == 0)
                     continue;
                 var name = entry->NameString;
                 if (string.IsNullOrWhiteSpace(name))
@@ -289,7 +368,7 @@ internal sealed unsafe class GameRoster(
                     : flags == 0 || (flags & (OnlineStatus.OfflineExd | OnlineStatus.Disconnected)) != 0
                         ? Presence.Offline
                         : Presence.Online;
-                contacts.Add(new(new(entry->ContentId, name, entry->HomeWorld), presence, entry->CurrentWorld));
+                contacts.Add(new(new(entry->ContentId, name, world), presence, entry->CurrentWorld));
             }
         }
         catch (InvalidOperationException ex) { log.Debug(ex, "Native social list unavailable"); }
