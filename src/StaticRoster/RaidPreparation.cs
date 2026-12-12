@@ -13,6 +13,8 @@ internal sealed partial class RosterWindow
         if (!config.RaidSeats.TryGetValue(owner, out var seats))
             config.RaidSeats[owner] = seats = [];
 
+        DrawPartyCheck(view, members);
+
         if (ImGui.BeginTable("RaidSeats", 6, ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInnerH))
         {
             var unit = ImGui.GetFontSize();
@@ -52,7 +54,9 @@ internal sealed partial class RosterWindow
                 var plan = plans.FirstOrDefault(entry => entry.Id == seat.PlanId);
                 var snapshot = SeatSnapshot(seat);
                 ImGui.TableNextColumn();
-                ready += DrawSeatStatus(name, seat, snapshot, plan) ? 1 : 0;
+                var liveResult = view.Party.Contains(seat.MemberId) || seat.MemberId == owner
+                    ? view.GearScan?.Results.FirstOrDefault(result => result.Member.ContentId == seat.MemberId) : null;
+                ready += DrawSeatStatus(name, seat, snapshot, plan, liveResult) ? 1 : 0;
                 ImGui.TableNextColumn();
                 ImGui.TextDisabled(snapshot is null ? "—" : $"{snapshot.CapturedAt.ToLocalTime():MM-dd HH:mm}");
                 ImGui.PopID();
@@ -139,7 +143,7 @@ internal sealed partial class RosterWindow
         GearPlans.MatchTargets(snapshot, plan, true, (slot, target) =>
             SeatReplacement(seat, snapshot, plan, slot, target) is PreparationReplacement.HigherItemLevel or PreparationReplacement.Confirmed ? 1 : 0);
 
-    private bool DrawSeatStatus(string name, RaidSeat seat, GearSnapshot? snapshot, GearPlan? plan)
+    private bool DrawSeatStatus(string name, RaidSeat seat, GearSnapshot? snapshot, GearPlan? plan, GearScanResult? scan)
     {
         var message = seat.MemberId == 0 ? "待分配" : seat.JobId == 0 ? "待选职业" : plan is null ? "待选方案" : "未检查";
         var ready = false;
@@ -169,6 +173,13 @@ internal sealed partial class RosterWindow
             message = stale ? $"待复查 {count}/{targets.Count}" : ready ? $"就绪 {count}/{targets.Count}" : $"有差异 {count}/{targets.Count}";
             breakdown = $"符合方案 {exact} 件 · 高装等替代 {upgraded} 件 · 人工确认 {approved} 件";
         }
+        if (scan?.Capture is { } capture && seat.JobId != 0 && seat.JobId != capture.JobId &&
+            (snapshot is null || snapshot.CapturedAt < capture.CapturedAt))
+        {
+            message = "当前职业不符";
+            ready = false;
+            breakdown = $"刚读取的是{gear.JobName(capture.JobId)}，该席位需要{gear.JobName(seat.JobId)}。";
+        }
         ImGui.PushStyleColor(ImGuiCol.Text, ready ? Good : Warn);
         if (ImGui.Selectable(message, selectedSeat == name))
             selectedSeat = name;
@@ -187,7 +198,7 @@ internal sealed partial class RosterWindow
 
         ImGui.Separator();
         ImGui.TextColored(Gold, $"{name} · {member.Name} · 开荒禁断");
-        ImGui.BeginDisabled(GameRoster.Lookup(view, member.ContentId).Presence == Presence.Offline);
+        ImGui.BeginDisabled(view.GearScan is { Running: true } || GameRoster.Lookup(view, member.ContentId).Presence == Presence.Offline);
         if (ImGui.Button(member.ContentId == owner ? "读取自己的装备" : "查看队员装备"))
             game.Examine(owner, member);
         ImGui.EndDisabled();

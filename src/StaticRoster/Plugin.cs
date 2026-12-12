@@ -34,7 +34,7 @@ public sealed class Plugin : IDalamudPlugin
         roster = new RosterWindow(config, game, equipment, () => Interface.SavePluginConfig(config));
         windows.AddWindow(roster);
         Commands.AddHandler("/static", new CommandInfo((_, _) => roster.Toggle()) { HelpMessage = "打开固定队面板" });
-        Interface.UiBuilder.Draw += windows.Draw;
+        Interface.UiBuilder.Draw += Draw;
         Interface.UiBuilder.OpenMainUi += Open;
         Interface.UiBuilder.OpenConfigUi += Open;
         ContextMenu.OnMenuOpened += AddRosterEntry;
@@ -44,6 +44,12 @@ public sealed class Plugin : IDalamudPlugin
     private void Open() => roster.IsOpen = true;
 
     private void Update(IFramework framework) => game.Update(roster.IsOpen);
+
+    private void Draw()
+    {
+        roster.SaveEquipment();
+        windows.Draw();
+    }
 
     private void AddRosterEntry(IMenuOpenedArgs args)
     {
@@ -102,10 +108,11 @@ public sealed class Plugin : IDalamudPlugin
     {
         Framework.Update -= Update;
         ContextMenu.OnMenuOpened -= AddRosterEntry;
-        Interface.UiBuilder.Draw -= windows.Draw;
+        Interface.UiBuilder.Draw -= Draw;
         Interface.UiBuilder.OpenMainUi -= Open;
         Interface.UiBuilder.OpenConfigUi -= Open;
         Commands.RemoveHandler("/static");
+        roster.SaveEquipment();
         windows.RemoveAllWindows();
     }
 }

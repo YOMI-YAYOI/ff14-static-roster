@@ -103,7 +103,6 @@ internal sealed partial class RosterWindow : Window
     public override void Draw()
     {
         var view = game.View;
-        SaveEquipment();
         if (view.Owner == 0)
         {
             ImGui.TextUnformatted("请先登录游戏。");
@@ -659,7 +658,7 @@ internal sealed partial class RosterWindow : Window
         }
     }
 
-    private void SaveEquipment()
+    public void SaveEquipment()
     {
         var changed = false;
         while (game.GearResults.TryDequeue(out var result))

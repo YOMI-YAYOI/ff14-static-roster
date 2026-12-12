@@ -13,9 +13,10 @@ internal enum Presence { Unknown, Offline, Online, InParty }
 
 internal sealed record Contact(RosterMember Member, Presence Presence, ushort CurrentWorld);
 internal sealed record SocialList(Contact[] Contacts, DateTimeOffset? ChangedAt, string RefreshStatus);
-internal sealed record GameView(ulong Owner, RosterMember? Self, SocialList[] SocialLists, HashSet<ulong> Party, string? InviteBlock, string Message);
+internal sealed record GameView(ulong Owner, RosterMember? Self, SocialList[] SocialLists, HashSet<ulong> Party,
+    string? InviteBlock, string Message, PartyGearScan? GearScan = null);
 
-internal sealed unsafe class GameRoster(
+internal sealed unsafe partial class GameRoster(
     IClientState client, IPlayerState player, IPartyList party, IObjectTable objects, IPluginLog log)
 {
     internal static readonly string[] SourceNames = ["好友", "普通通讯贝", "跨服通讯贝"];
@@ -28,7 +29,7 @@ internal sealed unsafe class GameRoster(
     private DateTimeOffset? hideCrossWorldAfter;
     private DateTimeOffset? linkshellOpenedAt;
     private GameView view = Empty;
-    private (ulong Owner, ulong Member, uint EntityId, uint JobId, DateTimeOffset Deadline, bool SeenCleared)? pendingInspect;
+    private (ulong Owner, ulong Member, uint EntityId, uint JobId, DateTimeOffset Deadline, bool SeenCleared, long ScanId)? pendingInspect;
     internal readonly ConcurrentQueue<(ulong Owner, ulong Member, GearSnapshot Snapshot)> GearResults = new();
     internal readonly ConcurrentQueue<(ulong Owner, ulong Member, bool Sent)> InviteResults = new();
     public GameView View => Volatile.Read(ref view);
@@ -91,14 +92,15 @@ internal sealed unsafe class GameRoster(
     {
         if (owner == 0 || View.Owner != owner)
             return;
-        if (member.ContentId == owner)
-        {
-            ReadOwnEquipment(owner);
-            return;
-        }
-        if (pendingInspect is not null)
+        if (pendingInspect is not null || View.GearScan is { Running: true })
         {
             SetMessage("正在等待上一次装备检查。");
+            return;
+        }
+
+        if (member.ContentId == owner)
+        {
+            FinishInspection(owner, owner, 0, ReadOwnEquipment(), "当前无法读取自身装备。");
             return;
         }
 
@@ -106,27 +108,29 @@ internal sealed unsafe class GameRoster(
         var target = objects.OfType<IPlayerCharacter>().FirstOrDefault(character =>
             character.HomeWorld.RowId == identity.HomeWorld &&
             string.Equals(character.Name.TextValue, identity.Name, StringComparison.Ordinal));
-        var agent = AgentInspect.Instance();
-        if (target is null || agent == null)
-        {
-            SetMessage("当前游戏场景无法检查该角色的装备。");
-            return;
-        }
+        var issue = BeginInspect(owner, member.ContentId, target, DateTimeOffset.UtcNow, 0);
+        SetMessage(issue ?? $"正在检查 {member.Name} 的装备。");
+    });
 
+    private string? BeginInspect(ulong owner, ulong member, IPlayerCharacter? target, DateTimeOffset now, long scanId)
+    {
+        var agent = AgentInspect.Instance();
+        if (target is null || agent == null || target.ClassJob.RowId == 0)
+            return "当前场景无法读取装备。";
         try
         {
             var wasReady = agent->FetchCharacterDataStatus == 2 && agent->CurrentEntityId == target.EntityId;
             agent->ExamineCharacter(target.EntityId);
             var seenCleared = !wasReady || agent->FetchCharacterDataStatus != 2;
-            pendingInspect = (owner, member.ContentId, target.EntityId, target.ClassJob.RowId, DateTimeOffset.UtcNow.AddSeconds(8), seenCleared);
-            SetMessage($"正在检查 {member.Name} 的装备。");
+            pendingInspect = (owner, member, target.EntityId, target.ClassJob.RowId, now.AddSeconds(8), seenCleared, scanId);
+            return null;
         }
         catch (InvalidOperationException ex)
         {
             log.Warning(ex, "Native examine unavailable");
-            SetMessage("当前客户端的装备检查入口不可用。");
+            return "客户端的装备检查入口不可用。";
         }
-    });
+    }
 
     public void Update(bool visible)
     {
@@ -135,6 +139,7 @@ internal sealed unsafe class GameRoster(
         {
             view = Empty with { Owner = owner };
             pendingInspect = null;
+            partyGearQueue.Clear();
             hideCrossWorldAfter = null;
             linkshellOpenedAt = null;
             nextRead = nextRefresh = default;
@@ -146,8 +151,11 @@ internal sealed unsafe class GameRoster(
 
         while (actions.TryDequeue(out var action))
             action();
-        ReadEquipment();
         var now = DateTimeOffset.UtcNow;
+        if (!visible && View.GearScan is { Running: true })
+            StopGearScan();
+        ReadEquipment(now);
+        ProcessGearScan(now);
         HideCrossWorldWindow(now);
         HideTemporaryLinkshell(now);
         if (!visible || now < nextRead)
@@ -403,7 +411,7 @@ internal sealed unsafe class GameRoster(
         return (members, null);
     }
 
-    private void ReadEquipment()
+    private void ReadEquipment(DateTimeOffset now)
     {
         if (pendingInspect is not { } request)
             return;
@@ -428,30 +436,35 @@ internal sealed unsafe class GameRoster(
             if (items.Count > 0)
             {
                 var (materia, highQuality) = ReadEquipmentDetails(InventoryType.Examine, items);
-                GearResults.Enqueue((request.Owner, request.Member,
-                    new(request.JobId, DateTimeOffset.UtcNow, items, materia, highQuality)));
                 pendingInspect = null;
-                SetMessage("装备记录已更新。");
+                var target = objects.OfType<IPlayerCharacter>().FirstOrDefault(character => character.EntityId == request.EntityId);
+                var detail = agent->InfoProxyDetail;
+                var job = detail != null && detail->HasUpdateData && detail->RequestedContentId == request.Member && detail->UpdateData.ClassJobId != 0
+                    ? detail->UpdateData.ClassJobId : request.JobId;
+                if (target is not null && target.ClassJob.RowId != job)
+                {
+                    FinishInspection(request.Owner, request.Member, request.ScanId, null, "检查时职业发生变化，请重试。");
+                    return;
+                }
+                FinishInspection(request.Owner, request.Member, request.ScanId,
+                    new(job, now, items, materia, highQuality), null);
                 return;
             }
         }
-        if (DateTimeOffset.UtcNow >= request.Deadline)
+        if (now >= request.Deadline)
         {
             pendingInspect = null;
-            SetMessage("未收到装备数据，保留上一次记录。");
+            FinishInspection(request.Owner, request.Member, request.ScanId, null, "未收到装备数据，保留上一次记录。");
         }
     }
 
-    private void ReadOwnEquipment(ulong owner)
+    private GearSnapshot? ReadOwnEquipment()
     {
         var local = objects.LocalPlayer;
         var inventory = InventoryManager.Instance();
         var container = inventory == null ? null : inventory->GetInventoryContainer(InventoryType.EquippedItems);
-        if (local is null || container == null || !container->IsLoaded)
-        {
-            SetMessage("当前无法读取自身装备。");
-            return;
-        }
+        if (local is null || local.ClassJob.RowId == 0 || container == null || !container->IsLoaded)
+            return null;
         var items = new Dictionary<int, uint>();
         foreach (var (slot, _) in GearPlans.Slots)
         {
@@ -460,14 +473,9 @@ internal sealed unsafe class GameRoster(
                 items[slot] = id;
         }
         if (items.Count == 0)
-        {
-            SetMessage("装备栏尚未提供数据。");
-            return;
-        }
+            return null;
         var (materia, highQuality) = ReadEquipmentDetails(InventoryType.EquippedItems, items);
-        var snapshot = new GearSnapshot(local.ClassJob.RowId, DateTimeOffset.UtcNow, items, materia, highQuality);
-        GearResults.Enqueue((owner, owner, snapshot));
-        SetMessage("已记录当前角色的装备。");
+        return new(local.ClassJob.RowId, DateTimeOffset.UtcNow, items, materia, highQuality);
     }
 
     private static (Dictionary<int, Meld[]> Materia, Dictionary<int, bool> HighQuality) ReadEquipmentDetails(
