@@ -513,7 +513,8 @@ internal sealed partial class RosterWindow : Window
     }
 
     private void DrawGearTable(GearSnapshot snapshot, Dictionary<int, GearTarget> targets,
-        bool? checkProgression = null, bool? differencesOnly = null, Action<int, GearTarget>? drawApproval = null)
+        bool? checkProgression = null, bool? differencesOnly = null,
+        Func<int, GearTarget, PreparationReplacement>? checkReplacement = null, Action<int, GearTarget, bool>? drawApproval = null)
     {
         var isProgression = checkProgression ?? progression;
         var comparing = targets.Count > 0;
@@ -540,7 +541,10 @@ internal sealed partial class RosterWindow : Window
             var itemLevel = gear.ItemLevel(item);
             var targetLevel = gear.ItemLevel(target.ItemId);
             var result = isProgression && target.ItemId != 0 ? GearPlans.CheckProgression(snapshot, slot, target) : default;
-            var reached = target.ItemId != 0 && (isProgression ? result == ProgressionResult.Matches : item == target.ItemId);
+            var replacement = checkReplacement?.Invoke(slot, target) ?? PreparationReplacement.None;
+            var reached = target.ItemId != 0 && (isProgression
+                ? result == ProgressionResult.Matches || replacement is PreparationReplacement.HigherItemLevel or PreparationReplacement.Confirmed
+                : item == target.ItemId);
             if (comparing && (differencesOnly ?? onlyMissing) && (target.ItemId == 0 || reached))
                 continue;
             ImGui.TableNextRow();
@@ -566,10 +570,23 @@ internal sealed partial class RosterWindow : Window
                 ImGui.EndTooltip();
             }
             ImGui.TableSetColumnIndex(4);
-            DrawCompareStatus(item, itemLevel, target.ItemId, targetLevel, result, isProgression,
-                (target.Materia?.Length ?? 0) - (snapshot.Materia?.GetValueOrDefault(slot)?.Length ?? 0));
-            if (target.ItemId != 0)
-                drawApproval?.Invoke(slot, target);
+            if (replacement == PreparationReplacement.HigherItemLevel)
+            {
+                ImGui.TextColored(Good, "高装等达标");
+                if (ImGui.IsItemHovered())
+                    ImGui.SetTooltip("当前装备装等高于方案，计入零式开荒准备。技速档位和镶嵌可继续在详情核对。");
+            }
+            else if (replacement is PreparationReplacement.Confirmed or PreparationReplacement.NeedsReview)
+            {
+                var approved = replacement == PreparationReplacement.Confirmed;
+                ImGui.TextColored(approved ? Good : Warn, approved ? "已确认替代" : "替代待确认");
+                drawApproval?.Invoke(slot, target, approved);
+            }
+            else
+            {
+                DrawCompareStatus(item, itemLevel, target.ItemId, targetLevel, result, isProgression,
+                    (target.Materia?.Length ?? 0) - (snapshot.Materia?.GetValueOrDefault(slot)?.Length ?? 0));
+            }
         }
         ImGui.EndTable();
     }

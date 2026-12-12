@@ -131,23 +131,50 @@ internal sealed partial class RosterWindow
     private static GearApproval ApprovalFor(GearSnapshot snapshot, GearPlan plan, int slot, GearTarget target) =>
         new(plan.Id, slot, target.ItemId, snapshot.Items.GetValueOrDefault(slot), snapshot.CapturedAt);
 
+    private PreparationReplacement SeatReplacement(RaidSeat seat, GearSnapshot snapshot, GearPlan plan, int slot, GearTarget target) =>
+        gear.CheckPreparationReplacement(snapshot, slot, target,
+            seat.Approvals?.Contains(ApprovalFor(snapshot, plan, slot, target)) == true);
+
+    private Dictionary<int, GearTarget> SeatTargets(RaidSeat seat, GearSnapshot snapshot, GearPlan plan) =>
+        GearPlans.MatchTargets(snapshot, plan, true, (slot, target) =>
+            SeatReplacement(seat, snapshot, plan, slot, target) is PreparationReplacement.HigherItemLevel or PreparationReplacement.Confirmed ? 1 : 0);
+
     private bool DrawSeatStatus(string name, RaidSeat seat, GearSnapshot? snapshot, GearPlan? plan)
     {
         var message = seat.MemberId == 0 ? "待分配" : seat.JobId == 0 ? "待选职业" : plan is null ? "待选方案" : "未检查";
         var ready = false;
+        string? breakdown = null;
         if (snapshot is not null && plan is not null)
         {
-            var targets = GearPlans.MatchTargets(snapshot, plan, true);
-            var count = targets.Count(pair => GearPlans.CheckProgression(snapshot, pair.Key, pair.Value) == ProgressionResult.Matches ||
-                seat.Approvals?.Contains(ApprovalFor(snapshot, plan, pair.Key, pair.Value)) == true);
+            var targets = SeatTargets(seat, snapshot, plan);
+            var exact = 0;
+            var upgraded = 0;
+            var approved = 0;
+            foreach (var (slot, target) in targets)
+            {
+                if (GearPlans.CheckProgression(snapshot, slot, target) == ProgressionResult.Matches)
+                {
+                    exact++;
+                    continue;
+                }
+                var replacement = SeatReplacement(seat, snapshot, plan, slot, target);
+                if (replacement == PreparationReplacement.HigherItemLevel)
+                    upgraded++;
+                if (replacement == PreparationReplacement.Confirmed)
+                    approved++;
+            }
+            var count = exact + upgraded + approved;
             var stale = DateTimeOffset.UtcNow - snapshot.CapturedAt >= TimeSpan.FromHours(24);
             ready = count == targets.Count && !stale;
             message = stale ? $"待复查 {count}/{targets.Count}" : ready ? $"就绪 {count}/{targets.Count}" : $"有差异 {count}/{targets.Count}";
+            breakdown = $"符合方案 {exact} 件 · 高装等替代 {upgraded} 件 · 人工确认 {approved} 件";
         }
         ImGui.PushStyleColor(ImGuiCol.Text, ready ? Good : Warn);
         if (ImGui.Selectable(message, selectedSeat == name))
             selectedSeat = name;
         ImGui.PopStyleColor();
+        if (breakdown is not null && ImGui.IsItemHovered())
+            ImGui.SetTooltip(breakdown);
         return ready;
     }
 
@@ -173,17 +200,14 @@ internal sealed partial class RosterWindow
         }
 
         ImGui.SameLine();
-        ImGui.TextDisabled($"{gear.JobName(snapshot.JobId)} · 平均装等 {gear.AverageItemLevel(snapshot)} · 超过 24 小时待复查");
+        ImGui.TextDisabled($"{gear.JobName(snapshot.JobId)} · 平均装等 {gear.AverageItemLevel(snapshot)} · 记录 {snapshot.CapturedAt.ToLocalTime():MM-dd HH:mm}");
         var plan = gear.ForJob(seat.JobId, true).FirstOrDefault(entry => entry.Id == seat.PlanId);
         ImGui.Checkbox("只看差异", ref prepDifferencesOnly);
-        DrawGearTable(snapshot, plan is null ? [] : GearPlans.MatchTargets(snapshot, plan, true), true, prepDifferencesOnly,
-            plan is null ? null : (slot, target) =>
+        DrawGearTable(snapshot, plan is null ? [] : SeatTargets(seat, snapshot, plan), true, prepDifferencesOnly,
+            plan is null ? null : (slot, target) => SeatReplacement(seat, snapshot, plan, slot, target),
+            plan is null ? null : (slot, target, approved) =>
             {
                 var approval = ApprovalFor(snapshot, plan, slot, target);
-                if (gear.ItemLevel(approval.ItemId) <= gear.ItemLevel(target.ItemId))
-                    return;
-
-                var approved = seat.Approvals?.Contains(approval) == true;
                 if (ImGui.SmallButton($"{(approved ? "撤销确认" : "确认替代")}##{slot}"))
                 {
                     var other = (seat.Approvals ?? []).Where(entry => entry.CapturedAt == snapshot.CapturedAt && entry.Slot != slot);
@@ -191,7 +215,7 @@ internal sealed partial class RosterWindow
                     save();
                 }
                 if (ImGui.IsItemHovered())
-                    ImGui.SetTooltip(approved ? "替代已确认，计入当前快照的准备进度。" : "人工确认此高装等替代。更新装备记录后需重新确认。");
+                    ImGui.SetTooltip(approved ? "替代已确认，计入当前装备记录。" : "核对装备和镶嵌后，可手动确认替代。更新装备记录后需重新确认。");
             });
     }
 }

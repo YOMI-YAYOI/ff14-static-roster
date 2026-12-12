@@ -6,6 +6,7 @@ namespace StaticRoster;
 
 internal readonly record struct MateriaDisplay(string Name, string Attribute);
 internal enum ProgressionResult { Matches, Empty, DifferentItem, UnknownQuality, NeedsHighQuality, UnknownMateria, MissingMelds, DifferentMelds }
+internal enum PreparationReplacement { None, HigherItemLevel, Confirmed, NeedsReview }
 
 internal sealed partial class GearPlans
 {
@@ -93,7 +94,8 @@ internal sealed partial class GearPlans
         return total / 12;
     }
 
-    public static Dictionary<int, GearTarget> MatchTargets(GearSnapshot snapshot, GearPlan plan, bool checkMelds = false)
+    public static Dictionary<int, GearTarget> MatchTargets(GearSnapshot snapshot, GearPlan plan, bool checkMelds = false,
+        Func<int, GearTarget, int>? replacementScore = null)
     {
         var targets = plan.Items.ToDictionary(
             entry => entry.Key,
@@ -104,8 +106,9 @@ internal sealed partial class GearPlans
             int Score(int slot, GearTarget target)
             {
                 if (snapshot.Items.GetValueOrDefault(slot) != target.ItemId)
-                    return 0;
-                return checkMelds && CheckProgression(snapshot, slot, target) == ProgressionResult.Matches ? 4 : 1;
+                    return replacementScore?.Invoke(slot, target) ?? 0;
+                var matched = checkMelds && CheckProgression(snapshot, slot, target) == ProgressionResult.Matches;
+                return replacementScore is null ? matched ? 4 : 1 : matched ? 8 : 3;
             }
             var direct = Score(11, first) + Score(12, second);
             var swapped = Score(11, second) + Score(12, first);
@@ -117,6 +120,20 @@ internal sealed partial class GearPlans
         }
         return targets;
     }
+
+    public PreparationReplacement CheckPreparationReplacement(GearSnapshot snapshot, int slot, GearTarget target, bool approved)
+    {
+        var id = snapshot.Items.GetValueOrDefault(slot);
+        if (id == 0 || id == target.ItemId || target.ItemId == 0 || data.GetExcelSheet<Item>().GetRowOrDefault(id) is not { } current)
+            return PreparationReplacement.None;
+        var highQuality = !current.CanBeHq || snapshot.HighQuality?.GetValueOrDefault(slot) == true;
+        return EvaluatePreparationReplacement(current.LevelItem.RowId, ItemLevel(target.ItemId), highQuality, approved);
+    }
+
+    internal static PreparationReplacement EvaluatePreparationReplacement(uint currentLevel, uint targetLevel, bool highQuality, bool approved) =>
+        targetLevel == 0 || currentLevel < targetLevel ? PreparationReplacement.None :
+        currentLevel > targetLevel && highQuality ? PreparationReplacement.HigherItemLevel :
+        approved ? PreparationReplacement.Confirmed : PreparationReplacement.NeedsReview;
 
     public static ProgressionResult CheckProgression(GearSnapshot snapshot, int slot, GearTarget target)
     {
