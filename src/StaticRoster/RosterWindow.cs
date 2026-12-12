@@ -117,6 +117,10 @@ internal sealed partial class RosterWindow : Window
             ultimateMember = owner;
             ultimateJob = 0;
             inviteCooldowns.Clear();
+            rosterSearch = "";
+            onlyInvitable = false;
+            editingMember = 0;
+            openMemberDetails = false;
         }
         while (game.InviteResults.TryDequeue(out var invite))
         {
@@ -137,6 +141,7 @@ internal sealed partial class RosterWindow : Window
                     ImGui.OpenPopup(AddPopup);
                 }
                 DrawAdd(view, members);
+                DrawMemberDetailsEditor(members);
                 ImGui.EndTabItem();
             }
             if (ImGui.BeginTabItem("开打前总览"))
@@ -303,10 +308,17 @@ internal sealed partial class RosterWindow : Window
         if (view.Message.Length > 0)
             ImGui.TextWrapped(view.Message);
         DrawSources(view);
+        DrawRosterFilters(view);
         ImGui.Separator();
         if (members.Count == 0)
         {
             ImGui.TextUnformatted("点击「添加队员」选择固定队成员。");
+            return;
+        }
+        var rows = GetRosterRows(view, members);
+        if (rows.Length == 0)
+        {
+            ImGui.TextDisabled(onlyInvitable ? view.InviteBlock ?? "当前没有可邀请的固定队员。" : "未找到符合搜索条件的队员。");
             return;
         }
         if (!ImGui.BeginTable("Members", 4, ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInnerH))
@@ -316,20 +328,24 @@ internal sealed partial class RosterWindow : Window
         ImGui.TableSetupColumn("装备", ImGuiTableColumnFlags.WidthStretch, 1f);
         ImGui.TableSetupColumn("组队", ImGuiTableColumnFlags.WidthFixed);
         ImGui.TableHeadersRow();
-        foreach (var member in members)
+        foreach (var row in rows)
         {
+            var member = row.Member;
             ImGui.PushID(member.ContentId.ToString());
-            var (presence, _) = GameRoster.Lookup(view, member.ContentId);
             ImGui.TableNextColumn();
             var isSelf = member.ContentId == owner;
-            if (ImGui.Selectable(isSelf ? $"{member.Name}（自己）" : member.Name, selected == member.ContentId))
+            var name = MemberDisplay(member, row.Details);
+            var label = isSelf ? $"{name}（自己）" : row.Details.Pinned ? $"★ {name}" : name;
+            if (ImGui.Selectable(label, selected == member.ContentId))
             {
                 selected = member.ContentId;
                 selectedJob = 0;
             }
-            ImGui.TextDisabled(gear.WorldName(member.HomeWorld));
+            if (!isSelf)
+                DrawMemberActions(view, member, row.Details);
+            ImGui.TextDisabled(MemberCaption(member, row.Details));
             ImGui.TableNextColumn();
-            DrawPresence(presence);
+            DrawPresence(row.Presence);
             ImGui.TableNextColumn();
             var snapshot = Latest(member.ContentId);
             if (snapshot is null)
@@ -350,24 +366,16 @@ internal sealed partial class RosterWindow : Window
             if (isSelf)
                 ImGui.TextDisabled("—");
             else
-                DrawInvite(view, member, presence);
+                DrawInvite(view, member, row.InviteBlock);
             ImGui.PopID();
         }
         ImGui.EndTable();
     }
 
-    private void DrawInvite(GameView view, RosterMember member, Presence presence)
+    private void DrawInvite(GameView view, RosterMember member, string? block)
     {
-        var waiting = presence == Presence.Online && inviteCooldowns.GetValueOrDefault(member.ContentId) > DateTimeOffset.UtcNow;
-        var block = presence switch
-        {
-            Presence.InParty => "已在队伍",
-            Presence.Offline => "成员离线",
-            Presence.Unknown => "状态未知",
-            _ => view.InviteBlock
-        };
-        ImGui.BeginDisabled(waiting || block is not null);
-        if (ImGui.SmallButton(waiting ? "等待回应" : "邀请"))
+        ImGui.BeginDisabled(block is not null);
+        if (ImGui.SmallButton(block == InviteWaiting ? InviteWaiting : "邀请"))
         {
             inviteCooldowns[member.ContentId] = DateTimeOffset.UtcNow.AddSeconds(15);
             game.Invite(view.Owner, member);
@@ -395,9 +403,13 @@ internal sealed partial class RosterWindow : Window
         if (!isSelf)
         {
             ImGui.SameLine();
+            if (ImGui.Button("编辑队员"))
+                EditMemberDetails(member);
+            ImGui.SameLine();
             if (ImGui.Button("移出名单"))
             {
                 config.Rosters[owner].Remove(member);
+                config.MemberDetails.GetValueOrDefault(owner)?.Remove(member.ContentId);
                 if (config.RaidSeats.TryGetValue(owner, out var seats))
                     foreach (var seat in seats.Where(pair => pair.Value.MemberId == member.ContentId).Select(pair => pair.Key).ToArray())
                         seats.Remove(seat);

@@ -4,6 +4,8 @@ using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Client.UI.Info;
+using FFXIVClientStructs.FFXIV.Client.UI.Shell;
+using FFXIVClientStructs.FFXIV.Client.System.String;
 using OnlineStatus = FFXIVClientStructs.FFXIV.Client.UI.Info.InfoProxyCommonList.CharacterData.OnlineStatus;
 
 namespace StaticRoster;
@@ -66,10 +68,12 @@ internal sealed unsafe partial class GameRoster(
         if (View.Owner != owner || owner == 0)
             return;
         var (currentParty, block) = ReadParty();
-        var (presence, contact) = Lookup(View with { Party = currentParty }, member.ContentId);
-        if (block is not null || presence != Presence.Online || contact is null)
+        var current = View with { Party = currentParty, InviteBlock = block };
+        var (presence, contact) = Lookup(current, member.ContentId);
+        var reason = InvitationBlock(current, member.ContentId, presence, contact);
+        if (reason is not null || contact is null)
         {
-            FinishInvite(owner, member.ContentId, false, block ?? "该成员当前无法邀请。");
+            FinishInvite(owner, member.ContentId, false, reason ?? "该成员当前无法邀请。");
             return;
         }
 
@@ -85,6 +89,55 @@ internal sealed unsafe partial class GameRoster(
         {
             log.Warning(ex, "Native party invite unavailable");
             FinishInvite(owner, member.ContentId, false, "当前客户端的邀请入口不可用。");
+        }
+    });
+
+    internal static string? InvitationBlock(GameView state, ulong member, Presence presence, Contact? contact)
+    {
+        if (member == state.Owner)
+            return "自己已在当前队伍";
+        return presence switch
+        {
+            Presence.InParty => "已在队伍",
+            Presence.Offline => "成员离线",
+            Presence.Unknown => "状态未知",
+            _ => state.InviteBlock ?? (contact is null ? "缺少可用的联系人资料" : null),
+        };
+    }
+
+    public void PrepareTell(ulong owner, RosterMember member, string homeWorld) => actions.Enqueue(() =>
+    {
+        if (owner == 0 || View.Owner != owner || member.ContentId == owner || member.HomeWorld == 0)
+            return;
+        var shell = RaptureShellModule.Instance();
+        if (shell == null)
+        {
+            SetMessage("当前无法打开密语频道。");
+            return;
+        }
+
+        var identity = Lookup(View, member.ContentId).Contact?.Member ?? member;
+        Utf8String* name = null;
+        Utf8String* world = null;
+        try
+        {
+            name = Utf8String.FromString(identity.Name);
+            world = Utf8String.FromString(homeWorld);
+            var opened = identity.HomeWorld == member.HomeWorld && name != null && world != null &&
+                shell->SetContextTellTarget(name, world, identity.HomeWorld, 0, identity.ContentId, 0, true);
+            SetMessage(opened ? $"密语对象已选为 {identity.Name}。" : "客户端未能打开此队员的密语频道。");
+        }
+        catch (InvalidOperationException ex)
+        {
+            log.Debug(ex, "Native tell target unavailable");
+            SetMessage("当前无法打开密语频道。");
+        }
+        finally
+        {
+            if (name != null)
+                name->Dtor(true);
+            if (world != null)
+                world->Dtor(true);
         }
     });
 

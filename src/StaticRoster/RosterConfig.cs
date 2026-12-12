@@ -7,6 +7,7 @@ public sealed class RosterConfig : IPluginConfiguration
 {
     public int Version { get; set; } = 2;
     public Dictionary<ulong, List<RosterMember>> Rosters { get; set; } = [];
+    public Dictionary<ulong, Dictionary<ulong, RosterMemberDetails>> MemberDetails { get; set; } = [];
     public Dictionary<ulong, Dictionary<uint, GearSnapshot>> Equipment { get; set; } = [];
     public Dictionary<uint, string> SelectedPlans { get; set; } = [];
     public Dictionary<uint, string> SelectedProgressions { get; set; } = [];
@@ -19,6 +20,8 @@ public sealed class RosterConfig : IPluginConfiguration
 }
 
 public sealed record RosterMember(ulong ContentId, string Name, ushort HomeWorld);
+
+public sealed record RosterMemberDetails(string Nickname = "", string[]? Tags = null, string Note = "", bool Pinned = false);
 
 public sealed record RaidSeat(ulong MemberId = 0, uint JobId = 0, string? PlanId = null,
     GearApproval[]? Approvals = null);
